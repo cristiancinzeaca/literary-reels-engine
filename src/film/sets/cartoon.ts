@@ -221,9 +221,16 @@ export const cartoon: SetModule = {
     });
     const blink = (who: 0 | 1, t: number) => blinks[who]!.some((x) => t >= x && t < x + 0.13) ? 1 : 0;
 
+    /** Who says each line. Without "from", a line with a dialogue dash belongs to whoever did not speak last; without a dash it is a caption, and nobody opens the mouth. */
+    const voices: ('a' | 'b' | 'off' | null)[] = [];
+    beats.forEach((b, i) => {
+      const last = voices.slice(0, i).filter((v) => v === 'a' || v === 'b').at(-1);
+      voices.push(!b.text ? null : b.from === 'a' || b.from === 'b' || b.from === 'off' ? b.from : /^[—–]/.test(b.text) ? (last === 'a' && !alone ? 'b' : 'a') : null);
+    });
+
     const speaking = (who: 'a' | 'b', t: number): number => {
       const i = tl.beats.findIndex((b) => t >= b.start - 0.05 && t < Math.min(b.end, b.start + 0.5 + b.text.length * 0.055));
-      if (i < 0 || !beats[i]!.text || (beats[i]!.from ?? 'a') !== who) return 0;
+      if (i < 0 || voices[i] !== who) return 0;
       return clamp(0.5 + 0.7 * Math.sin(t * 21) * Math.sin(t * 8.3 + 1));
     };
 
@@ -253,8 +260,8 @@ export const cartoon: SetModule = {
     const moods = (who: 'a' | 'b', t: number): number => {
       const i = Math.max(0, tl.beats.findLastIndex((b) => t >= b.start - 0.1));
       const b = beats[i]!;
-      const other = (b.from ?? 'a') !== who;
-      return b.animation === 'freeze' ? 0.9 : other && b.text && t > at(i).end - 0.2 ? 0.55 : id === 'door' && who === 'b' && i === 0 ? 0.8 : 0;
+      const other = voices[i] != null && voices[i] !== who;
+      return b.animation === 'freeze' ? 0.9 : other && t > at(i).end - 0.2 ? 0.55 : id === 'door' && who === 'b' && i === 0 ? 0.8 : 0;
     };
 
     const paint = (ctx: CanvasRenderingContext2D, t: number, boil: number) => {
@@ -281,11 +288,12 @@ export const cartoon: SetModule = {
       if (id === 'door' && walk('a', t) < 0.995) figure(ink, A, pose('a', stage.a, false));
       // the tail of the line: from the words to the mouth
       const i = tl.beats.findIndex((b) => b.text && t >= b.start + 0.05 && t < b.until - 0.34);
-      const b = i >= 0 ? beats[i]! : null;
-      if (b && isShown(-9) && b.animation !== 'note') {
+      const b = i >= 0 && voices[i] ? beats[i]! : null;
+      // the author signs where the tail was
+      if (b && isShown(-9) && b.animation !== 'note' && !(tl.signature && t > tl.signature.in - 0.1)) {
         const bl = blocks.find((x) => x.beat === i)!;
         const y0 = bl.rect.y + bl.rect.h + 14;
-        const who = b.from === 'off' ? null : b.from === 'b' ? stage.b : stage.a;
+        const who = voices[i] === 'off' ? null : voices[i] === 'b' ? stage.b : stage.a;
         const grow = easeOut(clamp((t - at(i).start) / 0.35), 3);
         const from: P = [clamp((who ? who.x : id === 'door' ? 900 : 1010) * 0.62 + 540 * 0.38, 300, 780), y0];
         const h = who ? (who.sit ? 0.86 : 0.98) * (who.height ?? 620) : 0;

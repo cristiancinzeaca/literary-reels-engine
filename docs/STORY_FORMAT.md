@@ -55,7 +55,7 @@ A scene is a text, or an object with any of these fields:
 | `text` | what is written on screen, up to 180 characters. `*cursiva*`, `~~tachado~~`, `\|` for a line break. Leave it out for a voice off screen or a scene without words |
 | `narration` | what is said, when it differs from the text. `false`: this scene is silent |
 | `voice` | another voice for this line |
-| `from` | who speaks: a name in `chat`; `"a"`, `"b"` or `"off"` in `cartoon` |
+| `from` | who speaks: a name in `chat`; `"a"`, `"b"` or `"off"` in `cartoon`. In `cartoon`, lines that start with a dash take turns when it is left out, and lines without a dash are captions |
 | `seconds` | minimum time on screen |
 | `pause` | extra silence afterwards, up to 6 s |
 | `image` | `"asset:<id>"` or a path relative to the JSON file (JPEG, PNG, WebP) |

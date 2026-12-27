@@ -1315,7 +1315,7 @@
           "type": "string"
         },
         "from": {
-          "description": "Who speaks, in templates with characters: a name in \"chat\", \"a\" | \"b\" | \"off\" in \"cartoon\"",
+          "description": "Who speaks, in templates with characters: a name in \"chat\"; \"a\", \"b\" or \"off\" in \"cartoon\", where lines that start with a dash take turns if it is left out and the others are captions",
           "type": "string",
           "maxLength": 40
         },

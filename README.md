@@ -18,6 +18,10 @@ Everything runs on your computer. No accounts, no paid services, no stock footag
 ./reels render --input examples/minimal.json         # the first film, in out/ready/
 ```
 
+The covers of the ten demonstration films ([stories](content/demos.json), `npm run demos` to make them again):
+
+![Covers of the ten demonstration films](docs/demos.jpg)
+
 On Windows: install [Node 22](https://nodejs.org), then `npm ci`, `npm run setup` and `npm run render -- --input examples/minimal.json`.
 
 **Agents: read [AGENT.md](AGENT.md).** It is the complete manual, from installing to statistics.

@@ -57,7 +57,7 @@
       "engine": "piper",
       "model": "es_ES-sharvard-medium",
       "speaker": 1,
-      "rate": 0.9,
+      "rate": 0.82,
       "pitch": -0.8,
       "space": "room"
     },

@@ -88,7 +88,7 @@ const SceneObject = z.object({
   text: z.string().max(180).default('').describe('Written on screen. *italic*, ~~struck out~~, | for a line break. Leave it out for a voice off screen or a wordless scene'),
   narration: z.union([z.string().max(240), z.literal(false)]).optional().describe('What is said, when it differs from the text. false = this scene is silent'),
   voice: z.string().optional().describe('Voice preset of config/brand.json for this line only'),
-  from: z.string().max(40).optional().describe('Who speaks, in templates with characters: a name in "chat", "a" | "b" | "off" in "cartoon"'),
+  from: z.string().max(40).optional().describe('Who speaks, in templates with characters: a name in "chat"; "a", "b" or "off" in "cartoon", where lines that start with a dash take turns if it is left out and the others are captions'),
   seconds: z.number().min(0.3).max(20).optional().describe('Minimum time this scene stays on screen'),
   pause: z.number().min(0).max(6).optional().describe('Extra silence after the scene'),
   image: z.string().optional().describe('"asset:<id>" from the library, or a path relative to the JSON file'),
