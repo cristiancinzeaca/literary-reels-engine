@@ -1,0 +1,354 @@
+{
+  "id": "el-tique",
+  "title": "El tique",
+  "template": "receipt",
+  "theme": "satire",
+  "status": "pass",
+  "seconds": 22.63,
+  "loop": false,
+  "narrated": true,
+  "music": "crooked-waltz",
+  "aiLabel": {
+    "needed": true,
+    "why": "the voice is synthetic"
+  },
+  "tookSeconds": 479.5,
+  "renderedAt": "2026-12-27T22:22:12.966Z",
+  "technical": {
+    "status": "pass",
+    "checks": [
+      {
+        "id": "duplicate-id",
+        "level": "pass",
+        "message": "the id is new"
+      },
+      {
+        "id": "originality",
+        "level": "pass",
+        "message": "nothing too close to the other 6 stories"
+      },
+      {
+        "id": "template-repetition",
+        "level": "pass",
+        "message": "the template has rested"
+      },
+      {
+        "id": "hook-length",
+        "level": "pass",
+        "value": 3,
+        "limit": 9,
+        "message": "the hook has 3 words"
+      },
+      {
+        "id": "cliche",
+        "level": "pass",
+        "message": "none of the usual motivational formulas"
+      },
+      {
+        "id": "engagement-bait",
+        "level": "pass",
+        "message": "nobody is asked to comment, tag or share"
+      },
+      {
+        "id": "attribution",
+        "level": "pass",
+        "message": "no quotations and no borrowed names"
+      },
+      {
+        "id": "spanish-punctuation",
+        "level": "pass",
+        "message": "Spanish punctuation is correct"
+      },
+      {
+        "id": "line-length",
+        "level": "pass",
+        "message": "every line fits its set"
+      },
+      {
+        "id": "assets",
+        "level": "pass",
+        "message": "every picture and sound was found"
+      },
+      {
+        "id": "hook-time",
+        "level": "pass",
+        "value": 0.7,
+        "limit": 2,
+        "message": "the hook is complete at 0.70 s"
+      },
+      {
+        "id": "duration",
+        "level": "pass",
+        "value": 22.63,
+        "limit": "12-25",
+        "message": "22.6 s"
+      },
+      {
+        "id": "reading-speed",
+        "level": "pass",
+        "value": 8.21,
+        "limit": 15,
+        "scene": 1,
+        "message": "fastest line: 8.2 characters per second"
+      },
+      {
+        "id": "reading-time",
+        "level": "pass",
+        "value": 2.08,
+        "limit": 1.4,
+        "scene": 2,
+        "message": "the shortest line stays 2.1 s"
+      },
+      {
+        "id": "last-line-time",
+        "level": "pass",
+        "value": 4.4,
+        "limit": 2,
+        "message": "the last line has 4.4 s to land"
+      },
+      {
+        "id": "subtitle-timing",
+        "level": "pass",
+        "message": "every spoken word has its time and none runs into the next scene"
+      },
+      {
+        "id": "text-visible",
+        "level": "pass",
+        "message": "every line is on screen when it should be"
+      },
+      {
+        "id": "contrast",
+        "level": "pass",
+        "value": "3.6:1 (weakest part 3.3:1)",
+        "limit": "3:1",
+        "scene": 0,
+        "message": "lowest text contrast is in hook",
+        "hint": "try another seed or template"
+      },
+      {
+        "id": "safe-area",
+        "level": "pass",
+        "value": "0.0 %",
+        "limit": "0 %",
+        "scene": -1,
+        "message": "all text is inside the area Facebook and Instagram leave free"
+      },
+      {
+        "id": "text-overflow",
+        "level": "pass",
+        "value": "11.3 %",
+        "limit": "1.2 %",
+        "scene": 5,
+        "message": "no line is cut by the frame"
+      },
+      {
+        "id": "text-size",
+        "level": "pass",
+        "value": "44 px",
+        "limit": "38 px",
+        "scene": 2,
+        "message": "the smallest line is in scenes[1]"
+      },
+      {
+        "id": "signature",
+        "level": "pass",
+        "value": "5.1:1",
+        "message": "signed \"Cristian C.\""
+      },
+      {
+        "id": "resolution",
+        "level": "pass",
+        "message": "1080x1920",
+        "limit": "1080x1920"
+      },
+      {
+        "id": "frame-rate",
+        "level": "pass",
+        "message": "30/1 fps, constant",
+        "limit": "30/1"
+      },
+      {
+        "id": "video-codec",
+        "level": "pass",
+        "message": "h264 High, yuv420p, bt709"
+      },
+      {
+        "id": "length",
+        "level": "pass",
+        "message": "22.63 s (679 frames)",
+        "limit": "12-25 s"
+      },
+      {
+        "id": "audio-codec",
+        "level": "pass",
+        "message": "aac 48000 Hz, 2 channels, 196 kb/s"
+      },
+      {
+        "id": "audio-length",
+        "level": "pass",
+        "message": "audio and video end within 0.07 s"
+      },
+      {
+        "id": "bitrate",
+        "level": "pass",
+        "message": "14.7 Mb/s, 39.7 MB",
+        "limit": "25 Mb/s, 300 MB"
+      },
+      {
+        "id": "fast-start",
+        "level": "pass",
+        "message": "index at the front of the file"
+      },
+      {
+        "id": "edit-list",
+        "level": "pass",
+        "message": "no edit lists"
+      },
+      {
+        "id": "decoding",
+        "level": "pass",
+        "message": "every frame decodes without errors"
+      },
+      {
+        "id": "frame-count",
+        "level": "pass",
+        "message": "679 frames decoded of 679"
+      },
+      {
+        "id": "opening",
+        "level": "pass",
+        "message": "there is a picture from the first frame"
+      },
+      {
+        "id": "black-frames",
+        "level": "pass",
+        "message": "no unintended black"
+      },
+      {
+        "id": "blank-frames",
+        "level": "pass",
+        "message": "no empty frames"
+      },
+      {
+        "id": "frozen-frames",
+        "level": "pass",
+        "message": "the picture never freezes"
+      },
+      {
+        "id": "silence",
+        "level": "pass",
+        "message": "no dead air"
+      },
+      {
+        "id": "opening-motion",
+        "level": "pass",
+        "message": "average change 0.86 in the first two seconds"
+      },
+      {
+        "id": "loudness",
+        "level": "pass",
+        "message": "-14.3 LUFS",
+        "limit": "-14 ±1"
+      },
+      {
+        "id": "true-peak",
+        "level": "pass",
+        "message": "-1.6 dBTP",
+        "limit": "-0.8 dBTP"
+      },
+      {
+        "id": "voice-clarity",
+        "level": "pass",
+        "message": "the narrator is at least 31.0 dB above music and foley",
+        "limit": "9 dB"
+      }
+    ],
+    "corrections": []
+  },
+  "artistic": {
+    "judgedBy": null,
+    "note": "Technical checks do not say whether the film is good. Look at the cover and the storyboard, listen once, answer these questions and record the verdict with `npm run review`.",
+    "questions": [
+      "Would you keep watching after the first two seconds, without sound?",
+      "Does each line change what the previous one meant?",
+      "Does the last line surprise, and is it left unexplained?",
+      "Is there a concrete object, person or gesture, or only ideas?",
+      "Does the voice, if there is one, sound right for this character?",
+      "Could another account have published it? If so, why publish it?"
+    ]
+  },
+  "decisions": {
+    "template": "receipt",
+    "seed": 88841,
+    "narrator": "narrador",
+    "music": "crooked-waltz",
+    "ambience": "supermarket",
+    "textScale": 1,
+    "boost": 0
+  },
+  "timeline": [
+    {
+      "scene": 0,
+      "role": "hook",
+      "text": "1 INFANCIA GRATIS",
+      "heard": "",
+      "from": 0.12,
+      "readyBy": 2.14,
+      "until": 2.74
+    },
+    {
+      "scene": 1,
+      "role": "body",
+      "text": "1 TÍTULO QUE NO USÓ 21.400",
+      "heard": "",
+      "from": 2.74,
+      "readyBy": 5.5,
+      "until": 6.1
+    },
+    {
+      "scene": 2,
+      "role": "body",
+      "text": "1 BODA 18.000",
+      "heard": "",
+      "from": 6.1,
+      "readyBy": 7.79,
+      "until": 8.39
+    },
+    {
+      "scene": 3,
+      "role": "body",
+      "text": "1 DIVORCIO 26.000",
+      "heard": "",
+      "from": 8.39,
+      "readyBy": 10.4,
+      "until": 11
+    },
+    {
+      "scene": 4,
+      "role": "body",
+      "text": "2.080 LUNES SIN DEVOLUCIÓN",
+      "heard": "",
+      "from": 11,
+      "readyBy": 13.77,
+      "until": 14.37
+    },
+    {
+      "scene": 5,
+      "role": "body",
+      "text": "SU CAMBIO NINGUNO",
+      "heard": "",
+      "from": 14.37,
+      "readyBy": 16.39,
+      "until": 17.39
+    },
+    {
+      "scene": 6,
+      "role": "close",
+      "text": "",
+      "heard": "¿Quiere bolsa?",
+      "from": 17.39,
+      "readyBy": 18.24,
+      "until": 22.63
+    }
+  ]
+}

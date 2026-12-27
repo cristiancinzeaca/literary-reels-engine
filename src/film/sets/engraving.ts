@@ -14,15 +14,19 @@ const PLATE = { top: { x: 540, y: 1168, w: 952, h: 1180 }, low: { x: 540, y: 560
 const SCENE = PHOTO_GLSL + /* glsl */ `
 uniform vec4 uCut;     // progress of the engraving, light x, light y, strength of the moving light
 uniform vec4 uAccent;  // colour, strength
+uniform vec2 uTone;    // how each picture has to be developed
 float line(float u,float along,float w,float gap,float s){
   float id=floor(u);u+=.55*(vn(vec2(along*.007,id*.61+s))-.5)*(1.-w)*.6;
   w*=.86+.30*hash1(id+s*17.)*vn(vec2(along*.02,id+s));float f=abs(fract(u)-.5)*2.;float aa=1.9/gap;return smoothstep(w+aa,w-aa,f)*step(.02,w);}
-float burin(sampler2D pic,sampler2D dep,vec2 px,vec4 cam,vec4 per,vec4 par,out vec3 tint){
+float burin(sampler2D pic,sampler2D dep,vec2 px,vec4 cam,vec4 per,vec4 par,float tone,out vec3 tint){
   vec3 b=behind(dep,px,cam,per,par);vec2 q=b.xy;float z=b.z;
-  vec3 v=textureLod(pic,q,per.z+1.6).rgb;float l=dot(v,vec3(.34,.52,.14));
+  vec3 v=textureLod(pic,q,per.z+1.6).rgb;vec3 W=vec3(.34,.52,.14);
   tint=v;
+  /* an engraver opens the shadows and separates each thing from what is behind it */
+  float l=pow(max(dot(v,W),0.),tone),m=pow(max(dot(textureLod(pic,q,6.6).rgb,W),0.),tone);
+  l=mix(l,l*.50/max(m,.16),.55);l+=(l-mix(m,.5,.55))*.45;
   float d=length(px-uCut.yz);l*=1.+uCut.w*(exp(-d*d/110000.)-.25);
-  l=smoothstep(.015,.80,pow(max(l,0.),.70));
+  l=smoothstep(.06,.86,l);
   float t=1.-l;
   /* coordinates engraved on the plate, not on the lens */
   vec2 P=(q-.5)/per.xy;float gap=9.2;
@@ -48,9 +52,9 @@ vec3 scene(vec2 px,inout float mask){
   col*=1.-.10*smoothstep(3.,0.,abs(box-22.));col*=1.+.05*smoothstep(26.,14.,box);
   if(box<0.){
     vec3 ta,tb;float k=uCross.x,ink;
-    if(k>=1.)ink=burin(uPicB,uDepB,px,uCamB,uPerB,uParB,tb);
-    else if(k<=0.){ink=burin(uPicA,uDepA,px,uCamA,uPerA,uParA,tb);}
-    else{float A=burin(uPicA,uDepA,px,uCamA,uPerA,uParA,ta),B=burin(uPicB,uDepB,px,uCamB,uPerB,uParB,tb);float n=vn(px*.035);float m=smoothstep(n-.08,n+.08,k*1.16-.08);ink=mix(A,B,m);tb=mix(ta,tb,m);}
+    if(k>=1.)ink=burin(uPicB,uDepB,px,uCamB,uPerB,uParB,uTone.y,tb);
+    else if(k<=0.){ink=burin(uPicA,uDepA,px,uCamA,uPerA,uParA,uTone.x,tb);}
+    else{float A=burin(uPicA,uDepA,px,uCamA,uPerA,uParA,uTone.x,ta),B=burin(uPicB,uDepB,px,uCamB,uPerB,uParB,uTone.y,tb);float n=vn(px*.035);float m=smoothstep(n-.08,n+.08,k*1.16-.08);ink=mix(A,B,m);tb=mix(ta,tb,m);}
     /* a wash of colour laid by hand on whatever gives light */
     if(uAccent.w>0.){float warm=smoothstep(.42,.86,dot(tb,vec3(.4,.4,.2)));col=mix(col,col*uAccent.rgb*1.6,warm*uAccent.w*smoothstep(.5,1.,uCut.x)*(.82+.3*fib));}
     ink*=.93-.25*smoothstep(.55,.8,vn(px*.21)*.6+vn(px*.03)*.4);
@@ -73,6 +77,7 @@ export const engraving: SetModule = {
     const blocks = pages(tl, box, { face: { font: 'ibarra', weight: 700 }, min: 76 * k, max: 118 * k, align: 'center', valign: 'middle', leading: 1.0, maxLines: 3 });
     const accent = /^#[0-9a-f]{6}$/i.test(String(reel.props.accent ?? '')) ? hexLin(String(reel.props.accent)) : null;
     const D = tl.duration;
+    const tones = plan.shots.map((_, i) => plan.develop(i));
     return {
       scene: SCENE,
       ink: 'dark',
@@ -91,6 +96,7 @@ export const engraving: SetModule = {
           uniforms: {
             ...s.uniforms,
             uCross: [s.mix, 1, 1, 0],
+            uTone: [tones[Math.max(0, s.mix < 1 ? s.shot - 1 : s.shot)]!, tones[s.shot]!],
             uCut: [0.30 + 0.70 * easeInOut(clamp((t + 0.35) / 2.1)), rect.x + 300 * Math.sin(u * 4.2 - 1.2) + drift(t, D, 3, 40), rect.y - 120 + 190 * Math.cos(u * 3.1), 0.42 * smoothstep(0.8, 2.6, t)],
             uAccent: accent ? [...accent, 0.9] : [1, 1, 1, 0],
           },

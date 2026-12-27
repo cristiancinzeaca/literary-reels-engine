@@ -195,7 +195,13 @@ export const planShots = (
     }
     return sum / n;
   };
-  return { shots, at, camera, lumaBehind, kindOf: (i: number) => KIND[shots[i]!.kind] };
+  /** The exponent that brings the middle grey of a picture to the middle of the scale: photographs arrive dark, pale and in between. */
+  const develop = (i: number): number => {
+    const map = lumaMap(shots[Math.max(0, i)]!.pic);
+    const l = Array.from({ length: 20 * 36 }, (_, k) => map(((k % 20) + 0.5) / 20, (Math.floor(k / 20) + 0.5) / 36)).sort((a, b) => a - b);
+    return clamp(Math.log(0.5) / Math.log(clamp(l[l.length >> 1]!, 0.03, 0.95)), 0.34, 1.6);
+  };
+  return { shots, at, camera, lumaBehind, develop, kindOf: (i: number) => KIND[shots[i]!.kind] };
 };
 
 const maps = new WeakMap<object, (u: number, v: number) => number>();

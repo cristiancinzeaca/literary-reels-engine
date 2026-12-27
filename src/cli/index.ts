@@ -77,6 +77,9 @@ const report = (results: Result[], extra: Record<string, unknown> = {}): number 
   return code;
 };
 
+/** Files of the project are remembered by their place inside it, so that the folder can be moved. */
+const portable = (f: string): string => (f.startsWith(ROOT + path.sep) ? path.relative(ROOT, f).split(path.sep).join('/') : f);
+
 /** Shared by render, batch and retry. Results are written after every film: a stopped batch can continue. */
 const make = async (jobs: Job[], o: { skipDone: boolean }): Promise<number> => {
   const shop = openShop();
@@ -109,7 +112,7 @@ const make = async (jobs: Job[], o: { skipDone: boolean }): Promise<number> => {
         r = { id, title: job.story.title ?? id, template: job.story.template ?? null, theme: job.story.theme, status: 'fail', seconds: null, loop: false, narrated: false, music: null, files: null, aiLabel: null, corrections: [], artistic: { judgedBy: null, note: '', questions: [] }, tookSeconds: 0, error: message, technical: summarise([{ id: 'render', level: 'fail', message }]) };
       }
       results.push(r);
-      updateIndex(shop.out, r, { hash, source: job.source, date: job.story.date });
+      updateIndex(shop.out, r, { hash, source: portable(job.source), date: job.story.date });
       if (official && r.files && r.template) {
         const l = readLedger(ROOT);
         remember(l, { id, title: r.title, theme: job.story.theme, emotion: job.story.emotion, style: job.story.style, template: r.template, lines: storyLines(job), seconds: r.seconds!, narrated: r.narrated, music: r.music, status: r.status === 'fail' ? 'rejected' : 'ready', renderedAt: new Date().toISOString(), planned: job.story.date, description: job.story.facebook?.description ?? '', hashtags: job.story.facebook?.hashtags ?? [] });
@@ -133,7 +136,7 @@ const commands: Record<string, () => Promise<number>> = {
 
   async retry() {
     const out = flag.out ? here(flag.out) : path.join(ROOT, 'out');
-    const failed = readIndex(out).films.filter((f) => f.status === 'fail');
+    const failed = readIndex(out).films.filter((f) => f.status === 'fail').map((f) => ({ ...f, source: f.source && path.resolve(ROOT, f.source) }));
     if (inputs().length) return make(loadJobs().filter((j) => failed.some((f) => f.id === j.story.id)), { skipDone: false });
     const lost = failed.filter((f) => !f.source || !existsSync(f.source));
     const jobs = [...new Set(failed.filter((f) => !lost.includes(f)).map((f) => f.source))].flatMap((src) => loadJobs([src]).filter((j) => failed.some((f) => f.id === j.story.id)));

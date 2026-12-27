@@ -1,0 +1,58 @@
+{
+  "id": "el-tique",
+  "title": "El tique",
+  "theme": "satire",
+  "emotion": [
+    "laughter",
+    "identification",
+    "discomfort"
+  ],
+  "style": "dark-comedy",
+  "template": "receipt",
+  "hook": {
+    "text": "1 INFANCIA | GRATIS"
+  },
+  "scenes": [
+    {
+      "text": "1 TÍTULO QUE NO USÓ | 21.400"
+    },
+    {
+      "text": "1 BODA | 18.000"
+    },
+    {
+      "text": "1 DIVORCIO | 26.000"
+    },
+    {
+      "text": "2.080 LUNES | SIN DEVOLUCIÓN"
+    },
+    {
+      "text": "SU CAMBIO | NINGUNO"
+    }
+  ],
+  "close": {
+    "text": "",
+    "narration": "¿Quiere bolsa?",
+    "voice": "cajera"
+  },
+  "audio": {
+    "music": {
+      "mood": "crooked-waltz",
+      "volume": 0
+    },
+    "ambienceVolume": 0,
+    "effects": true
+  },
+  "options": {
+    "shop": "GRACIAS POR SU VIDA",
+    "date": ""
+  },
+  "facebook": {
+    "description": "Conserve el tique.\nNo sirve para nada, pero consérvelo.",
+    "hashtags": [
+      "satira",
+      "humornegro",
+      "microrrelato",
+      "literatura"
+    ]
+  }
+}

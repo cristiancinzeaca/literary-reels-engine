@@ -1,9 +1,10 @@
-# Optional. The project runs without Docker; this is for whoever prefers a closed box.
+# Optional. The project does not need Docker; this is for whoever prefers a closed box.
 #   docker build -t reels .
 #   docker run --rm -v "$PWD/content:/app/content" -v "$PWD/out:/app/out" -v "$PWD/editorial:/app/editorial" reels render --input content/story.json
 FROM node:22-bookworm-slim
+# chromium brings the system libraries that any browser needs; setup decides which browser draws best
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg chromium ca-certificates curl bzip2 && rm -rf /var/lib/apt/lists/*
-ENV REELS_BROWSER=/usr/bin/chromium ONNXRUNTIME_NODE_INSTALL=skip
+ENV ONNXRUNTIME_NODE_INSTALL=skip
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
