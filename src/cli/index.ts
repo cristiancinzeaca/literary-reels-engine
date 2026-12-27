@@ -14,7 +14,7 @@ import { ledgerPath, readLedger, remember, usedTemplates, writeLedger } from '..
 import { recommend } from '../editorial/recommend.ts';
 import { checkFile } from '../qa/file.ts';
 import { summarise } from '../qa/types.ts';
-import { editorialChecks } from './editorial-checks.ts';
+import { deliveredWith, editorialChecks } from './editorial-checks.ts';
 import { exportPosts, readIndex, storyHash, updateIndex } from './catalog.ts';
 import { doctor, findBrowser, setup } from './machine.ts';
 import { audition, planReel, produce, storyboard, type Job, type Result } from './produce.ts';
@@ -83,6 +83,7 @@ const make = async (jobs: Job[], o: { skipDone: boolean }): Promise<number> => {
   const ledger = readLedger(ROOT);
   const ids = jobs.map((j) => j.story.id);
   const used = usedTemplates(ledger, ids);
+  const delivered = deliveredWith(ROOT);
   const results: Result[] = [];
   const skipped: string[] = [];
   const official = !flag.draft && !flag.out;
@@ -101,7 +102,7 @@ const make = async (jobs: Job[], o: { skipDone: boolean }): Promise<number> => {
       if (jobs.length > 1) log(`--- ${i + 1} of ${jobs.length}: ${id}`);
       let r: Result;
       try {
-        r = await produce(job, shop, used, { force: flag.force!, draft: flag.draft!, frames: !flag['skip-frame-checks'], voice: voice(), fresh: flag.fresh!, template: template(), fix: !flag['no-fix'] }, editorialChecks(job.story, jobs.map((j) => j.story), ledger, used));
+        r = await produce(job, shop, used, { force: flag.force!, draft: flag.draft!, frames: !flag['skip-frame-checks'], voice: voice(), fresh: flag.fresh!, template: template(), fix: !flag['no-fix'] }, editorialChecks(job.story, jobs.map((j) => j.story), ledger, used, delivered));
       } catch (e) {
         const message = (e as Error).message.split('\n').slice(0, 6).join('\n');
         log(`[${id}] ${message}`);
@@ -149,9 +150,10 @@ const commands: Record<string, () => Promise<number>> = {
     const shop = openShop();
     const ledger = readLedger(ROOT);
     const used = usedTemplates(ledger, jobs.map((j) => j.story.id));
+    const delivered = deliveredWith(ROOT);
     const out = [];
     for (const job of jobs) {
-      const extra = editorialChecks(job.story, jobs.map((j) => j.story), ledger, used);
+      const extra = editorialChecks(job.story, jobs.map((j) => j.story), ledger, used, delivered);
       try {
         const p = await planReel(job, shop, used, { voice: voice(), template: template() });
         used.push(p.reel.template);

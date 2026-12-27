@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { exportPosts } from '../src/cli/catalog.ts';
-import { editorialChecks } from '../src/cli/editorial-checks.ts';
+import { deliveredWith, editorialChecks } from '../src/cli/editorial-checks.ts';
 import { TEMPLATES, THEMES, type TemplateId } from '../src/core/schema.ts';
 import { StorySchema } from '../src/core/story.ts';
 import { planCalendar } from '../src/editorial/calendar.ts';
@@ -93,6 +93,10 @@ test('echoes of earlier stories are noticed', () => {
   assert.equal(level('template-repetition', ['chat', 'letter']), 'pass');
   const published = ledger([film(1, { id: 'nueva', lines: ['Otra cosa.'], publications: [{ platform: 'facebook', date: '2027-01-02' }] })]);
   assert.equal(level('duplicate-id', [], story(), published), 'fail');
+  const told = deliveredWith(process.cwd());
+  assert.ok(told.length >= 10);
+  const echo = editorialChecks(story({ hook: 'Papá, me voy mañana.' }), [], ledger([]), [], told).find((c) => c.id === 'originality')!;
+  assert.equal(echo.level, 'fail', 'the demonstration films count as already told');
 });
 
 test('rendering again keeps publications and numbers', () => {

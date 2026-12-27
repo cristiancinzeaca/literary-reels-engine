@@ -47,7 +47,7 @@ The films are drawn by a browser without a window, with WebGL2. The graphics car
 | What you see | What to do |
 |---|---|
 | `the browser opens but offers no WebGL2` | try `--gl swangle`, `--gl egl` or `--gl angle-egl`; when one works, write it in `.env` as `REELS_GL=swangle` |
-| `error while loading shared libraries: libnss3.so` (or another) | the system lacks the libraries of a browser. Without administrator rights: `./reels setup` tries a Chromium that brings its own. With them: `npx playwright install-deps chromium` |
+| `error while loading shared libraries: libnss3.so` (or another) | the system lacks the libraries of a browser. Without administrator rights: `./reels setup` falls back to a Chromium that brings the few it needs. With them: `npx playwright install-deps chromium` |
 | It stops with `Target closed` or `Page crashed` | memory. Add `--concurrency 1`; close other programs |
 | You have a good Chrome elsewhere | `REELS_BROWSER=/path/to/chrome` in `.env` |
 

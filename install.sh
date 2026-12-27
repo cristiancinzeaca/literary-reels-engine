@@ -27,11 +27,9 @@ done
 say() { printf '\n== %s\n' "$*"; }
 stop() { printf '\nerror: %s\n' "$1" >&2; [ $# -gt 1 ] && printf '  -> %s\n' "$2" >&2; exit 1; }
 
-touch .write-test 2>/dev/null || stop "this folder is read-only" "copy the project to a folder of yours, for example /workspace/shared/literary-reels-engine"
-rm -f .write-test
-
 # caches and temporary files stay here: in some machines /tmp is small and HOME is read-only
-mkdir -p .cache/tmp .cache/npm .cache/node/bin
+mkdir -p .cache/tmp .cache/npm .cache/node/bin 2>/dev/null && (: > .cache/tmp/write-test) 2>/dev/null \
+  || stop "this folder is read-only" "copy the project to a folder of yours, for example /workspace/shared/literary-reels-engine"
 export TMPDIR="$HERE/.cache/tmp" npm_config_cache="$HERE/.cache/npm" npm_config_update_notifier=false
 # the voice engine must not look for graphics-card libraries that nobody here will use
 export ONNXRUNTIME_NODE_INSTALL=skip ONNXRUNTIME_NODE_INSTALL_CUDA=skip
@@ -70,7 +68,7 @@ if ! node_ok; then
   else
     stop "Node could not be downloaded" "allow nodejs.org or registry.npmjs.org in the network settings, or install Node 22 by hand"
   fi
-  rm -f "$T" "$TMPDIR/npm.tgz"
+  : > "$T"; [ ! -e "$TMPDIR/npm.tgz" ] || : > "$TMPDIR/npm.tgz"   # give the space back
   node_ok || stop "the downloaded Node does not run on this machine" "install Node 22 by hand and run ./install.sh again"
 fi
 echo "node $(node -v), npm $(npm -v)"

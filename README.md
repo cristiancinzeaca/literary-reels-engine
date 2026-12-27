@@ -8,7 +8,7 @@ Everything runs on your computer. No accounts, no paid services, no stock footag
 
 - **22 film sets**, not backgrounds: a slide projector that goes back to a photograph, a phone where someone types and thinks better of it, a till receipt that charges for a life, a head cut open like a block of flats, a letter written by hand.
 - **Original sound.** Music composed for each film, ambience, 62 effects and seven Spanish voices, all made here.
-- **Quality control** with more than forty checks per film. What is technical is corrected automatically; what is not is rejected with a reason.
+- **Quality control** with about forty checks per film. What is technical is corrected automatically; what is not is rejected with a reason.
 - **Memory.** Every story, publication and number is kept, to avoid repeating and to learn. It does not draw conclusions from little data.
 
 ## Start

@@ -10,6 +10,19 @@ import type { Check } from './types.ts';
 const STRIKES = ['typewriter', 'letter', 'chat', 'blank-page'];
 const nameOf = (i: number, n: number): string => (i === 0 ? 'hook' : i === n - 1 ? 'close' : `scenes[${i - 1}]`);
 
+/** An option that does not exist would be ignored in silence, and the film would not be the one that was asked for. */
+const checkOptions = (reel: ResolvedReel): Check[] => {
+  const known = TEMPLATE_META[reel.template].props;
+  return Object.entries(reel.props).flatMap(([key, v]): Check[] => {
+    const p = known.find((x) => x.key === key);
+    if (!p) return [{ id: 'options', level: 'warn', value: key, message: `"${reel.template}" has no option "${key}"`, hint: known.length ? `it knows ${known.map((x) => x.key).join(', ')}` : 'this template has no options' }];
+    // only when the documentation is a closed list of words
+    const words = [...p.type.matchAll(/"([^"]+)"/g)].map((m) => m[1]!);
+    const closed = words.length > 1 && !p.type.replace(/"[^"]+"/g, '').replace(/[|\s]/g, '').length;
+    return closed && typeof v === 'string' && !words.includes(v) ? [{ id: 'options', level: 'fail', value: v, message: `"${key}" cannot be "${v}" in "${reel.template}"`, hint: `choose ${words.join(', ')}` }] : [];
+  });
+};
+
 /** What can be judged before spending a second of render time. */
 export const checkText = (reel: ResolvedReel): Check[] => {
   const out: Check[] = [];
@@ -53,6 +66,8 @@ export const checkText = (reel: ResolvedReel): Check[] => {
   for (const [i, b] of beats.entries()) for (const c of b.sounds) if (!(FOLEY_IDS as readonly string[]).includes(c.sound) && !/[:/.]/.test(c.sound)) out.push({ id: 'sound', level: 'fail', value: c.sound, message: `${nameOf(i, beats.length)}: there is no sound called "${c.sound}"`, hint: 'list them with `npm run assets -- --kind sound`, or write "asset:<id>" for a file of yours' });
   const work = reel.signature && typeof reel.signature === 'object' ? reel.signature.work : undefined;
   out.push(...checkLanguage(beats.flatMap((b) => [plainText(b.text), b.say ?? '']).filter(Boolean), reel.post.caption, work));
+  const options = checkOptions(reel);
+  out.push(...(options.length ? options : [{ id: 'options', level: 'pass' as const, message: 'every option exists' }]));
   if (!out.some((c) => c.id === 'spanish-punctuation')) out.push({ id: 'spanish-punctuation', level: 'pass', message: 'Spanish punctuation is correct' });
   if (!out.some((c) => c.id === 'line-length')) out.push({ id: 'line-length', level: 'pass', message: 'every line fits its set' });
   return out;

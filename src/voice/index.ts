@@ -154,7 +154,7 @@ export const voiceStem = (n: Narration, tl: Timeline): Stereo | null => {
       for (let j = 0; j < x.length; j++) x[j] = (Math.tanh((x[j]! / top) * 2.6) / Math.tanh(2.6)) * 0.42;
     }
     const dry: Stereo = { l: x, r: x.slice() };
-    const wet = c.preset.space === 'cathedral' ? reverb(dry, 'cathedral', 0.36, 1, 210) : c.preset.space === 'room' ? reverb(dry, 'room', 0.26, 1, 200) : c.preset.space === 'telephone' ? reverb(dry, 'close', 0.05, 1, 300) : reverb(dry, 'close', 0.10, 1, 240);
+    const wet = c.preset.space === 'cathedral' ? reverb(dry, 'cathedral', 0.36, 1, 210) : c.preset.space === 'room' ? reverb(dry, 'room', 0.15, 1, 200) : c.preset.space === 'telephone' ? reverb(dry, 'close', 0.05, 1, 300) : reverb(dry, 'close', 0.10, 1, 240);
     eachChannel(wet, (y) => {
       const f = Math.min(y.length, Math.round(0.05 * SR));
       for (let j = 0; j < f; j++) y[y.length - 1 - j]! *= j / f;

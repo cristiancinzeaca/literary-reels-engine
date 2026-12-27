@@ -1,11 +1,12 @@
 import { execFile } from 'node:child_process';
-import { accessSync, constants, createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { accessSync, chmodSync, constants, createReadStream, createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { promisify } from 'node:util';
+import { createBrotliDecompress } from 'node:zlib';
 import type { Brand } from '../core/schema.ts';
 import type { Check } from '../qa/types.ts';
 import { ffmpegPath, ffprobePath } from '../render/ffmpeg.ts';
@@ -206,6 +207,46 @@ const setupFfmpeg = async (root: string, log: (m: string) => void): Promise<stri
   throw new Error('no complete FFmpeg could be installed. Install one by hand and set FFMPEG_PATH and FFPROBE_PATH in .env');
 };
 
+/** The browser Remotion would have downloaded, for networks that only open through a proxy. */
+export const browserFromZip = async (root: string, url: string): Promise<string> => {
+  const dir = path.join(root, '.cache/tools/chrome-headless-shell');
+  mkdirSync(dir, { recursive: true });
+  const zip = path.join(root, '.cache/tools/browser.zip');
+  await download(url, zip);
+  const inner = createRequire(require.resolve('@remotion/renderer'));
+  await (inner('extract-zip') as (z: string, o: { dir: string }) => Promise<void>)(zip, { dir });
+  rmSync(zip, { force: true });
+  const exe = readdirSync(dir, { recursive: true }).map(String).find((f) => /^(chrome-headless-shell|headless_shell)(\.exe)?$/.test(path.basename(f)) && statSync(path.join(dir, f)).isFile());
+  if (!exe) throw new Error('the archive has no browser inside');
+  if (process.platform !== 'win32') chmodSync(path.join(dir, exe), 0o755);
+  return path.join(dir, exe);
+};
+
+/**
+ * Chromium packed as an npm module, for networks where only the npm registry is reachable. It needs very little of
+ * the system, and even that comes with it: the second answer runs it with its own libraries.
+ */
+export const browserFromNpm = async (root: string): Promise<[string, string]> => {
+  await npmInstall(root, ['@sparticuz/chromium@158.0.1']);
+  const bin = path.join(root, '.cache/tools/node_modules/@sparticuz/chromium/bin');
+  const dir = path.join(root, '.cache/tools/chromium');
+  mkdirSync(dir, { recursive: true });
+  const exe = path.join(dir, 'chrome-headless-shell');
+  for (const [from, to] of [['chromium.br', exe], ['swiftshader.tar.br', path.join(dir, 'swiftshader.tar')], ['al2023.tar.br', path.join(dir, 'libraries.tar')]] as const) {
+    await pipeline(createReadStream(path.join(bin, from)), createBrotliDecompress(), createWriteStream(to));
+    if (to.endsWith('.tar')) {
+      await run('tar', ['-xf', path.basename(to)], { cwd: dir });
+      rmSync(to);
+    }
+  }
+  chmodSync(exe, 0o755);
+  const wrapper = path.join(dir, 'with-libraries', 'chrome-headless-shell');
+  mkdirSync(path.dirname(wrapper), { recursive: true });
+  writeFileSync(wrapper, `#!/bin/sh\nLD_LIBRARY_PATH="${dir}/lib\${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" exec "${exe}" "$@"\n`);
+  chmodSync(wrapper, 0o755);
+  return [exe, wrapper];
+};
+
 const setupBrowser = async (root: string, log: (m: string) => void): Promise<string> => {
   const tried: string[] = [];
   const test = async (browser: string | null, name: string): Promise<string | null> => {
@@ -222,34 +263,38 @@ const setupBrowser = async (root: string, log: (m: string) => void): Promise<str
     const ok = await test(fixed, fixed);
     if (ok) return ok;
   }
-  // the shell that Remotion was tested with
+  // the shell that Remotion was tested with. In a process of its own: its downloader does not know about proxies and falls hard
+  let url = '';
   try {
-    if (!managedShell(root)) log('downloading Chrome Headless Shell');
-    const { ensureBrowser } = require('@remotion/renderer') as typeof import('@remotion/renderer');
-    await ensureBrowser({ logLevel: 'error' });
+    if (!managedShell(root)) {
+      log('downloading Chrome Headless Shell');
+      await run(process.execPath, ['-e', "require('@remotion/renderer').ensureBrowser({ logLevel: 'error' }).then(() => process.exit(0), (e) => { console.error(e.message); process.exit(1); })"], { cwd: root, maxBuffer: 1 << 24, timeout: 600000 });
+    }
     const ok = await test(null, 'Chrome Headless Shell');
     if (ok) return ok;
   } catch (e) {
-    tried.push(`download: ${(e as Error).message.split('\n')[0]}`);
+    const said = String((e as { stderr?: string }).stderr || (e as Error).message);
+    url = /https:\/\/remotion\.media\/[^\s?]+\.zip/.exec(said)?.[0] ?? '';
+    tried.push(`download: ${said.trim().split('\n')[0]!.slice(0, 160)}`);
+  }
+  if (url) {
+    try {
+      log('trying the same download with curl');
+      const ok = await test(await browserFromZip(root, url), 'Chrome Headless Shell');
+      if (ok) return ok;
+    } catch (e) {
+      tried.push(`curl: ${(e as Error).message.split('\n')[0]}`);
+    }
   }
   for (const b of systemBrowsers()) {
     const ok = await test(b, b);
     if (ok) return ok;
   }
   if (process.platform === 'linux' && process.arch === 'x64') {
-    // Chromium packed as an npm module, for networks where only the npm registry is reachable
     try {
       log('trying the Chromium that comes as an npm package');
-      await npmInstall(root, ['@sparticuz/chromium@138.0.2']);
-      const mod = path.join(root, '.cache/tools/node_modules/@sparticuz/chromium');
-      const chromium = ((await import(path.join(mod, 'build/index.js'))) as { default: { executablePath: () => Promise<string> } }).default;
-      const unpacked = await chromium.executablePath();
-      const dir = path.join(root, '.cache/tools/chromium');
-      mkdirSync(dir, { recursive: true });
-      for (const n of readdirSync(path.dirname(unpacked))) if (/^(chromium|lib.*\.so.*|vk_swiftshader_icd\.json)$/.test(n)) await run('cp', ['-r', path.join(path.dirname(unpacked), n), dir]);
-      const exe = path.join(dir, 'chrome-headless-shell');
-      renameSync(path.join(dir, 'chromium'), exe);
-      const ok = await test(exe, 'Chromium from npm');
+      const [alone, withLibraries] = await browserFromNpm(root);
+      const ok = (await test(alone, 'Chromium from npm')) ?? (await test(withLibraries, 'Chromium from npm, with its own system libraries'));
       if (ok) return ok;
     } catch (e) {
       tried.push(`npm chromium: ${(e as Error).message.split('\n')[0]}`);

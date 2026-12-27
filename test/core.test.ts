@@ -166,6 +166,8 @@ test('missing pictures, unknown sounds and hurried lines are caught without draw
   const failed = (o: Record<string, unknown>) => checkText(resolveReel(reel(o), brand)).filter((c) => c.level === 'fail').map((c) => c.id);
   assert.ok(failed({ template: 'photograph' }).includes('image-missing'));
   assert.ok(failed({ scenes: [{ text: 'Ni siquiera el viento.', sound: 'explosión' }] }).includes('sound'));
+  assert.ok(failed({ template: 'letter', hook: 'Hola.', options: { hand: 'antigua' } }).includes('options'), 'an option with a value that does not exist');
+  assert.ok(checkText(resolveReel(reel({ template: 'letter', hook: 'Hola.', options: { pluma: 'azul' } }), brand)).some((c) => c.id === 'options' && c.level === 'warn'));
   const r = resolveReel(reel(), brand);
   const checks = checkTiming(r, buildTimeline(r, { seed: r.seed }));
   for (const id of ['hook-time', 'duration', 'reading-speed', 'reading-time', 'last-line-time']) assert.ok(checks.some((c) => c.id === id), id);
