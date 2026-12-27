@@ -1,0 +1,647 @@
+{
+  "title": "The ten demonstration films",
+  "note": "Original texts written for this project. Seven new films, one per approach, and the three first demos remade.",
+  "stories": [
+    {
+      "id": "sale-en-todas",
+      "title": "Sale en todas",
+      "theme": "nostalgia",
+      "emotion": [
+        "nostalgia",
+        "realization"
+      ],
+      "style": "analog-photography",
+      "template": "slides",
+      "hook": {
+        "text": "Mi padre no sale en ninguna foto.",
+        "image": "asset:slide-beach",
+        "camera": {
+          "from": [
+            0.5,
+            0.31,
+            1.63
+          ],
+          "to": [
+            0.5,
+            0.311,
+            1.6
+          ]
+        },
+        "focus": 0.55
+      },
+      "scenes": [
+        {
+          "text": "Ni en la nieve.",
+          "image": "asset:slide-snow",
+          "camera": {
+            "from": [
+              0.56,
+              0.315,
+              1.62
+            ],
+            "to": [
+              0.56,
+              0.316,
+              1.59
+            ]
+          }
+        },
+        {
+          "text": "Ni en los cumpleaños.",
+          "image": "asset:slide-birthday",
+          "camera": {
+            "from": [
+              0.8,
+              0.65,
+              2.35
+            ],
+            "to": [
+              0.79,
+              0.64,
+              2.22
+            ]
+          }
+        },
+        {
+          "text": "Hoy he mirado mejor.",
+          "image": "asset:slide-beach",
+          "transition": "cut",
+          "camera": {
+            "from": [
+              0.5,
+              0.31,
+              1.63
+            ],
+            "to": [
+              0.5,
+              0.311,
+              1.6
+            ]
+          },
+          "note": "Same framing as the first time: the shadow is still out of the picture."
+        },
+        {
+          "seconds": 2.6,
+          "camera": {
+            "from": [
+              0.5,
+              0.311,
+              1.6
+            ],
+            "to": [
+              0.5,
+              0.6,
+              1.26
+            ]
+          },
+          "note": "The camera goes down and finds him: whoever takes the photograph leaves his shadow in it."
+        },
+        {
+          "seconds": 1.7,
+          "image": "asset:slide-snow",
+          "transition": "cut",
+          "camera": {
+            "from": [
+              0.5,
+              0.6,
+              1.34
+            ],
+            "to": [
+              0.5,
+              0.6,
+              1.28
+            ]
+          }
+        },
+        {
+          "seconds": 1.7,
+          "image": "asset:slide-birthday",
+          "transition": "cut",
+          "camera": {
+            "from": [
+              0.42,
+              0.6,
+              1.34
+            ],
+            "to": [
+              0.42,
+              0.6,
+              1.28
+            ]
+          }
+        }
+      ],
+      "close": {
+        "text": "Sale en todas.",
+        "image": "asset:slide-beach",
+        "transition": "cut",
+        "camera": {
+          "from": [
+            0.5,
+            0.6,
+            1.24
+          ],
+          "to": [
+            0.5,
+            0.57,
+            1.08
+          ]
+        }
+      },
+      "narration": false,
+      "audio": {
+        "music": "felt-piano"
+      },
+      "duration": {
+        "target": 23.5,
+        "max": 25
+      },
+      "facebook": {
+        "description": "En todas las familias hay alguien que hace las fotos.\nSe le reconoce porque no está.",
+        "hashtags": [
+          "microrrelato",
+          "literatura",
+          "nostalgia",
+          "familia"
+        ]
+      }
+    },
+    {
+      "id": "publicidad",
+      "title": "Publicidad",
+      "theme": "dark-humor",
+      "emotion": [
+        "laughter",
+        "surprise"
+      ],
+      "style": "cartoon",
+      "template": "cartoon",
+      "hook": {
+        "text": "—¿Antonio Ruiz?",
+        "from": "a"
+      },
+      "scenes": [
+        {
+          "text": "—Se mudó hace años.",
+          "from": "b"
+        },
+        {
+          "from": "a",
+          "animation": "leave",
+          "seconds": 1.9,
+          "note": "She checks the list and leaves without a word."
+        },
+        {
+          "text": "—¿Quién era, Antonio?",
+          "from": "off"
+        },
+        {
+          "text": "—Publicidad.",
+          "from": "b"
+        },
+        {
+          "from": "b",
+          "animation": "close-door",
+          "seconds": 1.2
+        }
+      ],
+      "close": {
+        "text": "«Volveré mañana, de 9 a 21 h.»",
+        "from": "a",
+        "animation": "note"
+      },
+      "narration": false,
+      "audio": {
+        "music": "limping-march"
+      },
+      "options": {
+        "scene": "door",
+        "a": "death",
+        "b": "old-man",
+        "sign": "A. RUIZ"
+      },
+      "facebook": {
+        "description": "Hay visitas a las que conviene no abrir.\nEl problema es que tienen la dirección.",
+        "hashtags": [
+          "humornegro",
+          "microrrelato",
+          "vineta",
+          "literatura"
+        ]
+      }
+    },
+    {
+      "id": "el-vecino",
+      "title": "El vecino",
+      "theme": "psychology",
+      "emotion": [
+        "identification",
+        "laughter",
+        "realization"
+      ],
+      "style": "psychological-symbolism",
+      "template": "head-house",
+      "hook": "En mi cabeza vive un vecino.",
+      "scenes": [
+        "De madrugada arrastra muebles.",
+        "Repite en voz alta lo que dije en 2009.",
+        "Anoche subí a quejarme."
+      ],
+      "close": "Me abrió mi madre.",
+      "narration": false,
+      "audio": {
+        "music": "pulse"
+      },
+      "options": {
+        "rooms": [
+          "entrance",
+          "furniture",
+          "archive",
+          "empty",
+          "door"
+        ],
+        "who": "old-woman"
+      },
+      "facebook": {
+        "description": "El vecino de arriba.\nMuy arriba.",
+        "hashtags": [
+          "psicologia",
+          "microrrelato",
+          "humor",
+          "literatura"
+        ]
+      }
+    },
+    {
+      "id": "objetos-perdidos",
+      "title": "Objetos perdidos",
+      "theme": "existentialism",
+      "emotion": [
+        "reflection",
+        "discomfort"
+      ],
+      "style": "cinematic-photography",
+      "template": "photograph",
+      "hook": {
+        "text": "—He perdido veinte años.",
+        "image": "asset:lost-counter",
+        "camera": "push-in",
+        "focus": 0.6,
+        "sound": {
+          "sound": "clock",
+          "at": 0,
+          "volume": -30,
+          "seconds": 16
+        }
+      },
+      "scenes": [
+        {
+          "text": "—¿Puede describirlos?",
+          "voice": "funcionario",
+          "image": "asset:lost-bell",
+          "camera": "drift",
+          "focus": 0.85,
+          "transition": "dissolve",
+          "sound": {
+            "sound": "service-bell",
+            "at": -0.55,
+            "volume": -20
+          }
+        },
+        {
+          "text": "—No.",
+          "seconds": 2.6,
+          "camera": "push-in"
+        },
+        {
+          "text": "—Pues elija.",
+          "voice": "funcionario",
+          "image": "asset:lost-aisle",
+          "camera": "push-in",
+          "focus": 0.35,
+          "transition": "dissolve"
+        }
+      ],
+      "close": {
+        "text": "—Nadie sabe describir los suyos.",
+        "voice": "funcionario",
+        "camera": "push-in"
+      },
+      "narration": "cliente",
+      "audio": {
+        "music": "chamber",
+        "ambience": "gallery"
+      },
+      "options": {
+        "look": "cinema",
+        "place": "top"
+      },
+      "facebook": {
+        "description": "Horario de la oficina: todos los días, hasta que se acaben.",
+        "hashtags": [
+          "microrrelato",
+          "filosofia",
+          "tiempo",
+          "literatura"
+        ]
+      }
+    },
+    {
+      "id": "el-tique",
+      "title": "El tique",
+      "theme": "satire",
+      "emotion": [
+        "laughter",
+        "identification",
+        "discomfort"
+      ],
+      "style": "dark-comedy",
+      "template": "receipt",
+      "hook": "1 INFANCIA | GRATIS",
+      "scenes": [
+        "1 TÍTULO QUE NO USÓ | 21.400",
+        "1 BODA | 18.000",
+        "1 DIVORCIO | 26.000",
+        "2.080 LUNES | SIN DEVOLUCIÓN",
+        "SU CAMBIO | NINGUNO"
+      ],
+      "close": {
+        "narration": "¿Quiere bolsa?",
+        "voice": "cajera"
+      },
+      "audio": {
+        "music": "crooked-waltz"
+      },
+      "options": {
+        "shop": "GRACIAS POR SU VIDA",
+        "date": ""
+      },
+      "facebook": {
+        "description": "Conserve el tique.\nNo sirve para nada, pero consérvelo.",
+        "hashtags": [
+          "satira",
+          "humornegro",
+          "microrrelato",
+          "literatura"
+        ]
+      }
+    },
+    {
+      "id": "abrigate",
+      "title": "Abrígate",
+      "theme": "relationships",
+      "emotion": [
+        "empathy",
+        "identification"
+      ],
+      "style": "conversation",
+      "template": "chat",
+      "hook": {
+        "text": "Papá, me voy mañana.",
+        "from": "yo"
+      },
+      "scenes": [
+        {
+          "text": "No sé cuándo volveré.",
+          "from": "yo"
+        },
+        {
+          "from": "Papá",
+          "seconds": 2.6,
+          "animation": "hesitate",
+          "note": "Writes, and thinks better of it."
+        },
+        {
+          "text": "Vale.",
+          "from": "Papá"
+        },
+        {
+          "from": "Papá",
+          "seconds": 3.4,
+          "animation": "hesitate",
+          "note": "Writes for a long time."
+        }
+      ],
+      "close": {
+        "text": "Abrígate.",
+        "from": "Papá"
+      },
+      "narration": false,
+      "audio": {
+        "music": "duet"
+      },
+      "options": {
+        "contact": "Papá",
+        "time": "23:47"
+      },
+      "facebook": {
+        "description": "Hay padres que no dicen «te quiero».\nMiran el tiempo que va a hacer.",
+        "hashtags": [
+          "padres",
+          "microrrelato",
+          "familia",
+          "literatura"
+        ]
+      }
+    },
+    {
+      "id": "la-llamada",
+      "title": "La llamada",
+      "theme": "mortality",
+      "emotion": [
+        "surprise",
+        "empathy",
+        "nostalgia"
+      ],
+      "style": "narrative-twist",
+      "template": "photograph",
+      "hook": {
+        "text": "Sigo llamando a casa de mi abuela.",
+        "image": "asset:phone-hall",
+        "camera": "push-in",
+        "focus": 0.55,
+        "sound": {
+          "sound": "phone-ring",
+          "at": 0.1,
+          "volume": -25
+        }
+      },
+      "scenes": [
+        {
+          "text": "Murió hace ocho años.",
+          "camera": "push-in"
+        },
+        {
+          "text": "Me gusta oír el timbre en aquel pasillo.",
+          "image": "asset:phone-close",
+          "camera": "drift",
+          "focus": 0.9,
+          "transition": "dissolve",
+          "sound": {
+            "sound": "phone-ring",
+            "at": 2.7,
+            "volume": -13
+          },
+          "seconds": 5.0
+        },
+        {
+          "text": "Anoche descolgaron.",
+          "image": "asset:phone-lit",
+          "camera": {
+            "from": [
+              0.5,
+              0.5,
+              1.08
+            ],
+            "to": [
+              0.5,
+              0.49,
+              1.2
+            ]
+          },
+          "focus": 0.55,
+          "transition": "cut",
+          "sound": {
+            "sound": "phone-pickup",
+            "at": -0.25,
+            "volume": -10
+          },
+          "pause": 0.5
+        }
+      ],
+      "close": {
+        "narration": "¿Has cenado?",
+        "voice": "abuela"
+      },
+      "narration": true,
+      "audio": {
+        "music": {
+          "mood": "cold-strings",
+          "volume": -2
+        },
+        "ambience": "corridor"
+      },
+      "options": {
+        "look": "cinema",
+        "place": "top"
+      },
+      "facebook": {
+        "description": "Hay números que no se borran de la agenda.\nPor si acaso.",
+        "hashtags": [
+          "microrrelato",
+          "abuela",
+          "literatura",
+          "cuentos"
+        ]
+      },
+      "duration": {
+        "target": 21,
+        "max": 25
+      }
+    },
+    {
+      "id": "la-silla-del-abuelo",
+      "title": "La silla del abuelo",
+      "theme": "nostalgia",
+      "emotion": [
+        "nostalgia",
+        "surprise"
+      ],
+      "style": "visual-metaphor",
+      "template": "sunlit-room",
+      "hook": "Nadie se sienta en la silla del abuelo.",
+      "scenes": [
+        "Al principio, por respeto.",
+        "Luego, por costumbre.",
+        "Ahora, porque cojea."
+      ],
+      "close": "Como él.",
+      "narration": true,
+      "audio": {
+        "music": "felt-piano"
+      },
+      "options": {
+        "chair": "wobble"
+      },
+      "facebook": {
+        "description": "En todas las casas hay una silla que nadie mueve.",
+        "hashtags": [
+          "microrrelato",
+          "literatura",
+          "nostalgia",
+          "abuelos"
+        ]
+      }
+    },
+    {
+      "id": "carta-desde-la-residencia",
+      "title": "Carta desde la residencia",
+      "theme": "dark-humor",
+      "emotion": [
+        "empathy",
+        "laughter"
+      ],
+      "style": "typewriter",
+      "template": "typewriter",
+      "hook": "Estoy ~~solo~~ muy bien.",
+      "scenes": [
+        "He hecho ~~cuatro~~ tres amigos.",
+        "No hace falta que vengas."
+      ],
+      "close": "~~Ven.~~",
+      "narration": false,
+      "audio": {
+        "music": "limping-march"
+      },
+      "options": {
+        "heading": "Querida hija:"
+      },
+      "facebook": {
+        "description": "Lo importante de una carta es lo que se tacha.",
+        "hashtags": [
+          "microrrelato",
+          "humornegro",
+          "literatura",
+          "cartas"
+        ]
+      }
+    },
+    {
+      "id": "hay-alguien-ahi",
+      "title": "¿Hay alguien ahí?",
+      "theme": "existentialism",
+      "emotion": [
+        "surprise",
+        "laughter"
+      ],
+      "style": "narrative-twist",
+      "template": "match",
+      "hook": "—¿Hay alguien ahí?",
+      "scenes": [
+        {
+          "narration": "Depende. ¿Quién lo pregunta?",
+          "voice": "dios"
+        },
+        "—Un ateo."
+      ],
+      "close": {
+        "narration": "Entonces, no.",
+        "voice": "dios"
+      },
+      "narration": true,
+      "audio": {
+        "music": "cold-strings"
+      },
+      "loop": true,
+      "facebook": {
+        "description": "Diálogo con poca luz.",
+        "hashtags": [
+          "microrrelato",
+          "filosofia",
+          "humor",
+          "literatura"
+        ]
+      }
+    }
+  ]
+}

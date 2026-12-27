@@ -1,0 +1,5 @@
+#!/bin/sh
+# Same as `npm run`, but it also finds the Node that ./install.sh may have placed inside the project.
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+[ -d "$HERE/.cache/tmp" ] && export TMPDIR="${REELS_TMP:-$HERE/.cache/tmp}"
+PATH="$HERE/.cache/node/bin:$PATH" exec node "$HERE/bin/reels.mjs" "$@"

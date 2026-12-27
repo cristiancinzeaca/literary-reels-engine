@@ -1,0 +1,49 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  # the same road an agent takes on a bare Linux computer: one script, no root, no FFmpeg
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: ubuntu, image: 'ubuntu:24.04' }
+          - { name: debian, image: 'debian:trixie' }
+    name: install on ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    timeout-minutes: 45
+    steps:
+      # the libraries that any computer with a desktop browser already has; the project itself installs nothing here
+      - run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates curl bzip2 xz-utils python3 libnss3 libnspr4 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 libatspi2.0-0
+      - uses: actions/checkout@v4
+      - run: useradd --create-home agent && chown -R agent .
+      - run: su agent -c './install.sh'
+      - run: su agent -c 'PATH="$PWD/.cache/node/bin:$PATH" npm test'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: film-${{ matrix.name }}
+          path: out/
+          if-no-files-found: ignore
+
+  windows:
+    name: checks on Windows
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run setup -- --skip-voice
+      - run: npm test
+      - run: npm run validate -- --input examples/weekly-calendar.json

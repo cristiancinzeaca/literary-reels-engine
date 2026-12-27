@@ -1,0 +1,9 @@
+{
+  "$schema": "../docs/story.schema.json",
+  "id": "ejemplo-guion",
+  "theme": "nostalgia",
+  "emotion": "nostalgia",
+  "note": "The whole story in one string: one line per scene. The first is the hook, the last is the close. A line that starts with > is heard and not written; ... on its own is a silent scene. Without a template the engine chooses one.",
+  "script": "El columpio sigue moviéndose.\nNo hay viento.\nNo hay niños.\nSolo costumbre.",
+  "narration": false
+}

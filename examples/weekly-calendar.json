@@ -1,0 +1,65 @@
+{
+  "$schema": "../docs/story.schema.json",
+  "title": "Semana del 4 de enero de 2027",
+  "note": "Seven stories, seven approaches, one file. `defaults` are shared and any story can override them. Render with: npm run batch -- --input examples/weekly-calendar.json",
+  "from": "2027-01-04",
+  "to": "2027-01-10",
+  "defaults": { "duration": { "max": 25 }, "facebook": { "hashtags": ["microrrelato", "literatura"] } },
+  "stories": [
+    {
+      "id": "412-dias", "title": "412 días", "date": "2027-01-04", "theme": "psychology", "emotion": ["identification", "laughter"], "template": "blank-page",
+      "hook": { "text": "Ya lo he superado.", "animation": "tremble" },
+      "scenes": [{ "text": "No llevo la cuenta.", "animation": "tick" }, { "text": "Han pasado 412 días." }],
+      "close": { "text": "Y seis horas.", "animation": "whisper" },
+      "facebook": { "description": "Estoy bien.\nLo tengo apuntado.", "hashtags": ["microrrelato", "rupturas", "literatura"] }
+    },
+    {
+      "id": "la-mesa", "title": "La mesa", "date": "2027-01-05", "theme": "aging", "emotion": ["empathy", "nostalgia"], "template": "table",
+      "hook": "En 1994 éramos once a la mesa.",
+      "scenes": ["En 2003, ocho.", "En 2016, cuatro.", "El año pasado, mi madre cenó sola."],
+      "close": { "text": "Este año ha comprado un plato de plástico.", "pause": 0.4 },
+      "narration": true, "audio": { "music": "felt-piano" }, "options": { "places": [11, 8, 4, 1, 2], "last": "child" },
+      "facebook": { "description": "Las familias también se cuentan en platos.", "hashtags": ["microrrelato", "familia", "literatura"] }
+    },
+    {
+      "id": "lista-de-la-compra", "title": "Lista de la compra", "date": "2027-01-06", "theme": "relationships", "emotion": ["empathy", "realization"], "template": "letter",
+      "hook": "Compra para ~~dos~~ uno.",
+      "scenes": ["Pan.", "~~Leche de avena.~~", "~~Sus yogures.~~"],
+      "close": "Café. Del que no le gustaba.",
+      "audio": { "music": "duet" }, "options": { "hand": "quick", "paper": "note", "layout": "list" },
+      "facebook": { "description": "Se nota antes en el carro que en la cara.", "hashtags": ["microrrelato", "rupturas", "literatura"] }
+    },
+    {
+      "id": "he-llegado-pronto", "title": "He llegado pronto", "date": "2027-01-07", "theme": "mortality", "emotion": ["laughter", "surprise"], "template": "cartoon",
+      "hook": { "text": "—¿Viene mucho por aquí?", "from": "a" },
+      "scenes": [{ "text": "—Por trabajo.", "from": "b" }, { "text": "—¿Y hoy?", "from": "a" }],
+      "close": { "text": "—Hoy he llegado pronto.", "from": "b" },
+      "audio": { "music": "limping-march" }, "options": { "scene": "bench", "a": "old-man", "b": "death" },
+      "facebook": { "description": "La puntualidad está sobrevalorada.", "hashtags": ["humornegro", "vineta", "microrrelato"] }
+    },
+    {
+      "id": "el-remero", "title": "El remero", "date": "2027-01-08", "theme": "philosophy", "emotion": ["reflection", "realization"], "template": "engraving",
+      "hook": { "text": "Remé toda la vida.", "image": "asset:boat-dawn", "camera": "push-in" },
+      "scenes": ["Hoy he mirado atrás.", "La barca seguía atada."],
+      "close": "La había atado yo.",
+      "narration": true, "audio": { "music": "chamber", "ambience": "sea" }, "options": { "accent": "#c8733c" },
+      "facebook": { "description": "No todos los nudos los hace otro.", "hashtags": ["microrrelato", "filosofia", "literatura"] }
+    },
+    {
+      "id": "sea-usted-feliz", "title": "Sea usted feliz", "date": "2027-01-09", "theme": "satire", "emotion": "laughter", "template": "rooftop-sign",
+      "hook": "Sea usted feliz",
+      "scenes": ["en cómodos plazos.", "Sin entrada."],
+      "close": "Sin salida.",
+      "audio": { "music": "crooked-waltz" },
+      "facebook": { "description": "Consulte condiciones.", "hashtags": ["satira", "microrrelato", "literatura"] }
+    },
+    {
+      "id": "avisa-cuando-llegues", "title": "Avisa cuando llegues", "date": "2027-01-10", "theme": "nostalgia", "emotion": ["nostalgia", "empathy"], "template": "night-train",
+      "hook": "Mi madre nunca dijo «te quiero».",
+      "scenes": ["Decía: «Avisa cuando llegues».", "Ayer llegué."],
+      "close": "No supe a quién avisar.",
+      "narration": "narradora", "audio": { "music": "felt-piano" },
+      "facebook": { "description": "Hay frases que solo se traducen años después.", "hashtags": ["madres", "microrrelato", "literatura"] }
+    }
+  ]
+}

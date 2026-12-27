@@ -1,0 +1,20 @@
+{
+  "$schema": "../docs/story.schema.json",
+  "id": "ejemplo-fotografias",
+  "title": "El muelle",
+  "theme": "philosophy",
+  "emotion": "reflection",
+  "style": "cinematic-photography",
+  "template": "photograph",
+  "note": "Pictures come from the library (asset:<id>) or from a path relative to this file. camera accepts a preset or [x, y, zoom]; focus goes from 0 (far) to 1 (near).",
+  "hook": { "text": "Alguien dejó una puerta en la playa.", "image": "asset:door-shore", "camera": "push-in", "focus": 0.6 },
+  "scenes": [
+    { "text": "Todos la rodean para pasar.", "camera": "push-in" },
+    { "text": "Yo he llamado.", "image": "asset:door-shore", "transition": "dip", "camera": { "from": [0.5, 0.52, 1.5], "to": [0.5, 0.5, 1.7] }, "sound": { "sound": "knock", "at": 0.5, "volume": -12 } }
+  ],
+  "close": { "text": "Han dicho: «Ocupado».", "pause": 0.4 },
+  "narration": false,
+  "audio": { "music": "chamber", "ambience": "sea" },
+  "options": { "look": "cinema", "place": "top", "depth": 0.7 },
+  "facebook": { "description": "Hay quien pregunta antes de entrar en el mar.", "hashtags": ["microrrelato", "surrealismo", "literatura"] }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../docs/story.schema.json",
+  "id": "ejemplo-minimo",
+  "theme": "satire",
+  "emotion": "laughter",
+  "template": "rooftop-sign",
+  "hook": "Sea usted feliz",
+  "scenes": ["en cómodos plazos.", "Sin entrada."],
+  "close": "Sin salida."
+}

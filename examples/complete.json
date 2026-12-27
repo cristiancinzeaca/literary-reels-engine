@@ -1,0 +1,28 @@
+{
+  "$schema": "../docs/story.schema.json",
+  "id": "ejemplo-completo",
+  "title": "Todos los campos",
+  "theme": "relationships",
+  "emotion": ["empathy", "realization"],
+  "style": "handwritten",
+  "template": "letter",
+  "hook": { "text": "Compra para ~~dos~~ uno.", "note": "Struck words are written, reconsidered and crossed out." },
+  "scenes": [
+    { "text": "Pan.", "seconds": 1.6 },
+    { "text": "~~Leche de avena.~~" },
+    { "text": "~~Sus yogures.~~", "pause": 0.6, "sound": [{ "sound": "drawer", "at": 1.2, "volume": -24, "pan": 0.4 }] }
+  ],
+  "close": { "text": "Café. Del que no le gustaba.", "pause": 0.5 },
+  "narration": false,
+  "audio": { "music": { "mood": "duet", "volume": -1 }, "ambience": "corridor", "ambienceVolume": -4, "effects": 0.9 },
+  "subtitles": { "mode": "auto", "size": "normal" },
+  "signature": { "name": "Cristian C.", "hand": true },
+  "duration": { "target": 21, "max": 25 },
+  "loop": false,
+  "seed": 1207,
+  "options": { "hand": "quick", "paper": "note", "ink": "blue", "layout": "list" },
+  "facebook": { "description": "Se nota antes en el carro que en la cara.", "hashtags": ["microrrelato", "rupturas", "literatura"] },
+  "date": "2027-01-06",
+  "output": "lista de la compra",
+  "note": "Every field of the format, once."
+}

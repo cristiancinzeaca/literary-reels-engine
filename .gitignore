@@ -1,0 +1,22 @@
+node_modules/
+.cache/
+out/
+
+# this computer
+.env
+*.log
+*.tsbuildinfo
+.DS_Store
+
+# downloaded by setup, or your own recordings
+voices/*
+!voices/README.md
+
+# pictures that stories bring from outside the library
+assets/_story/
+
+# the memory of the page: private numbers. Remove this line to keep it with the project
+editorial/ledger.json
+
+__pycache__/
+recordings/

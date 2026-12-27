@@ -1,0 +1,18 @@
+{
+  "$schema": "../docs/story.schema.json",
+  "id": "ejemplo-con-voz",
+  "title": "El ascensor",
+  "theme": "existentialism",
+  "emotion": ["surprise", "laughter"],
+  "template": "match",
+  "note": "A narrator reads what is written; another voice, off screen, only appears as a subtitle.",
+  "hook": "Llamé al cielo.",
+  "scenes": [
+    { "narration": "Le atenderemos en breve.", "voice": "dios" },
+    { "text": "Esperé setenta años.", "pause": 0.3 }
+  ],
+  "close": { "narration": "Es usted el siguiente.", "voice": "dios" },
+  "narration": true,
+  "audio": { "music": "cold-strings" },
+  "facebook": { "description": "Música de espera.", "hashtags": ["microrrelato", "humornegro", "literatura"] }
+}

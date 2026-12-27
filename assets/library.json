@@ -1,0 +1,1151 @@
+{
+  "$comment": "Origin and terms of every file in assets/. Written by tools/library.ts and `npm run assets:add`. \"use\" says how an overlay is laid over a film unless the story says otherwise.",
+  "assets": {
+    "abril-fatface-400-normal": {
+      "title": "Abril Fatface",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "TypeTogether",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Abril+Fatface"
+    },
+    "adhesive-tape": {
+      "title": "Yellowed adhesive tape",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "paper",
+        "archive"
+      ],
+      "use": {
+        "blend": "over"
+      }
+    },
+    "ash": {
+      "title": "Falling ash",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "fire",
+        "loss"
+      ],
+      "use": {
+        "motion": "fall",
+        "amount": 0.8
+      }
+    },
+    "beam": {
+      "title": "the lamp of a lighthouse turning",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "blackboard": {
+      "title": "A badly wiped blackboard",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "school",
+        "chalk"
+      ]
+    },
+    "bokeh": {
+      "title": "Street lamps out of focus",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "city",
+        "night"
+      ],
+      "use": {
+        "motion": "drift",
+        "amount": 0.5
+      }
+    },
+    "breath-in": {
+      "title": "someone about to speak",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "car-pass": {
+      "title": "a car going by in the rain",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "chair-scrape": {
+      "title": "a chair on tiles",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "chamber": {
+      "title": "muted string chorale with single piano notes",
+      "source": "Composed and synthesised by src/audio/score.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "score"
+      ]
+    },
+    "city": {
+      "title": "a city from a rooftop",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "ambience"
+      ]
+    },
+    "clock": {
+      "title": "a wall clock",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "ambience"
+      ]
+    },
+    "coffee-ring": {
+      "title": "The ring a cup leaves",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "stain",
+        "paper"
+      ],
+      "use": {
+        "blend": "multiply"
+      }
+    },
+    "cold-strings": {
+      "title": "low drone, unsettled muted strings, glass harmonics",
+      "source": "Composed and synthesised by src/audio/score.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "score"
+      ]
+    },
+    "concrete": {
+      "title": "Concrete",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "wall",
+        "city"
+      ]
+    },
+    "cormorant-500-italic": {
+      "title": "Cormorant",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "Catharsis Fonts (Christian Thalmann)",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Cormorant"
+    },
+    "cormorant-500-normal": {
+      "title": "Cormorant",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "Catharsis Fonts (Christian Thalmann)",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Cormorant"
+    },
+    "cormorant-600-italic": {
+      "title": "Cormorant",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "Catharsis Fonts (Christian Thalmann)",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Cormorant"
+    },
+    "cormorant-600-normal": {
+      "title": "Cormorant",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "Catharsis Fonts (Christian Thalmann)",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Cormorant"
+    },
+    "cormorant-700-normal": {
+      "title": "Cormorant",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "Catharsis Fonts (Christian Thalmann)",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Cormorant"
+    },
+    "corridor": {
+      "title": "hum of an empty corridor",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "ambience"
+      ]
+    },
+    "crooked-waltz": {
+      "title": "pizzicato and celesta waltz with wrong notes",
+      "source": "Composed and synthesised by src/audio/score.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "score"
+      ]
+    },
+    "cutlery": {
+      "title": "cutlery",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "door-close": {
+      "title": "a door closing",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "door-open": {
+      "title": "a door opening",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "doorbell": {
+      "title": "a two-tone doorbell",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "drawer": {
+      "title": "a metal filing drawer",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "duet": {
+      "title": "two pianos, left asks and right answers, until it does not",
+      "source": "Composed and synthesised by src/audio/score.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "score"
+      ]
+    },
+    "dust-motes": {
+      "title": "Dust floating in the light",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "dust",
+        "room"
+      ],
+      "use": {
+        "motion": "rise",
+        "amount": 0.6
+      }
+    },
+    "embers": {
+      "title": "Sparks going up",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "fire"
+      ],
+      "use": {
+        "motion": "rise",
+        "amount": 0.9
+      }
+    },
+    "felt-piano": {
+      "title": "solo felt piano, slow broken chords, tape wow",
+      "source": "Composed and synthesised by src/audio/score.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "score"
+      ]
+    },
+    "film-damage": {
+      "title": "Dust, hairs and scratches of an old print",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "film",
+        "archive"
+      ],
+      "use": {
+        "blend": "screen",
+        "motion": "jitter",
+        "amount": 0.7
+      }
+    },
+    "flame": {
+      "title": "a small flame",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "footstep": {
+      "title": "one step on a hard floor",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "gallery": {
+      "title": "the air of a museum",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "ambience"
+      ]
+    },
+    "glass-clink": {
+      "title": "two glasses",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "glass-squeak": {
+      "title": "a finger on wet glass",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "heel": {
+      "title": "a heel on marble",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "ibarra-real-nova-400-italic": {
+      "title": "Ibarra Real Nova",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "José María Ribagorda, Octavio Pardo",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Ibarra+Real+Nova"
+    },
+    "ibarra-real-nova-400-normal": {
+      "title": "Ibarra Real Nova",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "José María Ribagorda, Octavio Pardo",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Ibarra+Real+Nova"
+    },
+    "ibarra-real-nova-500-italic": {
+      "title": "Ibarra Real Nova",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "José María Ribagorda, Octavio Pardo",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Ibarra+Real+Nova"
+    },
+    "ibarra-real-nova-500-normal": {
+      "title": "Ibarra Real Nova",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "José María Ribagorda, Octavio Pardo",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Ibarra+Real+Nova"
+    },
+    "ibarra-real-nova-600-italic": {
+      "title": "Ibarra Real Nova",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "José María Ribagorda, Octavio Pardo",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Ibarra+Real+Nova"
+    },
+    "ibarra-real-nova-600-normal": {
+      "title": "Ibarra Real Nova",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "José María Ribagorda, Octavio Pardo",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Ibarra+Real+Nova"
+    },
+    "ibarra-real-nova-700-normal": {
+      "title": "Ibarra Real Nova",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "José María Ribagorda, Octavio Pardo",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Ibarra+Real+Nova"
+    },
+    "ibm-plex-mono-500-normal": {
+      "title": "IBM Plex Mono",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "IBM",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/IBM+Plex+Mono"
+    },
+    "ibm-plex-mono-600-normal": {
+      "title": "IBM Plex Mono",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "IBM",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/IBM+Plex+Mono"
+    },
+    "im-fell-dw-pica-400-italic": {
+      "title": "IM Fell DW Pica",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "Igino Marini",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/IM+Fell+DW+Pica"
+    },
+    "im-fell-dw-pica-400-normal": {
+      "title": "IM Fell DW Pica",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "Igino Marini",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/IM+Fell+DW+Pica"
+    },
+    "ink-bedroom": {
+      "title": "A visit at the bedside",
+      "source": "Drawn by the ink sets of this engine (tools/library.ts)",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "bed",
+        "illness",
+        "ink"
+      ]
+    },
+    "ink-bench": {
+      "title": "Two people on a park bench",
+      "source": "Drawn by the ink sets of this engine (tools/library.ts)",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "park",
+        "bench",
+        "ink"
+      ]
+    },
+    "ink-blots": {
+      "title": "Spilt ink",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "stain",
+        "ink"
+      ],
+      "use": {
+        "blend": "multiply"
+      }
+    },
+    "ink-head": {
+      "title": "A head built like a block of flats",
+      "source": "Drawn by the ink sets of this engine (tools/library.ts)",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "mind",
+        "house",
+        "ink"
+      ]
+    },
+    "ink-island": {
+      "title": "Company on a very small island",
+      "source": "Drawn by the ink sets of this engine (tools/library.ts)",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "island",
+        "sea",
+        "ink"
+      ]
+    },
+    "ink-landing": {
+      "title": "Someone at the door of a flat",
+      "source": "Drawn by the ink sets of this engine (tools/library.ts)",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "door",
+        "home",
+        "ink"
+      ]
+    },
+    "ink-office": {
+      "title": "A counter with its clerk",
+      "source": "Drawn by the ink sets of this engine (tools/library.ts)",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "office",
+        "desk",
+        "bureaucracy",
+        "ink"
+      ]
+    },
+    "inter-400-normal": {
+      "title": "Inter",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "Rasmus Andersson",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Inter"
+    },
+    "inter-500-normal": {
+      "title": "Inter",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "Rasmus Andersson",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Inter"
+    },
+    "inter-600-normal": {
+      "title": "Inter",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "Rasmus Andersson",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Inter"
+    },
+    "knock": {
+      "title": "three knocks on a door",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "leaf-shade": {
+      "title": "The shade of a tree",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "light",
+        "summer"
+      ],
+      "use": {
+        "blend": "multiply",
+        "motion": "drift",
+        "amount": 0.6
+      }
+    },
+    "light-leak-amber": {
+      "title": "Amber light through the back of a camera",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "light",
+        "warm"
+      ],
+      "use": {
+        "blend": "screen",
+        "motion": "drift",
+        "amount": 0.55
+      }
+    },
+    "light-leak-rose": {
+      "title": "Rose light through the back of a camera",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "light"
+      ],
+      "use": {
+        "blend": "screen",
+        "motion": "drift",
+        "amount": 0.4
+      }
+    },
+    "limping-march": {
+      "title": "plucked bass and dry piano march with a late third step",
+      "source": "Composed and synthesised by src/audio/score.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "score"
+      ]
+    },
+    "linen": {
+      "title": "Woven linen",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "cloth"
+      ]
+    },
+    "lost-bell": {
+      "title": "The bell on that counter",
+      "source": "Modelled and rendered with Blender by tools/imagery/scenes.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "bell",
+        "office"
+      ]
+    },
+    "lost-counter": {
+      "title": "The counter of a lost property office",
+      "source": "Modelled and rendered with Blender by tools/imagery/scenes.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "office",
+        "shelves",
+        "bureaucracy"
+      ]
+    },
+    "low-hit": {
+      "title": "a low, soft blow",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "match-strike": {
+      "title": "a match catching",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "message-in": {
+      "title": "a message arrives",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "message-out": {
+      "title": "a message is sent",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "neon-buzz": {
+      "title": "neon tube humming",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "neon-strike": {
+      "title": "neon tube lighting up",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "newsprint": {
+      "title": "Newspaper, with the other side showing through",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "paper",
+        "press"
+      ]
+    },
+    "night": {
+      "title": "a quiet street at night",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "ambience"
+      ]
+    },
+    "old-standard-tt-400-italic": {
+      "title": "Old Standard TT",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "Alexey Kryukov",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Old+Standard+TT"
+    },
+    "old-standard-tt-400-normal": {
+      "title": "Old Standard TT",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "Alexey Kryukov",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Old+Standard+TT"
+    },
+    "old-standard-tt-700-normal": {
+      "title": "Old Standard TT",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "Alexey Kryukov",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Old+Standard+TT"
+    },
+    "paper-fold": {
+      "title": "a sheet being folded",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "paper-rag": {
+      "title": "Rag paper",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "paper"
+      ]
+    },
+    "paper-slide": {
+      "title": "paper sliding on a table",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "paper-tear": {
+      "title": "paper torn off",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "party": {
+      "title": "guests behind a door",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "ambience"
+      ]
+    },
+    "pen": {
+      "title": "fountain pen on paper",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "pencil": {
+      "title": "pencil on paper",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "phone-close": {
+      "title": "The telephone, close",
+      "source": "Modelled and rendered with Blender by tools/imagery/scenes.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "telephone",
+        "night"
+      ]
+    },
+    "phone-hall": {
+      "title": "A hallway with a telephone on a small table",
+      "source": "Modelled and rendered with Blender by tools/imagery/scenes.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "home",
+        "night",
+        "telephone",
+        "nostalgia"
+      ]
+    },
+    "phone-line": {
+      "title": "an open telephone line",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "ambience"
+      ]
+    },
+    "phone-lit": {
+      "title": "The same telephone in the light of a door that has opened",
+      "source": "Modelled and rendered with Blender by tools/imagery/scenes.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "telephone",
+        "door",
+        "light"
+      ]
+    },
+    "phone-pickup": {
+      "title": "the receiver being lifted",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "phone-ring": {
+      "title": "an old telephone ringing",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "plaster": {
+      "title": "A cracked plaster wall",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "wall"
+      ]
+    },
+    "plate": {
+      "title": "a plate set on a table",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "postmark": {
+      "title": "A postmark that belongs to no post office",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "letter",
+        "stamp"
+      ],
+      "use": {
+        "blend": "multiply"
+      }
+    },
+    "pressed-fern": {
+      "title": "A fern dried between two pages",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "plant",
+        "memory"
+      ],
+      "use": {
+        "blend": "multiply"
+      }
+    },
+    "projector": {
+      "title": "film projector running",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "ambience"
+      ]
+    },
+    "puff": {
+      "title": "a flame blown out",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "pulse": {
+      "title": "obsessive repeated piano note, glass, stops dead at the turn",
+      "source": "Composed and synthesised by src/audio/score.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "score"
+      ]
+    },
+    "rain": {
+      "title": "rain against a window",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "ambience"
+      ]
+    },
+    "receipt-print": {
+      "title": "a receipt being printed",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "room-tone": {
+      "title": "the silence of a room",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "ambience"
+      ]
+    },
+    "scanner-beep": {
+      "title": "supermarket till",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "sea": {
+      "title": "waves at night",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "ambience"
+      ]
+    },
+    "service-bell": {
+      "title": "the bell of a counter",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "shutter": {
+      "title": "a camera shutter",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "slide-beach": {
+      "title": "A beach with toys and the shadow of whoever takes the photograph",
+      "source": "Modelled and rendered with Blender by tools/imagery/scenes.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "beach",
+        "childhood",
+        "summer",
+        "shadow"
+      ]
+    },
+    "slide-birthday": {
+      "title": "A birthday cake and the shadow of whoever takes the photograph",
+      "source": "Modelled and rendered with Blender by tools/imagery/scenes.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "birthday",
+        "childhood",
+        "home",
+        "shadow"
+      ]
+    },
+    "slide-change": {
+      "title": "slide projector, next picture",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "slide-snow": {
+      "title": "A snowman and the shadow of whoever takes the photograph",
+      "source": "Modelled and rendered with Blender by tools/imagery/scenes.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "snow",
+        "winter",
+        "childhood",
+        "shadow"
+      ]
+    },
+    "snow": {
+      "title": "Falling snow",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "snow",
+        "winter"
+      ],
+      "use": {
+        "motion": "fall",
+        "amount": 0.85
+      }
+    },
+    "special-elite-400-normal": {
+      "title": "Special Elite",
+      "source": "Google Fonts, through the fontsource packages",
+      "author": "Astigmatic",
+      "license": "Apache-2.0",
+      "url": "https://fonts.google.com/specimen/Special+Elite"
+    },
+    "splice": {
+      "title": "a splice passing the gate",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "stairs": {
+      "title": "steps on a wooden staircase",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "supermarket": {
+      "title": "fridges and distant tills",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "ambience"
+      ]
+    },
+    "switch-off": {
+      "title": "a sign going dark",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "tap": {
+      "title": "a finger on a screen",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "thumbprint": {
+      "title": "A thumbprint",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "trace",
+        "ink"
+      ],
+      "use": {
+        "blend": "multiply"
+      }
+    },
+    "train": {
+      "title": "inside a night train",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "ambience"
+      ]
+    },
+    "type-bell": {
+      "title": "typewriter, bell at the margin",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "type-key": {
+      "title": "typewriter, one key",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "type-return": {
+      "title": "typewriter, carriage return",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "type-space": {
+      "title": "typewriter, space bar",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "type-x": {
+      "title": "typewriter, striking out",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "vibrate": {
+      "title": "a telephone vibrating on wood",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "village-bell": {
+      "title": "a church bell far away",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "washing-machine": {
+      "title": "a washing machine through the wall",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "wet-glass": {
+      "title": "Drops on a window",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "rain"
+      ],
+      "use": {
+        "blend": "screen",
+        "motion": "still",
+        "amount": 0.6
+      }
+    },
+    "wind": {
+      "title": "wind between trees",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "ambience"
+      ]
+    },
+    "window-light": {
+      "title": "Afternoon light through a window",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "light",
+        "home"
+      ],
+      "use": {
+        "blend": "multiply",
+        "motion": "still",
+        "amount": 0.75
+      }
+    },
+    "wood-knock": {
+      "title": "old wood settling",
+      "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "effect"
+      ]
+    },
+    "worn-edges": {
+      "title": "The edges of a photograph kept in a wallet",
+      "source": "Drawn by tools/imagery/surfaces.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "paper",
+        "archive"
+      ],
+      "use": {
+        "blend": "multiply",
+        "motion": "still",
+        "amount": 0.8
+      }
+    }
+  }
+}

@@ -1,0 +1,1527 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Literary Reels story",
+  "description": "One story, a list of stories, or { defaults, stories }. See docs/STORY_FORMAT.md",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/story"
+    },
+    {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/story"
+      },
+      "minItems": 1
+    },
+    {
+      "type": "object",
+      "required": [
+        "stories"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "week": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "defaults": {
+          "type": "object",
+          "description": "Fields shared by every story; a story can override them"
+        },
+        "stories": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "description": "A story, without the fields already in defaults",
+            "properties": {
+              "id": {
+                "description": "Unique for ever: it links the film with its statistics",
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 90
+              },
+              "theme": {
+                "type": "string",
+                "enum": [
+                  "human-nature",
+                  "psychology",
+                  "philosophy",
+                  "nostalgia",
+                  "relationships",
+                  "existentialism",
+                  "satire",
+                  "dark-humor",
+                  "absurdity",
+                  "aging",
+                  "childhood",
+                  "mortality"
+                ]
+              },
+              "emotion": {
+                "description": "What the viewer should feel. The first one is the priority",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "identification",
+                      "nostalgia",
+                      "surprise",
+                      "laughter",
+                      "curiosity",
+                      "discomfort",
+                      "reflection",
+                      "empathy",
+                      "realization"
+                    ]
+                  },
+                  {
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "identification",
+                        "nostalgia",
+                        "surprise",
+                        "laughter",
+                        "curiosity",
+                        "discomfort",
+                        "reflection",
+                        "empathy",
+                        "realization"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "style": {
+                "description": "Visual style. Used to choose the template when none is given",
+                "type": "string",
+                "enum": [
+                  "cinematic-photography",
+                  "analog-photography",
+                  "childhood-scene",
+                  "dark-comedy",
+                  "editorial-illustration",
+                  "surreal",
+                  "cartoon",
+                  "minimal-typography",
+                  "handwritten",
+                  "typewriter",
+                  "psychological-symbolism",
+                  "documentary",
+                  "conversation",
+                  "visual-metaphor",
+                  "narrative-twist"
+                ]
+              },
+              "template": {
+                "description": "See `npm run templates`. Left out = chosen for the theme and style, avoiding what was used recently",
+                "type": "string",
+                "enum": [
+                  "sunlit-room",
+                  "match",
+                  "typewriter",
+                  "fogged-window",
+                  "lighthouse",
+                  "rooftop-sign",
+                  "corridor",
+                  "inkblot",
+                  "museum-label",
+                  "intertitle",
+                  "classifieds",
+                  "night-train",
+                  "photograph",
+                  "slides",
+                  "chat",
+                  "cartoon",
+                  "head-house",
+                  "receipt",
+                  "letter",
+                  "blank-page",
+                  "engraving",
+                  "table"
+                ]
+              },
+              "hook": {
+                "description": "First scene. It must be complete within two seconds",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 180,
+                    "description": "What is written on screen"
+                  },
+                  {
+                    "$ref": "#/$defs/scene"
+                  }
+                ]
+              },
+              "scenes": {
+                "description": "The story, in order",
+                "minItems": 1,
+                "maxItems": 12,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 180,
+                      "description": "What is written on screen"
+                    },
+                    {
+                      "$ref": "#/$defs/scene"
+                    }
+                  ]
+                }
+              },
+              "close": {
+                "description": "Last line. Gets a silence before it and time after it. Left out = the last scene",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 180,
+                    "description": "What is written on screen"
+                  },
+                  {
+                    "$ref": "#/$defs/scene"
+                  }
+                ]
+              },
+              "narration": {
+                "description": "false, true (default voice) or a voice preset",
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "audio": {
+                "type": "object",
+                "properties": {
+                  "music": {
+                    "anyOf": [
+                      {
+                        "type": "boolean",
+                        "const": false
+                      },
+                      {
+                        "enum": [
+                          "felt-piano",
+                          "cold-strings",
+                          "pulse",
+                          "chamber",
+                          "duet",
+                          "crooked-waltz",
+                          "limping-march"
+                        ],
+                        "description": "A mood"
+                      },
+                      {
+                        "type": "string",
+                        "description": "A track of yours: \"asset:<id>\" or a path"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "mood": {
+                            "description": "Composed for the story: harmony and silences follow the scenes",
+                            "type": "string",
+                            "enum": [
+                              "felt-piano",
+                              "cold-strings",
+                              "pulse",
+                              "chamber",
+                              "duet",
+                              "crooked-waltz",
+                              "limping-march"
+                            ]
+                          },
+                          "file": {
+                            "description": "Your own track: \"asset:<id>\" or a path. You must hold the rights",
+                            "type": "string"
+                          },
+                          "from": {
+                            "description": "Seconds to skip at the start of the file",
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "volume": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -24,
+                            "maximum": 12
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "ambience": {
+                    "description": "Bed of the place. Left out = the template decides",
+                    "anyOf": [
+                      {
+                        "type": "boolean",
+                        "const": false
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "room-tone",
+                          "rain",
+                          "sea",
+                          "city",
+                          "corridor",
+                          "gallery",
+                          "projector",
+                          "train",
+                          "clock",
+                          "wind",
+                          "night",
+                          "party",
+                          "supermarket",
+                          "phone-line"
+                        ]
+                      }
+                    ]
+                  },
+                  "ambienceVolume": {
+                    "default": 0,
+                    "type": "number",
+                    "minimum": -24,
+                    "maximum": 12
+                  },
+                  "effects": {
+                    "description": "Sounds of the set: true, false or a level",
+                    "default": true,
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "subtitles": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "auto",
+                      "always",
+                      "off"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "description": "auto = only what is heard but not written",
+                        "default": "auto",
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "always",
+                          "off"
+                        ]
+                      },
+                      "size": {
+                        "default": "normal",
+                        "type": "string",
+                        "enum": [
+                          "normal",
+                          "large"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "overlays": {
+                "description": "Up to three pictures of the library laid over the finished frame of any template: dust, light leaks, snow, a stain, a stamp",
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "asset": {
+                        "description": "\"asset:<id>\" of an overlay, a particle, a texture or an element, or a path relative to the JSON file",
+                        "type": "string"
+                      },
+                      "blend": {
+                        "description": "screen = light, dust, snow; multiply = paper, stains; soft = the grain of a surface; over = an object with transparency. Left out = as the library says",
+                        "type": "string",
+                        "enum": [
+                          "screen",
+                          "multiply",
+                          "soft",
+                          "over"
+                        ]
+                      },
+                      "amount": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "motion": {
+                        "description": "jitter = changes like damage on old film; drift = moves slowly; rise and fall = travels without end, in two depths",
+                        "type": "string",
+                        "enum": [
+                          "still",
+                          "jitter",
+                          "drift",
+                          "rise",
+                          "fall"
+                        ]
+                      },
+                      "place": {
+                        "description": "[x, y, width] as fractions of the frame, for an object that stands somewhere",
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "turn": {
+                        "description": "Degrees",
+                        "default": 0,
+                        "type": "number",
+                        "minimum": -180,
+                        "maximum": 180
+                      }
+                    },
+                    "required": [
+                      "asset"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "array",
+                    "maxItems": 3,
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "asset": {
+                              "description": "\"asset:<id>\" of an overlay, a particle, a texture or an element, or a path relative to the JSON file",
+                              "type": "string"
+                            },
+                            "blend": {
+                              "description": "screen = light, dust, snow; multiply = paper, stains; soft = the grain of a surface; over = an object with transparency. Left out = as the library says",
+                              "type": "string",
+                              "enum": [
+                                "screen",
+                                "multiply",
+                                "soft",
+                                "over"
+                              ]
+                            },
+                            "amount": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "motion": {
+                              "description": "jitter = changes like damage on old film; drift = moves slowly; rise and fall = travels without end, in two depths",
+                              "type": "string",
+                              "enum": [
+                                "still",
+                                "jitter",
+                                "drift",
+                                "rise",
+                                "fall"
+                              ]
+                            },
+                            "place": {
+                              "description": "[x, y, width] as fractions of the frame, for an object that stands somewhere",
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
+                            "turn": {
+                              "description": "Degrees",
+                              "default": 0,
+                              "type": "number",
+                              "minimum": -180,
+                              "maximum": 180
+                            }
+                          },
+                          "required": [
+                            "asset"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "signature": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean",
+                    "const": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 60
+                      },
+                      "work": {
+                        "description": "Second line, such as a book title. Never use it under invented text: it would read as an excerpt",
+                        "type": "string",
+                        "maxLength": 90
+                      },
+                      "image": {
+                        "description": "Transparent PNG in assets/, replaces the written name",
+                        "type": "string"
+                      },
+                      "hand": {
+                        "description": "true = written by hand (default), false = typeset",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "duration": {
+                "description": "Target in seconds, or { target, max }. Only silences stretch",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Target in seconds"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "target": {
+                        "type": "number",
+                        "minimum": 6,
+                        "maximum": 90
+                      },
+                      "max": {
+                        "default": 25,
+                        "type": "number",
+                        "minimum": 12,
+                        "maximum": 90
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "loop": {
+                "type": "boolean"
+              },
+              "seed": {
+                "description": "Same seed = same film. Change it for another light, take or stain",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "options": {
+                "description": "Options of the template",
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  ]
+                }
+              },
+              "facebook": {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "description": "Text of the post",
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 2200
+                  },
+                  "hashtags": {
+                    "default": [],
+                    "maxItems": 12,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 60
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              "date": {
+                "description": "Planned publication day",
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "output": {
+                "description": "File name without extension. Defaults to the id",
+                "type": "string",
+                "maxLength": 90,
+                "pattern": "^[0-9A-Za-zÀ-ɏ][0-9A-Za-zÀ-ɏ ._-]*$"
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "$schema": {
+                "type": "string"
+              },
+              "script": {
+                "type": "string",
+                "description": "The whole story in one string, instead of hook, scenes and close: one line per scene; \">\" starts a line that is heard and not written; \"...\" alone is a silent scene"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "story": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Unique for ever: it links the film with its statistics",
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 90
+        },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "human-nature",
+            "psychology",
+            "philosophy",
+            "nostalgia",
+            "relationships",
+            "existentialism",
+            "satire",
+            "dark-humor",
+            "absurdity",
+            "aging",
+            "childhood",
+            "mortality"
+          ]
+        },
+        "emotion": {
+          "description": "What the viewer should feel. The first one is the priority",
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "identification",
+                "nostalgia",
+                "surprise",
+                "laughter",
+                "curiosity",
+                "discomfort",
+                "reflection",
+                "empathy",
+                "realization"
+              ]
+            },
+            {
+              "minItems": 1,
+              "maxItems": 3,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "identification",
+                  "nostalgia",
+                  "surprise",
+                  "laughter",
+                  "curiosity",
+                  "discomfort",
+                  "reflection",
+                  "empathy",
+                  "realization"
+                ]
+              }
+            }
+          ]
+        },
+        "style": {
+          "description": "Visual style. Used to choose the template when none is given",
+          "type": "string",
+          "enum": [
+            "cinematic-photography",
+            "analog-photography",
+            "childhood-scene",
+            "dark-comedy",
+            "editorial-illustration",
+            "surreal",
+            "cartoon",
+            "minimal-typography",
+            "handwritten",
+            "typewriter",
+            "psychological-symbolism",
+            "documentary",
+            "conversation",
+            "visual-metaphor",
+            "narrative-twist"
+          ]
+        },
+        "template": {
+          "description": "See `npm run templates`. Left out = chosen for the theme and style, avoiding what was used recently",
+          "type": "string",
+          "enum": [
+            "sunlit-room",
+            "match",
+            "typewriter",
+            "fogged-window",
+            "lighthouse",
+            "rooftop-sign",
+            "corridor",
+            "inkblot",
+            "museum-label",
+            "intertitle",
+            "classifieds",
+            "night-train",
+            "photograph",
+            "slides",
+            "chat",
+            "cartoon",
+            "head-house",
+            "receipt",
+            "letter",
+            "blank-page",
+            "engraving",
+            "table"
+          ]
+        },
+        "hook": {
+          "description": "First scene. It must be complete within two seconds",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 180,
+              "description": "What is written on screen"
+            },
+            {
+              "$ref": "#/$defs/scene"
+            }
+          ]
+        },
+        "scenes": {
+          "description": "The story, in order",
+          "minItems": 1,
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 180,
+                "description": "What is written on screen"
+              },
+              {
+                "$ref": "#/$defs/scene"
+              }
+            ]
+          }
+        },
+        "close": {
+          "description": "Last line. Gets a silence before it and time after it. Left out = the last scene",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 180,
+              "description": "What is written on screen"
+            },
+            {
+              "$ref": "#/$defs/scene"
+            }
+          ]
+        },
+        "narration": {
+          "description": "false, true (default voice) or a voice preset",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "audio": {
+          "type": "object",
+          "properties": {
+            "music": {
+              "anyOf": [
+                {
+                  "type": "boolean",
+                  "const": false
+                },
+                {
+                  "enum": [
+                    "felt-piano",
+                    "cold-strings",
+                    "pulse",
+                    "chamber",
+                    "duet",
+                    "crooked-waltz",
+                    "limping-march"
+                  ],
+                  "description": "A mood"
+                },
+                {
+                  "type": "string",
+                  "description": "A track of yours: \"asset:<id>\" or a path"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "mood": {
+                      "description": "Composed for the story: harmony and silences follow the scenes",
+                      "type": "string",
+                      "enum": [
+                        "felt-piano",
+                        "cold-strings",
+                        "pulse",
+                        "chamber",
+                        "duet",
+                        "crooked-waltz",
+                        "limping-march"
+                      ]
+                    },
+                    "file": {
+                      "description": "Your own track: \"asset:<id>\" or a path. You must hold the rights",
+                      "type": "string"
+                    },
+                    "from": {
+                      "description": "Seconds to skip at the start of the file",
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "volume": {
+                      "default": 0,
+                      "type": "number",
+                      "minimum": -24,
+                      "maximum": 12
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "ambience": {
+              "description": "Bed of the place. Left out = the template decides",
+              "anyOf": [
+                {
+                  "type": "boolean",
+                  "const": false
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "room-tone",
+                    "rain",
+                    "sea",
+                    "city",
+                    "corridor",
+                    "gallery",
+                    "projector",
+                    "train",
+                    "clock",
+                    "wind",
+                    "night",
+                    "party",
+                    "supermarket",
+                    "phone-line"
+                  ]
+                }
+              ]
+            },
+            "ambienceVolume": {
+              "default": 0,
+              "type": "number",
+              "minimum": -24,
+              "maximum": 12
+            },
+            "effects": {
+              "description": "Sounds of the set: true, false or a level",
+              "default": true,
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "subtitles": {
+          "anyOf": [
+            {
+              "enum": [
+                "auto",
+                "always",
+                "off"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "description": "auto = only what is heard but not written",
+                  "default": "auto",
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "always",
+                    "off"
+                  ]
+                },
+                "size": {
+                  "default": "normal",
+                  "type": "string",
+                  "enum": [
+                    "normal",
+                    "large"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "overlays": {
+          "description": "Up to three pictures of the library laid over the finished frame of any template: dust, light leaks, snow, a stain, a stamp",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "asset": {
+                  "description": "\"asset:<id>\" of an overlay, a particle, a texture or an element, or a path relative to the JSON file",
+                  "type": "string"
+                },
+                "blend": {
+                  "description": "screen = light, dust, snow; multiply = paper, stains; soft = the grain of a surface; over = an object with transparency. Left out = as the library says",
+                  "type": "string",
+                  "enum": [
+                    "screen",
+                    "multiply",
+                    "soft",
+                    "over"
+                  ]
+                },
+                "amount": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "motion": {
+                  "description": "jitter = changes like damage on old film; drift = moves slowly; rise and fall = travels without end, in two depths",
+                  "type": "string",
+                  "enum": [
+                    "still",
+                    "jitter",
+                    "drift",
+                    "rise",
+                    "fall"
+                  ]
+                },
+                "place": {
+                  "description": "[x, y, width] as fractions of the frame, for an object that stands somewhere",
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ]
+                },
+                "turn": {
+                  "description": "Degrees",
+                  "default": 0,
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                }
+              },
+              "required": [
+                "asset"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "asset": {
+                        "description": "\"asset:<id>\" of an overlay, a particle, a texture or an element, or a path relative to the JSON file",
+                        "type": "string"
+                      },
+                      "blend": {
+                        "description": "screen = light, dust, snow; multiply = paper, stains; soft = the grain of a surface; over = an object with transparency. Left out = as the library says",
+                        "type": "string",
+                        "enum": [
+                          "screen",
+                          "multiply",
+                          "soft",
+                          "over"
+                        ]
+                      },
+                      "amount": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "motion": {
+                        "description": "jitter = changes like damage on old film; drift = moves slowly; rise and fall = travels without end, in two depths",
+                        "type": "string",
+                        "enum": [
+                          "still",
+                          "jitter",
+                          "drift",
+                          "rise",
+                          "fall"
+                        ]
+                      },
+                      "place": {
+                        "description": "[x, y, width] as fractions of the frame, for an object that stands somewhere",
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "turn": {
+                        "description": "Degrees",
+                        "default": 0,
+                        "type": "number",
+                        "minimum": -180,
+                        "maximum": 180
+                      }
+                    },
+                    "required": [
+                      "asset"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "signature": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean",
+              "const": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                "work": {
+                  "description": "Second line, such as a book title. Never use it under invented text: it would read as an excerpt",
+                  "type": "string",
+                  "maxLength": 90
+                },
+                "image": {
+                  "description": "Transparent PNG in assets/, replaces the written name",
+                  "type": "string"
+                },
+                "hand": {
+                  "description": "true = written by hand (default), false = typeset",
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "duration": {
+          "description": "Target in seconds, or { target, max }. Only silences stretch",
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "Target in seconds"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "number",
+                  "minimum": 6,
+                  "maximum": 90
+                },
+                "max": {
+                  "default": 25,
+                  "type": "number",
+                  "minimum": 12,
+                  "maximum": 90
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "seed": {
+          "description": "Same seed = same film. Change it for another light, take or stain",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "options": {
+          "description": "Options of the template",
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            ]
+          }
+        },
+        "facebook": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "description": "Text of the post",
+              "default": "",
+              "type": "string",
+              "maxLength": 2200
+            },
+            "hashtags": {
+              "default": [],
+              "maxItems": 12,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 60
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "date": {
+          "description": "Planned publication day",
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "output": {
+          "description": "File name without extension. Defaults to the id",
+          "type": "string",
+          "maxLength": 90,
+          "pattern": "^[0-9A-Za-zÀ-ɏ][0-9A-Za-zÀ-ɏ ._-]*$"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "$schema": {
+          "type": "string"
+        },
+        "script": {
+          "type": "string",
+          "description": "The whole story in one string, instead of hook, scenes and close: one line per scene; \">\" starts a line that is heard and not written; \"...\" alone is a silent scene"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "theme",
+        "emotion"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "hook",
+            "scenes"
+          ]
+        },
+        {
+          "required": [
+            "script"
+          ]
+        }
+      ]
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "description": "Written on screen. *italic*, ~~struck out~~, | for a line break. Leave it out for a voice off screen or a wordless scene",
+          "default": "",
+          "type": "string",
+          "maxLength": 180
+        },
+        "narration": {
+          "description": "What is said, when it differs from the text. false = this scene is silent",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 240
+            },
+            {
+              "type": "boolean",
+              "const": false
+            }
+          ]
+        },
+        "voice": {
+          "description": "Voice preset of config/brand.json for this line only",
+          "type": "string"
+        },
+        "from": {
+          "description": "Who speaks, in templates with characters: a name in \"chat\", \"a\" | \"b\" | \"off\" in \"cartoon\"",
+          "type": "string",
+          "maxLength": 40
+        },
+        "seconds": {
+          "description": "Minimum time this scene stays on screen",
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 20
+        },
+        "pause": {
+          "description": "Extra silence after the scene",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "image": {
+          "description": "\"asset:<id>\" from the library, or a path relative to the JSON file",
+          "type": "string"
+        },
+        "camera": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "still",
+                "push-in",
+                "pull-out",
+                "pan-left",
+                "pan-right",
+                "tilt-up",
+                "tilt-down",
+                "drift"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "description": "[x, y, zoom]: the point of the picture (0-1) at the centre of the frame, and how much it is enlarged",
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ]
+                },
+                "to": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "from"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "focus": {
+          "description": "Which distance is sharp in a photograph: 0 = far, 1 = near",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "transition": {
+          "description": "How this scene enters",
+          "type": "string",
+          "enum": [
+            "cut",
+            "dissolve",
+            "dip",
+            "light",
+            "focus"
+          ]
+        },
+        "animation": {
+          "description": "How the words behave; the options depend on the template",
+          "type": "string",
+          "maxLength": 24
+        },
+        "sound": {
+          "description": "One sound, or several",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "sound": {
+                      "description": "An effect from `npm run assets -- --kind sound`, or \"asset:<id>\" / a file path",
+                      "type": "string"
+                    },
+                    "at": {
+                      "description": "Seconds after the scene starts (negative = just before)",
+                      "default": 0,
+                      "type": "number",
+                      "minimum": -3,
+                      "maximum": 60
+                    },
+                    "volume": {
+                      "description": "Decibels. -14 is clearly present, -26 is background",
+                      "default": -14,
+                      "type": "number",
+                      "minimum": -40,
+                      "maximum": 12
+                    },
+                    "pan": {
+                      "default": 0,
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
+                    },
+                    "seconds": {
+                      "description": "Length, for sounds that can be held",
+                      "type": "number",
+                      "minimum": 0.1,
+                      "maximum": 60
+                    }
+                  },
+                  "required": [
+                    "sound"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "sound": {
+                        "description": "An effect from `npm run assets -- --kind sound`, or \"asset:<id>\" / a file path",
+                        "type": "string"
+                      },
+                      "at": {
+                        "description": "Seconds after the scene starts (negative = just before)",
+                        "default": 0,
+                        "type": "number",
+                        "minimum": -3,
+                        "maximum": 60
+                      },
+                      "volume": {
+                        "description": "Decibels. -14 is clearly present, -26 is background",
+                        "default": -14,
+                        "type": "number",
+                        "minimum": -40,
+                        "maximum": 12
+                      },
+                      "pan": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": -1,
+                        "maximum": 1
+                      },
+                      "seconds": {
+                        "description": "Length, for sounds that can be held",
+                        "type": "number",
+                        "minimum": 0.1,
+                        "maximum": 60
+                      }
+                    },
+                    "required": [
+                      "sound"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "note": {
+          "description": "For whoever reads the file. Ignored by the engine",
+          "type": "string",
+          "maxLength": 400
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

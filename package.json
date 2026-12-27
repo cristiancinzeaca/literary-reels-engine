@@ -1,0 +1,64 @@
+{
+  "name": "literary-reels",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Literary Reels Production Engine: short vertical literary films in Spanish, from JSON to checked MP4. Remotion, React, TypeScript, FFmpeg. Free, local, made to be operated by an agent.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "bin": {
+    "reels": "bin/reels.mjs"
+  },
+  "scripts": {
+    "reels": "node bin/reels.mjs",
+    "render": "node bin/reels.mjs render",
+    "batch": "node bin/reels.mjs batch",
+    "retry": "node bin/reels.mjs retry",
+    "validate": "node bin/reels.mjs validate",
+    "preview": "node bin/reels.mjs preview",
+    "listen": "node bin/reels.mjs listen",
+    "new": "node bin/reels.mjs new",
+    "templates": "node bin/reels.mjs templates",
+    "assets": "node bin/reels.mjs assets",
+    "assets:add": "node bin/reels.mjs assets:add",
+    "schema": "node bin/reels.mjs schema",
+    "qa": "node bin/reels.mjs qa",
+    "review": "node bin/reels.mjs review",
+    "export": "node bin/reels.mjs export",
+    "publish:record": "node bin/reels.mjs publish",
+    "stats": "node bin/reels.mjs stats",
+    "recommend": "node bin/reels.mjs recommend",
+    "calendar": "node bin/reels.mjs calendar",
+    "history": "node bin/reels.mjs history",
+    "setup": "node bin/reels.mjs setup",
+    "doctor": "node bin/reels.mjs doctor",
+    "smoke": "node bin/reels.mjs smoke",
+    "demos": "node bin/reels.mjs batch --input content/demos.json",
+    "studio": "remotion studio src/film/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "docs": "tsx tools/docs.ts",
+    "library": "tsx tools/library.ts",
+    "sheet": "tsx tools/sheet.ts"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.551",
+    "tsx": "4.20.6",
+    "zod": "4.1.12"
+  },
+  "optionalDependencies": {
+    "@echogarden/espeak-ng-emscripten": "0.3.5",
+    "onnxruntime-node": "1.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.18.12",
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
