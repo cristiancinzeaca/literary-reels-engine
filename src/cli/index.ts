@@ -238,11 +238,20 @@ const commands: Record<string, () => Promise<number>> = {
     const image = m.images === 'required' ? { image: `asset:${listAssets(ROOT, 'background')[0]?.id ?? 'your-picture'}`, camera: 'push-in' } : {};
     const who = m.uses.includes('from') ? { from: id === 'chat' ? 'yo' : 'a' } : {};
     const scene = (text: string, more = {}) => (Object.keys({ ...who, ...more }).length ? { text, ...who, ...more } : text);
-    print({
+    // defaults are documented as text; numbers and lists go into the skeleton as what they are
+    const value = (d: string): string | number | string[] => {
+      try {
+        return JSON.parse(d) as number | string[];
+      } catch {
+        return d;
+      }
+    };
+    const options = Object.fromEntries(m.props.filter((p) => p.default !== '').map((p) => [p.key, value(p.default)]));
+    process.stdout.write(`${JSON.stringify({
       id: flag.id ?? `${id}-1`, title: '', theme, emotion: [m.emotions[0]], style: m.styles[0], template: id,
       hook: scene(`(gancho: máx. ${m.limits.hook} caracteres, se lee en 2 segundos)`, image), scenes: [scene(`(máx. ${m.limits.body})`), scene(`(máx. ${m.limits.body})`)], close: scene(`(el giro: máx. ${m.limits.close})`),
-      narration: m.narrated, audio: { music: THEME_PLAN[theme].moods[0] }, ...(m.props.length ? { options: Object.fromEntries(m.props.map((p) => [p.key, p.default])) } : {}), facebook: { description: '', hashtags: [] },
-    }, '');
+      narration: m.narrated, audio: { music: THEME_PLAN[theme].moods[0] }, ...(Object.keys(options).length ? { options } : {}), facebook: { description: '', hashtags: [] },
+    }, null, 2)}\n`);
     return EXIT.ok;
   },
 

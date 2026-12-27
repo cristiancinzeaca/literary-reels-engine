@@ -20,6 +20,8 @@ npm run assets -- --check     # every file readable, licensed and with its own i
 
 | | |
 |---|---|
+| `asset:door-shore` |  (with depth) |
+| `asset:lost-aisle` |  (with depth) |
 | `asset:lost-bell` | The bell on that counter (with depth) |
 | `asset:lost-counter` | The counter of a lost property office (with depth) |
 | `asset:phone-close` | The telephone, close (with depth) |

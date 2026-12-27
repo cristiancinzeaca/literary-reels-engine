@@ -225,6 +225,27 @@ export const inkFor = (blocks: readonly PlacedBlock[], plan: ReturnType<typeof p
     return [b.beat, plan.lumaBehind(b.rect, (at.start + at.until) / 2) > 0.5 ? 1 : 0];
   }));
 
+/**
+ * Where the author signs: near the foot of the frame, but on the calmest ground that can be found there. Pictures
+ * may come from anybody, and a pale signature on a bright window is not a signature.
+ */
+export const signSpot = (plan: ReturnType<typeof planShots>, tl: SetContext['tl'], blocks: readonly PlacedBlock[], y: number): { x: number; y: number; ink: 'light' | 'dark'; paper: boolean } => {
+  const w = 440, h = 104;
+  const last = blocks.filter((b) => b.beat === tl.beats.length - 1).at(-1)?.rect;
+  const times = [(tl.signature?.in ?? tl.duration - 1.5) + 0.7, tl.duration - 0.2];
+  // under a line that is only heard there is a subtitle: then the height is fixed
+  const rows = last ? [y, y - 90, y - 180] : [y];
+  let best = { x: 540, y, ink: 'light' as 'light' | 'dark', paper: false, score: -1 };
+  for (const [r, cy] of rows.entries()) for (const cx of [540, 318, 762]) {
+    if (last && cy - h / 2 < last.y + last.h + 24 && cy + h / 2 > last.y - 24) continue;
+    const l = times.flatMap((t) => Array.from({ length: 6 }, (_, i) => plan.lumaBehind({ x: cx - w / 2 + (i * w) / 6, y: cy - h / 2, w: w / 6, h }, t)));
+    const light = 1 - Math.max(...l), dark = Math.min(...l);
+    const score = Math.max(light, dark) - r * 0.05 - (cx === 540 ? 0 : 0.10);
+    if (score > best.score) best = { x: cx, y: cy, ink: light >= dark ? 'light' : 'dark', paper: Math.max(light, dark) < 0.46, score };
+  }
+  return best.paper ? { x: best.x, y: best.y, ink: 'dark', paper: true } : best;
+};
+
 /** Where the words stand: always inside the area that Facebook and Instagram leave free. */
 export const wordBox = (place: unknown, pad = 0): { box: { x: number; y: number; w: number; h: number }; valign: 'top' | 'middle' | 'bottom' } =>
   place === 'low'

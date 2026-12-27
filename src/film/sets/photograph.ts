@@ -2,7 +2,7 @@ import { clamp, drift, noise1, rng, smoothstep } from '../../core/math.ts';
 import { STOCK, type FilmStock } from '../gl/pipeline.ts';
 import { paintWords } from '../type/layout.ts';
 import { keyOf, pageAlpha, pages, wordIn } from './common.ts';
-import { FULL, inkFor, PHOTO_GLSL, planShots, wordBox } from './photo.ts';
+import { FULL, inkFor, PHOTO_GLSL, planShots, signSpot, wordBox } from './photo.ts';
 import type { SetModule } from './types.ts';
 
 /*
@@ -50,13 +50,16 @@ export const photograph: SetModule = {
       face: (role) => ({ font: 'ibarra', weight: role === 'close' ? 700 : 600, italic: false }), min: 80 * k, max: 128 * k, align: 'left', valign, leading: 1.02, maxLines: 4, scale: { hook: 1.06, close: 1.06 },
     });
     const ink = inkFor(blocks, plan, tl);
+    const sign = signSpot(plan, tl, blocks, valign === 'bottom' ? 1212 : 1180);
     const r = rng(seed + 57);
     const dust = Array.from({ length: 26 }, () => ({ x: r.range(-60, 1140), y: r.range(120, 1800), v: r.range(4, 15), s: Math.pow(r(), 2.2) * 9 + 1.6, p: r() * 6.28, k: r.range(0.4, 1) }));
     return {
       scene: SCENE,
       stock: { ...STOCK, exposure: 1.1, ...look.stock },
-      signatureY: valign === 'bottom' ? 1212 : 1180,
-      signatureInk: 'light',
+      signatureX: sign.x,
+      signatureY: sign.y,
+      signatureInk: sign.ink,
+      signaturePaper: sign.paper,
       frame: (t) => {
         const f = (w: Parameters<typeof wordIn>[1]) => wordIn(tl, w, t, 0.55) * pageAlpha(tl, w.beat, t, 0.42);
         const s = plan.at(t);

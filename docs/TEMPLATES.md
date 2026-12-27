@@ -85,7 +85,7 @@ Leave `template` out and the engine picks one that suits the theme and the style
 
 ## match
 
-**La cerilla.** A match is struck in the dark. The wall is legible only while the flame lasts. Lines with "say" and no "text" become an off-screen voice with film subtitles.
+**La cerilla.** A match is struck in the dark. The wall is legible only while the flame lasts. A line that is heard and not written becomes a voice in the dark, with film subtitles.
 
 - Themes: existentialism, dark-humor, philosophy
 - Emotions: surprise, curiosity, laughter
