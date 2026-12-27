@@ -12,8 +12,8 @@
     "needed": true,
     "why": "the voice is synthetic"
   },
-  "tookSeconds": 479.5,
-  "renderedAt": "2026-12-27T22:22:12.966Z",
+  "tookSeconds": 396.8,
+  "renderedAt": "2026-12-27T23:20:17.672Z",
   "technical": {
     "status": "pass",
     "checks": [
@@ -25,7 +25,7 @@
       {
         "id": "originality",
         "level": "pass",
-        "message": "nothing too close to the other 6 stories"
+        "message": "nothing too close to the other 9 stories"
       },
       {
         "id": "template-repetition",
@@ -53,6 +53,11 @@
         "id": "attribution",
         "level": "pass",
         "message": "no quotations and no borrowed names"
+      },
+      {
+        "id": "options",
+        "level": "pass",
+        "message": "every option exists"
       },
       {
         "id": "spanish-punctuation",
@@ -102,7 +107,7 @@
       {
         "id": "last-line-time",
         "level": "pass",
-        "value": 4.4,
+        "value": 4.41,
         "limit": 2,
         "message": "the last line has 4.4 s to land"
       },
@@ -181,7 +186,7 @@
       {
         "id": "audio-codec",
         "level": "pass",
-        "message": "aac 48000 Hz, 2 channels, 196 kb/s"
+        "message": "aac 48000 Hz, 2 channels, 197 kb/s"
       },
       {
         "id": "audio-length",
@@ -191,7 +196,7 @@
       {
         "id": "bitrate",
         "level": "pass",
-        "message": "14.7 Mb/s, 39.7 MB",
+        "message": "14.6 Mb/s, 39.6 MB",
         "limit": "25 Mb/s, 300 MB"
       },
       {
@@ -253,13 +258,13 @@
       {
         "id": "true-peak",
         "level": "pass",
-        "message": "-1.6 dBTP",
+        "message": "-1.7 dBTP",
         "limit": "-0.8 dBTP"
       },
       {
         "id": "voice-clarity",
         "level": "pass",
-        "message": "the narrator is at least 31.0 dB above music and foley",
+        "message": "the narrator is at least 30.0 dB above music and foley",
         "limit": "9 dB"
       }
     ],
@@ -347,7 +352,7 @@
       "text": "",
       "heard": "¿Quiere bolsa?",
       "from": 17.39,
-      "readyBy": 18.24,
+      "readyBy": 18.23,
       "until": 22.63
     }
   ]
