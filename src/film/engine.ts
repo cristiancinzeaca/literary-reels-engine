@@ -37,7 +37,7 @@ export class FilmEngine {
       };
     });
     this.pipe = new Pipeline(canvas, { scale: opts.scale, scene: this.set.scene, pre: this.set.pre, seed: reel.seed, pictures: opts.pictures, veils });
-    this.overlay = new Overlay(reel, tl, this.set, opts.scale, opts.signImage);
+    this.overlay = new Overlay(reel, tl, this.set, opts.scale, opts.signImage, opts.mask !== null);
     this.text = document.createElement('canvas');
     this.aux = document.createElement('canvas');
     [this.text.width, this.text.height] = this.set.textSize ?? [1080, 1920];

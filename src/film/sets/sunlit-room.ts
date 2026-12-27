@@ -228,7 +228,8 @@ export const sunlitRoom: SetModule = {
   fonts: ['ibarra'],
   build: ({ reel, tl, seed }) => {
     const written = tl.beats.filter((b) => b.text);
-    const box = { x: SAFE.x + 14, y: SAFE.y + 26, w: SAFE.w - 28, h: 778 };
+    // the camera comes closer as the day passes: the margin has to survive it
+    const box = { x: SAFE.x + 44, y: SAFE.y + 26, w: SAFE.w - 88, h: 778 };
     const blocks = setStack(
       written.map((b, i) => ({
         beat: b.index,

@@ -87,7 +87,7 @@ export const letter: SetModule = {
     const plans = beats.map((b, i) => (b.text ? letterPlan(reel, b, i, seed) : null));
     const size = plans.find((p) => p)!.size;
     const lead = size * LETTER.lead;
-    const weight = { school: 9.4, elegant: 8.6, quick: 9.2, print: 8.6 }[handOf(reel)] * Math.pow(size / 120, 0.7) * (1 + reel.boost * 0.25);
+    const weight = { school: 9.4, elegant: 8.6, quick: 10.8, print: 8.8 }[handOf(reel)] * Math.pow(size / 120, 0.7) * (1 + reel.boost * 0.25);
     // where every scene is written on the page
     const first = LETTER.y + size * 0.72;
     const gap = paper === 0 && !list ? lead * 0.32 : 0;
@@ -139,6 +139,7 @@ export const letter: SetModule = {
     return {
       scene: SCENE,
       ink: 'dark',
+      press: 0.6,
       stock: { ...STOCK, exposure: 1.16, bloom: 0.22, threshold: 1.15, halation: 0.08, vignette: 0.42, grain: 0.07, aberration: 0.9 },
       signatureY: clamp(bottomOf(beats.length - 1) - scrolls.at(-1)! + size * 0.35 + 92, 700, 1180),
       signatureX: 690,

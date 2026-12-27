@@ -20,6 +20,7 @@ uniform vec4 uType;   // typing point x, baseline y, page scroll, kick
 uniform vec4 uBar;    // ribbon lift, bar angle, bar travel 0..1, second bar travel
 uniform vec4 uView;   // offset x,y, zoom, roll
 uniform vec2 uLamp;
+uniform float uMacro; // how close the lens is: from very near only the line being typed is sharp
 
 vec3 lampAt(vec2 p){
   vec2 d=(p-uLamp)/vec2(690.,760.);float r=dot(d,d);
@@ -39,10 +40,10 @@ vec3 page(vec2 p,inout float mask){
   /* it was folded in three once */
   float f1=abs(yp-590.);sheet*=1.-.10*smoothstep(3.,0.,f1)+.05*smoothstep(26.,3.,f1)*step(yp,590.);
   float bumpx=(vn(tp*.42+vec2(.6,0.))-vn(tp*.42))*.10;
-  float far=smoothstep(520.,960.,yb-p.y);
+  float far=max(smoothstep(520.,960.,yb-p.y),uMacro*smoothstep(34.,150.,yb-p.y));
   vec4 t=texture(uText,tp/vec2(1080.,1920.));
   float cov=t.a,press=t.g;
-  if(far>0.){vec4 tb=textureLod(uText,tp/vec2(1080.,1920.),far*1.6);cov=mix(cov,tb.a,far);press=mix(press,tb.g,far);}
+  if(far>0.){vec4 tb=textureLod(uText,tp/vec2(1080.,1920.),far*mix(1.6,3.1,uMacro));cov=mix(cov,tb.a,far);press=mix(press,tb.g,far);}
   /* ribbon ink: cloth weave, dry edges, a heavier bite where the key fell harder */
   float weave=.5+.5*sin(tp.y*2.05+sin(tp.x*.9)*.6);
   float dry=vn(tp*.62)*.6+vn(tp*1.7+7.)*.4;
@@ -217,7 +218,11 @@ export const typewriter: SetModule = {
         const second = tl.beats[1]!.start;
         const out = easeInOut((t - second + 0.5) / 2.6);
         const into = easeInOut((t - last0.start + 1.1) / 2.4);
-        const back = easeInOut((t - (tl.signature?.in ?? D) + 0.35) / 1.6);
+        // the camera retires and the focus opens again just before the page moves up to leave room for the signature
+        const signs = tl.signature?.in ?? D;
+        const feed = returns.find((s) => s.ch === 'feed')?.t ?? signs;
+        const back = easeInOut((t - Math.min(signs - 0.35, feed - 0.75)) / 1.6);
+        const macro = Math.min(1, (tight - wideShot) / 0.12) * smoothstep(0.35, 1, into) * (1 - smoothstep(feed - 0.75, feed - 0.05, t));
         const zoom = near + (wideShot - near) * out + (tight - wideShot) * into - (tight - wideShot) * back + 0.012 * Math.min(1, t / 2);
         // the left margin stays put on screen, as a page would
         const cx = LEFT + (540 - 76) / zoom;
@@ -240,6 +245,7 @@ export const typewriter: SetModule = {
               -0.012 + drift(t, D, 3, 0.0035) + kick * 0.0012 * noise1(typed.length * 1.7, 2),
             ],
             uLamp: [330 + drift(t, D, 4, 8), 700],
+            uMacro: macro,
           },
         };
       },

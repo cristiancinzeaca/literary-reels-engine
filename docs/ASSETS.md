@@ -20,8 +20,9 @@ npm run assets -- --check     # every file readable, licensed and with its own i
 
 | | |
 |---|---|
-| `asset:door-shore` |  (with depth) |
-| `asset:lost-aisle` |  (with depth) |
+| `asset:boat-dawn` | A rowing boat tied to a post at dawn (with depth) |
+| `asset:door-shore` | A door standing alone on the shore (with depth) |
+| `asset:lost-aisle` | An endless aisle of labelled shelves (with depth) |
 | `asset:lost-bell` | The bell on that counter (with depth) |
 | `asset:lost-counter` | The counter of a lost property office (with depth) |
 | `asset:phone-close` | The telephone, close (with depth) |
@@ -30,6 +31,8 @@ npm run assets -- --check     # every file readable, licensed and with its own i
 | `asset:slide-beach` | A beach with toys and the shadow of whoever takes the photograph (with depth) |
 | `asset:slide-birthday` | A birthday cake and the shadow of whoever takes the photograph (with depth) |
 | `asset:slide-snow` | A snowman and the shadow of whoever takes the photograph (with depth) |
+| `asset:stairwell` | A stairwell with one lit window (with depth) |
+| `asset:swing-fog` | An empty swing in the fog (with depth) |
 
 ## Textures
 

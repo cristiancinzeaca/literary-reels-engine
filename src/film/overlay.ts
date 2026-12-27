@@ -28,6 +28,8 @@ export class Overlay {
     private set: SetInstance,
     private scale: number,
     private signImage: HTMLImageElement | null,
+    /** When legibility is measured only the ink counts: no slip of paper, no shadows. */
+    private bare = false,
   ) {
     this.canvas = document.createElement('canvas');
     this.canvas.width = Math.round(1080 * scale);
@@ -100,8 +102,9 @@ export class Overlay {
     return true;
   }
 
-  private words(block: PlacedBlock, alpha: number[] | null, color: string, shadow: number, blur: number): void {
+  private words(block: PlacedBlock, alpha: number[] | null, color: string, depth: number, blur: number): void {
     const { ctx, scale } = this;
+    const shadow = this.bare ? 0 : depth;
     const k = ctx.globalAlpha;
     // twice: a tight edge that separates the letters and a wide one that calms the picture behind
     for (const [b, a] of [[blur * 2.2, shadow * 0.8], [blur * 0.4, shadow]] as const) {
@@ -127,7 +130,7 @@ export class Overlay {
     const { ctx, scale, set, cx } = this;
     const tone = set.signatureInk ?? 'light';
     const y = set.signatureY;
-    if (set.signaturePaper) {
+    if (set.signaturePaper && !this.bare) {
       // a slip of paper under the autograph when the picture is busy
       const w = (this.pen ? this.pen.plan.width : 430) / 2 + 54;
       ctx.save();
@@ -152,7 +155,7 @@ export class Overlay {
     }
     if (this.pen) {
       const { plan, x, y: py, k, weight } = this.pen;
-      if (tone === 'light') {
+      if (tone === 'light' && !this.bare) {
         ctx.shadowColor = 'rgba(0,0,0,.75)';
         ctx.shadowBlur = 14 * scale;
       }

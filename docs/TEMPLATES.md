@@ -420,9 +420,20 @@ Leave `template` out and the engine picks one that suits the theme and the style
   "emotion": "nostalgia",
   "template": "photograph",
   "hook": {
-    "text": "El columpio sigue moviéndose.",
+    "text": "El columpio se mueve.",
     "image": "asset:swing-fog",
-    "camera": "push-in",
+    "camera": {
+      "from": [
+        0.5,
+        0.43,
+        1.1
+      ],
+      "to": [
+        0.5,
+        0.415,
+        1.2
+      ]
+    },
     "focus": 0.6
   },
   "scenes": [
@@ -752,7 +763,7 @@ Leave `template` out and the engine picks one that suits the theme and the style
   },
   "scenes": [
     "Hoy he mirado atrás.",
-    "La cuerda seguía atada."
+    "La barca seguía atada."
   ],
   "close": "La había atado yo."
 }

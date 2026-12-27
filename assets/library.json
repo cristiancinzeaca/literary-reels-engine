@@ -50,6 +50,16 @@
         "chalk"
       ]
     },
+    "boat-dawn": {
+      "title": "A rowing boat tied to a post at dawn",
+      "source": "Modelled and rendered with Blender by tools/imagery/scenes.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "boat",
+        "water",
+        "dawn"
+      ]
+    },
     "bokeh": {
       "title": "Street lamps out of focus",
       "source": "Drawn by tools/imagery/surfaces.py",
@@ -213,6 +223,16 @@
       "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
       "tags": [
         "effect"
+      ]
+    },
+    "door-shore": {
+      "title": "A door standing alone on the shore",
+      "source": "Modelled and rendered with Blender by tools/imagery/scenes.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "door",
+        "sea",
+        "surreal"
       ]
     },
     "doorbell": {
@@ -568,6 +588,16 @@
       "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
       "tags": [
         "cloth"
+      ]
+    },
+    "lost-aisle": {
+      "title": "An endless aisle of labelled shelves",
+      "source": "Modelled and rendered with Blender by tools/imagery/scenes.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "shelves",
+        "archive",
+        "corridor"
       ]
     },
     "lost-bell": {
@@ -982,12 +1012,31 @@
         "effect"
       ]
     },
+    "stairwell": {
+      "title": "A stairwell with one lit window",
+      "source": "Modelled and rendered with Blender by tools/imagery/scenes.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "stairs",
+        "night"
+      ]
+    },
     "supermarket": {
       "title": "fridges and distant tills",
       "source": "Synthesised by src/audio/foley.ts and foley-stories.ts",
       "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
       "tags": [
         "ambience"
+      ]
+    },
+    "swing-fog": {
+      "title": "An empty swing in the fog",
+      "source": "Modelled and rendered with Blender by tools/imagery/scenes.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "swing",
+        "childhood",
+        "fog"
       ]
     },
     "switch-off": {
