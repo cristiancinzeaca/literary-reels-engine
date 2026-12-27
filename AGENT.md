@@ -73,7 +73,7 @@ The engine corrects by itself what is technical: words that do not stand out fro
 
 ### How long it takes
 
-Every frame is drawn without a graphics card, so it depends on the computer. Where this was made (two good cores) a film of 12 to 25 seconds takes between 5 and 9 minutes. The proof of `./install.sh`, which draws a quarter of the pixels, tells you what to expect: here it takes 90 seconds; on two slow shared machines it took 4 and 7 minutes, so a film there may need from 15 minutes to more than half an hour. Even then, two films a day are an hour of computer.
+Every frame is drawn without a graphics card, so it depends on the computer. Where this was made (two good cores) a film of 12 to 25 seconds takes between 5 and 9 minutes. The proof of `./install.sh`, which draws a quarter of the pixels, tells you what to expect: here it takes between one and a half and three minutes; on free shared machines (GitHub Actions) it took from 4 to 7, so a film there may need from 15 minutes to half an hour. Even then, two films a day are an hour of computer.
 
 Validating takes a second; a preview, less than a minute. Run long batches in the background and read `out/index.json`, which is updated after each film. `--concurrency n` draws n frames at once if there are cores and memory to spare.
 

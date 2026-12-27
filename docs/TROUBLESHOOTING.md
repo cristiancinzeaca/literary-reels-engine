@@ -30,7 +30,7 @@ If your computer filters the network, allow these. After installing, filming nee
 
 ## Cloud computers for agents
 
-The installer has been tested on bare Debian 13 and Ubuntu 24.04 machines, as a user without administrator rights and with no Node, FFmpeg or browser. Such machines often have a read-only system, filtered network and no graphics card, and may be restored to an earlier state after a pause. The project was made for them:
+The installer has been tested on bare Debian 13 and Ubuntu 24.04 machines, as a user without administrator rights and with no Node, FFmpeg or browser. It has not been tested on a Dot's computer itself. Such machines often have a read-only system, filtered network and no graphics card, and may be restored to an earlier state after a pause. The project was made for them:
 
 - nothing is installed outside this folder, and temporary files stay in `.cache/tmp`. If the disk is small, `./install.sh --no-voice` saves 170 MB;
 - keep the project in a folder that survives, and copy `content/`, `editorial/` and what you want of `out/` to wherever your files are kept;
