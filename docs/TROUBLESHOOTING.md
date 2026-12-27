@@ -30,7 +30,7 @@ If your computer filters the network, allow these. After installing, filming nee
 
 ## Cloud computers for agents
 
-These machines usually have no administrator rights, a read-only system, filtered network and no graphics card, and may be restored to an earlier state after a pause. The project was made for them:
+The installer has been tested on bare Debian 13 and Ubuntu 24.04 machines, as a user without administrator rights and with no Node, FFmpeg or browser. Such machines often have a read-only system, filtered network and no graphics card, and may be restored to an earlier state after a pause. The project was made for them:
 
 - nothing is installed outside this folder, and temporary files stay in `.cache/tmp`. If the disk is small, `./install.sh --no-voice` saves 170 MB;
 - keep the project in a folder that survives, and copy `content/`, `editorial/` and what you want of `out/` to wherever your files are kept;
@@ -55,7 +55,7 @@ The films are drawn by a browser without a window, with WebGL2. The graphics car
 
 | What you see | What to do |
 |---|---|
-| It is slow | it is drawing every frame without a graphics card: 5 to 9 minutes on two cores. `--concurrency 4` uses more cores if there is memory (about 1 GB each). `--draft` films at half size |
+| It is slow | it is drawing every frame without a graphics card: 5 to 9 minutes on two good cores, several times as much on slow shared machines. `--concurrency 4` uses more cores if there is memory (about 1 GB each). `--draft` films at half size, a quarter of the work |
 | A film stops half way | repeat the command. If the text did not change, what was finished is not drawn again |
 | `"asset:x" was not found` | the message suggests the closest name. `./reels assets` lists them |
 | `the hook is complete at 2.6 s` | shorten the hook; the limit is not negotiable for whoever is scrolling |

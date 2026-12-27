@@ -13,7 +13,7 @@ This does not publish anything. It notes where the film is, so that its statisti
 
 ## Importing statistics
 
-Export them from Meta Business Suite (Insights → Content → Export) or write them by hand in a table with the columns of [`examples/metrics-template.csv`](../examples/metrics-template.csv).
+Export them from the statistics of Meta Business Suite, or write them by hand in a table with the columns of [`examples/metrics-template.csv`](../examples/metrics-template.csv).
 
 ```bash
 npm run stats -- --input metrics.csv

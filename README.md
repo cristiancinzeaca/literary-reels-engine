@@ -42,7 +42,7 @@ npm run recommend
 npx reels --help
 ```
 
-A film of 12 to 25 seconds takes 5 to 9 minutes on two processor cores without a graphics card, and less with more cores.
+A film of 12 to 25 seconds takes 5 to 9 minutes on two good processor cores without a graphics card, and several times as much on slow shared machines.
 
 ## A story
 

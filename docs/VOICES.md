@@ -11,8 +11,8 @@ Five Spanish models were compared with the same sentences. A speech recogniser (
 | `es_ES-sharvard-medium` | Spain, a man and a woman | CC BY 3.0 | the clearest. **Used** |
 | `es_ES-davefx-medium` | Spain, a man | CC0 | clear, warm when it speaks slowly. **Used** |
 | `es_AR-daniela-high` | Argentina, a woman | CC BY-SA 4.0 | more words misheard |
-| `es_MX-claude-high` | Mexico, a woman | Apache 2.0 | more words misheard |
-| `es_MX-ald-medium` | Mexico, a man | Unlicense | more words misheard |
+| `es_MX-claude-high` | Mexico | Apache 2.0 | more words misheard |
+| `es_MX-ald-medium` | Mexico | Unlicense | more words misheard |
 
 A recogniser measures clarity, not charm. Listen (`npm run listen`) before deciding.
 

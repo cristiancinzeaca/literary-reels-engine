@@ -37,7 +37,7 @@
     "demos": "node bin/reels.mjs batch --input content/demos.json",
     "studio": "remotion studio src/film/index.ts",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test test/*.test.ts",
+    "test": "node --import tsx --import ./test/env.mjs --test test/*.test.ts",
     "docs": "tsx tools/docs.ts",
     "library": "tsx tools/library.ts",
     "sheet": "tsx tools/sheet.ts"
