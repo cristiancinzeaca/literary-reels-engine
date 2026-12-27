@@ -1,0 +1,29 @@
+name: other computers
+# Docker, and macOS. Nobody needs these every day: run them by hand after touching the installer.
+on:
+  push:
+    branches: [main]
+    paths: ['Dockerfile', '.dockerignore', '.github/workflows/other-computers.yml']
+  workflow_dispatch:
+
+jobs:
+  docker:
+    name: Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t reels .
+      - run: docker run --rm reels smoke
+      # the example of the Dockerfile: stories come in and films go out through shared folders
+      - run: mkdir -p out editorial && docker run --rm -v "$PWD/content:/app/content" -v "$PWD/out:/app/out" -v "$PWD/editorial:/app/editorial" reels render --input content/demos.json --only abrigate --draft
+      - run: find out -name '*.mp4' -size +100k | grep abrigate
+
+  macos:
+    name: macOS
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./install.sh
+      - run: npm test
