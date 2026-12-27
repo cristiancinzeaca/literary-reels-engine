@@ -317,7 +317,7 @@ const commands: Record<string, () => Promise<number>> = {
     }
     mkdirSync(path.dirname(here(flag.out)), { recursive: true });
     writeFileSync(here(flag.out), `${format === 'csv' ? '\uFEFF' : ''}${text}\n`);
-    print({ ok: true, films: count, file: here(flag.out) }, `${count} films in ${show(here(flag.out))}`);
+    print({ ok: true, films: count, file: here(flag.out) }, `${count} ${count === 1 ? 'film' : 'films'} in ${show(here(flag.out))}`);
     return EXIT.ok;
   },
 
@@ -378,7 +378,7 @@ const commands: Record<string, () => Promise<number>> = {
     const films = [...l.films].sort((a, b) => b.renderedAt.localeCompare(a.renderedAt)).slice(0, n);
     print({ ok: true, file: ledgerPath(ROOT), total: l.films.length, films, followers: l.followers }, films.map((f) => {
       const m = f.metrics.at(-1);
-      return `${f.renderedAt.slice(0, 10)}  ${f.id.padEnd(28)} ${f.theme.padEnd(15)} ${f.template.padEnd(14)} ${f.status}${f.publications.length ? `, published ${f.publications.at(-1)!.date}` : ''}${m ? `, ${m.views ?? m.reach ?? '?'} views` : ''}${f.review ? `, ${f.review.verdict}` : ''}`;
+      return `${f.renderedAt.slice(0, 10)}  ${f.id.padEnd(28)} ${f.theme.padEnd(15)} ${f.template.padEnd(14)} ${f.status}${f.publications.length ? `, published ${f.publications.at(-1)!.date}` : ''}${m?.views !== undefined ? `, ${m.views} views` : ''}${m?.reach !== undefined ? `, reached ${m.reach} people` : ''}${f.review ? `, ${f.review.verdict}` : ''}`;
     }).concat(l.followers.length ? [`followers: ${l.followers.slice(-6).map((x) => `${x.count} (${x.date})`).join(', ')}`] : []).join('\n') || 'no films yet');
     return EXIT.ok;
   },

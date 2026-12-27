@@ -147,7 +147,7 @@ export const recommend = (l: Ledger, now = new Date()): Advice => {
     .map((theme) => {
       const pool = THEME_PLAN[theme].templates.filter((t) => TEMPLATE_META[t].images !== 'required');
       const template = [...(pool.length ? pool : THEME_PLAN[theme].templates)].sort((a, b) => coverage.templates[a]! - coverage.templates[b]!)[0]!;
-      return { theme, template, why: `${coverage.themes[theme]} films on this theme, ${coverage.templates[template]} with this template${good.has(`template:${template}`) ? '; the template is doing well' : ''}` };
+      return { theme, template, why: `films on this theme: ${coverage.themes[theme]}; with this template: ${coverage.templates[template]}${good.has(`template:${template}`) ? '; the template is doing well' : ''}` };
     });
 
   const published = films.filter((f) => f.publications.length).length;
@@ -156,7 +156,7 @@ export const recommend = (l: Ledger, now = new Date()): Advice => {
     basis: { films: films.length, published, withNumbers, usable: usable.length, excluded },
     enough,
     summary: !enough
-      ? `Not enough data to recommend by results: ${usable.length} films with usable numbers, ${EVIDENCE.films} are needed. Until then, vary: the suggestions below only fill gaps in what has been tried.`
+      ? `Not enough data to recommend by results: ${usable.length} ${usable.length === 1 ? 'film' : 'films'} with usable numbers, ${EVIDENCE.films} are needed. Until then, vary: the suggestions below only fill gaps in what has been tried.`
       : findings.length
         ? `${findings.length} differences stand out from chance among ${usable.length} films. "weak" means repeat before believing it.`
         : `${usable.length} films compared and no difference that can be told apart from chance. Keep varying.`,
