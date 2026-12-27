@@ -20,6 +20,7 @@ npm run assets -- --check     # every file readable, licensed and with its own i
 
 | | |
 |---|---|
+| `asset:bench-fog` | A park bench in the fog (with depth) |
 | `asset:boat-dawn` | A rowing boat tied to a post at dawn (with depth) |
 | `asset:door-shore` | A door standing alone on the shore (with depth) |
 | `asset:lost-aisle` | An endless aisle of labelled shelves (with depth) |

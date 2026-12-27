@@ -41,6 +41,16 @@
         "effect"
       ]
     },
+    "bench-fog": {
+      "title": "A park bench in the fog",
+      "source": "Modelled and rendered with Blender by tools/imagery/scenes.py",
+      "license": "Own work made for this project: no third-party rights, may be published and redistributed with it",
+      "tags": [
+        "bench",
+        "park",
+        "fog"
+      ]
+    },
     "blackboard": {
       "title": "A badly wiped blackboard",
       "source": "Drawn by tools/imagery/surfaces.py",

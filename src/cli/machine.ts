@@ -190,7 +190,7 @@ const setupFfmpeg = async (root: string, log: (m: string) => void): Promise<stri
   const tools = path.join(root, '.cache/tools/node_modules');
   const exe = process.platform === 'win32' ? '.exe' : '';
   const key = `${process.platform}-${process.arch}`;
-  for (const [pkg, bin] of [['ffmpeg-static@5.2.0', path.join(tools, 'ffmpeg-static', `ffmpeg${exe}`)], ['@ffmpeg-installer/ffmpeg@1.1.0', path.join(tools, '@ffmpeg-installer', key, `ffmpeg${exe}`)]] as const) {
+  for (const [pkg, bin] of [['ffmpeg-static@5.3.0', path.join(tools, 'ffmpeg-static', `ffmpeg${exe}`)], ['@ffmpeg-installer/ffmpeg@1.1.0', path.join(tools, '@ffmpeg-installer', key, `ffmpeg${exe}`)]] as const) {
     try {
       await npmInstall(root, [pkg, '@ffprobe-installer/ffprobe@2.1.2']);
       const probe = path.join(tools, '@ffprobe-installer', key, `ffprobe${exe}`);

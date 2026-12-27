@@ -7,10 +7,10 @@ import { AMBIENCE_DB, TEMPLATE_META, type Cue } from '../core/templates.ts';
 import { smoothstep } from '../core/math.ts';
 import type { Timeline } from '../core/timeline.ts';
 import { decodeAudio, ffmpeg, loudness, type Loudness } from '../render/ffmpeg.ts';
-import { db, SR, stereo, type Stereo } from './dsp.ts';
+import { db, scale, SR, stereo, type Stereo } from './dsp.ts';
 import { isOurs, renderFoley } from './foley.ts';
 import { renderScore } from './score.ts';
-import { writeWav } from './wav.ts';
+import { readWav, writeWav } from './wav.ts';
 
 export type Mix = { file: string; bed: string; voice: string | null; loudness: Loudness };
 
@@ -84,17 +84,30 @@ export const mixReel = async (reel: ResolvedReel, tl: Timeline, voice: Stereo | 
   // the key runs 90 ms early, so the music is already out of the way when the voice arrives
   const ratio = Math.min(20, 1 / Math.max(0.05, 1 - a.duckDb / 21));
   const duck = (depth: number) => `sidechaincompress=threshold=0.0112:ratio=${Math.min(20, 1 + (ratio - 1) * depth).toFixed(3)}:attack=45:release=520:knee=5:detection=rms`;
-  const graph = [
-    voice
-      ? `[0:a]asplit=3[v][k0][k1];[k0]atrim=start=0.09,asetpts=N/SR/TB,apad=pad_dur=0.09[key0];[k1]atrim=start=0.09,asetpts=N/SR/TB,apad=pad_dur=0.09[key1]`
-      : `[0:a]anull[v]`,
-    `[1:a]volume=${mg.toFixed(2)}dB[m]`,
-    `[2:a]volume=${fg.toFixed(2)}dB[f]`,
-    voice ? `[m][key0]${duck(1)}[md];[f][key1]${duck(0.35)}[fd]` : `[m]anull[md];[f]anull[fd]`,
-    `[md][fd]amix=inputs=2:normalize=0:duration=first,atrim=duration=${tl.duration},asplit=2[bed][bedout]`,
-    `[v][bed]amix=inputs=2:normalize=0:duration=first,highpass=f=28,acompressor=threshold=-15dB:ratio=1.6:attack=18:release=240:knee=6[mix]`,
-  ].join(';');
-  await ffmpeg(['-v', 'error', '-i', f('voice.wav'), '-i', f('music.wav'), '-i', f('foley.wav'), '-filter_complex', graph, '-map', '[mix]', '-c:a', 'pcm_f32le', '-ar', '48000', f('premix.wav'), '-map', '[bedout]', '-c:a', 'pcm_f32le', '-ar', '48000', f('bed.wav')]);
+  /*
+   * One stem in, one stem out, and the sums are made here. Builds of FFmpeg disagree about everything that joins
+   * two inputs: some lower the level, some refuse the layout, and 6.0 waits for ever when a graph feeds two files.
+   */
+  const wav = ['-c:a', 'pcm_f32le', '-ar', '48000'];
+  const under = async (stem: string, gain: number, depth: number): Promise<Stereo> => {
+    if (!voice) return scale(readWav(f(`${stem}.wav`)), db(gain));
+    const out = f(`${stem}-ducked.wav`);
+    await ffmpeg(['-v', 'error', '-i', f(`${stem}.wav`), '-i', f('voice.wav'), '-filter_complex', `[0:a]volume=${gain.toFixed(2)}dB[s];[1:a]atrim=start=0.09,asetpts=N/SR/TB,apad=pad_len=${Math.round(0.09 * SR)}[key];[s][key]${duck(depth)}[o]`, '-map', '[o]', ...wav, out]);
+    return readWav(out);
+  };
+  const n = Math.round(tl.duration * SR);
+  const sum = (...stems: Stereo[]): Stereo => {
+    const out = { l: new Float32Array(n), r: new Float32Array(n) };
+    for (const s of stems) for (let i = 0; i < Math.min(n, s.l.length); i++) {
+      out.l[i]! += s.l[i]!;
+      out.r[i]! += s.r[i]!;
+    }
+    return out;
+  };
+  const bed = sum(await under('music', mg, 1), await under('foley', fg, 0.35));
+  writeWav(f('bed.wav'), bed);
+  writeWav(f('sum.wav'), voice ? sum(bed, voice) : bed);
+  await ffmpeg(['-v', 'error', '-i', f('sum.wav'), '-af', 'highpass=f=28,acompressor=threshold=-15dB:ratio=1.6:attack=18:release=240:knee=6', ...wav, f('premix.wav')]);
 
   // measure, correct, measure again: transients (a match, a typewriter) can hide several dB
   let gain = 0;

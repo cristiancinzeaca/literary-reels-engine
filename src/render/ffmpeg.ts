@@ -6,18 +6,33 @@ export const ffprobePath = (): string => process.env.FFPROBE_PATH || ffmpegPath(
 
 export class FfmpegError extends Error {}
 
+/** No single pass over a film of a minute and a half comes near this. */
+const PATIENCE = 12 * 60_000;
+
 const exec = (bin: string, args: string[], input?: Buffer): Promise<{ stdout: Buffer; stderr: string }> =>
   new Promise((ok, fail) => {
     const p = spawn(bin, args, { stdio: [input ? 'pipe' : 'ignore', 'pipe', 'pipe'], windowsHide: true });
     const out: Buffer[] = [];
     let err = '';
+    let late = false;
+    const watch = setTimeout(() => {
+      late = true;
+      p.kill('SIGKILL');
+    }, PATIENCE);
     p.stdout!.on('data', (d: Buffer) => out.push(d));
     p.stderr!.on('data', (d: Buffer) => {
       err += d.toString();
       if (err.length > 400000) err = err.slice(-200000);
     });
-    p.on('error', (e: NodeJS.ErrnoException) => fail(new FfmpegError(e.code === 'ENOENT' ? `${bin} was not found. Install FFmpeg or set FFMPEG_PATH.` : e.message)));
-    p.on('close', (code) => (code === 0 ? ok({ stdout: Buffer.concat(out), stderr: err }) : fail(new FfmpegError(`${bin} failed (${code}): ${err.trim().split('\n').slice(-6).join('\n')}`))));
+    p.on('error', (e: NodeJS.ErrnoException) => {
+      clearTimeout(watch);
+      fail(new FfmpegError(e.code === 'ENOENT' ? `${bin} was not found. Install FFmpeg or set FFMPEG_PATH.` : e.message));
+    });
+    p.on('close', (code) => {
+      clearTimeout(watch);
+      if (late) return fail(new FfmpegError(`${bin} did not finish in ${PATIENCE / 60_000} minutes and was stopped. Another build may help: set FFMPEG_PATH`));
+      return code === 0 ? ok({ stdout: Buffer.concat(out), stderr: err }) : fail(new FfmpegError(`${bin} failed (${code}): ${err.trim().split('\n').slice(-6).join('\n')}`));
+    });
     if (input) {
       p.stdin!.on('error', () => undefined);
       p.stdin!.end(input);
@@ -52,7 +67,7 @@ export type Loudness = { integrated: number; truePeak: number; range: number };
 
 /** EBU R128 measurement of any file with audio. */
 export const loudness = async (file: string): Promise<Loudness> => {
-  const { stderr } = await ffmpeg(['-i', file, '-vn', '-af', 'ebur128=peak=true:framelog=quiet', '-f', 'null', '-']);
+  const { stderr } = await ffmpeg(['-i', file, '-vn', '-af', 'ebur128=peak=true:framelog=verbose', '-f', 'null', '-']);
   const tail = stderr.slice(stderr.lastIndexOf('Summary:'));
   const num = (re: RegExp) => {
     const m = re.exec(tail);
