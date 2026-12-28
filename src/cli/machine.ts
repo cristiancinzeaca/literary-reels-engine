@@ -7,6 +7,7 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { promisify } from 'node:util';
 import { createBrotliDecompress } from 'node:zlib';
+import { checkFonts } from '../assets/fonts.ts';
 import type { Brand } from '../core/schema.ts';
 import type { Check } from '../qa/types.ts';
 import { ffmpegPath, ffprobePath } from '../render/ffmpeg.ts';
@@ -15,7 +16,6 @@ import { chromeMode, type GL } from '../render/video.ts';
 const run = promisify(execFile);
 const require = createRequire(import.meta.url);
 const NEEDED_FILTERS = ['sidechaincompress', 'alimiter', 'acompressor', 'ebur128', 'blackdetect', 'freezedetect', 'signalstats', 'xstack'];
-const FONTS = 24;
 
 const usable = (f: string): boolean => {
   try {
@@ -119,10 +119,8 @@ export const doctor = async (root: string, brand: Brand, browser: string | null,
   } catch {
     add('voice-engine', 'warn', 'the optional voice packages are not installed', 'npm install --include=optional. Films without voice do not need them');
   }
-  const dir = path.join(root, 'assets/fonts');
-  const fonts = existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.woff2')) : [];
-  const bad = fonts.filter((x) => readFileSync(path.join(dir, x)).subarray(0, 4).toString('latin1') !== 'wOF2');
-  add('fonts', fonts.length >= FONTS && !bad.length ? 'pass' : 'fail', bad.length ? `damaged: ${bad.join(', ')}` : `${fonts.length} of ${FONTS} font files`, fonts.length >= FONTS && !bad.length ? undefined : 'restore assets/fonts from the repository');
+  const fonts = checkFonts(root);
+  add(fonts.id, fonts.level, fonts.message, fonts.hint);
   const free = await freeGb(root);
   add('machine', os.totalmem() > 3.5 * 1024 ** 3 && (free === null || free > 3) ? 'pass' : 'warn', `${os.cpus().length} threads, ${(os.totalmem() / 1024 ** 3).toFixed(1)} GB of memory${free === null ? '' : `, ${free.toFixed(0)} GB free on disk`}, ${process.platform} ${process.arch}`);
   try {

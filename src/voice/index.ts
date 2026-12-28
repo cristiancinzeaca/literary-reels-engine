@@ -10,14 +10,12 @@ import { biquad, db, eachChannel, place, SR, stereo, tape, type Stereo } from '.
 import { reverb } from '../audio/reverb.ts';
 import { readWav, writeWav } from '../audio/wav.ts';
 import { decodeAudio } from '../render/ffmpeg.ts';
-import { PiperVoice } from './piper.ts';
+import { Speaker } from './speaker.ts';
 
 export type Narration = {
   takes: (SpeechTake | null)[];
   clips: ({ audio: Float32Array; preset: VoicePreset } | null)[];
 };
-
-const loaded = new Map<string, Promise<PiperVoice>>();
 
 /** Records every spoken line of a reel. Takes are cached, so a re-render says exactly the same thing. */
 export const narrate = async (reel: ResolvedReel, brand: Brand, dirs: { root: string; cache: string }): Promise<Narration> => {
@@ -26,9 +24,19 @@ export const narrate = async (reel: ResolvedReel, brand: Brand, dirs: { root: st
   const out: Narration = { takes: [], clips: [] };
   const cache = path.join(dirs.cache, 'voice');
   mkdirSync(cache, { recursive: true });
+  const speaker = new Speaker();
+  try {
+    await record(reel, brand, dirs.root, cache, beats, speaker, out);
+  } finally {
+    speaker.close();
+  }
+  return out;
+};
+
+const record = async (reel: ResolvedReel, brand: Brand, root: string, cache: string, beats: ReturnType<typeof beatsOfReel>, speaker: Speaker, out: Narration): Promise<void> => {
   for (const [i, b] of beats.entries()) {
     const text = b.say ?? (reel.reads ? spokenText(b.text) : '');
-    const name = b.voice ?? reel.narrator;
+    const name = b.voice ?? reel.narrator!;
     const preset = brand.voices[name];
     if (!preset) throw new Error(`voice preset "${name}" does not exist in config/brand.json (available: ${Object.keys(brand.voices).join(', ')})`);
     if (!text.trim()) {
@@ -37,9 +45,9 @@ export const narrate = async (reel: ResolvedReel, brand: Brand, dirs: { root: st
       continue;
     }
     if (preset.engine === 'files') {
-      const base = path.resolve(dirs.root, preset.model, reel.id, String(i + 1));
+      const base = path.resolve(root, preset.model, reel.id, String(i + 1));
       const file = ['.wav', '.mp3', '.m4a', '.ogg', '.flac'].map((e) => base + e).find((f) => existsSync(f));
-      if (!file) throw new Error(`missing recording ${path.relative(dirs.root, base)}.wav for the line "${text}"`);
+      if (!file) throw new Error(`missing recording ${path.relative(root, base)}.wav for the line "${text}"`);
       const rec = await fromRecording(file, text);
       out.takes.push(rec.take);
       out.clips.push({ audio: rec.audio, preset });
@@ -54,16 +62,13 @@ export const narrate = async (reel: ResolvedReel, brand: Brand, dirs: { root: st
       audio = readWav(wav).l;
       take = JSON.parse(readFileSync(meta, 'utf8')) as SpeechTake;
     } else {
-      if (!loaded.has(preset.model)) loaded.set(preset.model, PiperVoice.load(path.join(dirs.root, 'voices'), preset.model));
-      const voice = await loaded.get(preset.model)!;
-      ({ audio, take } = await voice.speak(text, { rate: preset.rate, pitch: preset.pitch, speaker: preset.speaker }));
+      ({ audio, take } = await speaker.say(path.join(root, 'voices'), preset.model, text, { rate: preset.rate, pitch: preset.pitch, speaker: preset.speaker }));
       writeWav(wav, { l: audio, r: audio });
       writeFileSync(meta, JSON.stringify(take));
     }
     out.takes.push(take);
     out.clips.push({ audio, preset });
   }
-  return out;
 };
 
 /** Your own reading. Word times come from the recording's energy and the syllables of each word. */

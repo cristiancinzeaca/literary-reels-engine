@@ -13,7 +13,7 @@ import { importMetrics, day, parseNumber } from '../editorial/import.ts';
 import { ledgerPath, readLedger, remember, usedTemplates, writeLedger } from '../editorial/ledger.ts';
 import { recommend } from '../editorial/recommend.ts';
 import { checkFile } from '../qa/file.ts';
-import { summarise } from '../qa/types.ts';
+import { summarise, type Check, type Level } from '../qa/types.ts';
 import { deliveredWith, editorialChecks } from './editorial-checks.ts';
 import { exportPosts, readIndex, storyHash, updateIndex } from './catalog.ts';
 import { doctor, findBrowser, setup } from './machine.ts';
@@ -61,11 +61,15 @@ const oneOf = <T extends string>(value: string, list: readonly T[], name: string
 const voice = () => !flag['no-voice'];
 const template = () => (flag.template ? oneOf(flag.template, TEMPLATES, 'template') : undefined);
 
+/** What to mend first: this copy of the project, then what the story asks for and does not exist, then the story. */
+const codeOf = (all: { status: Level; checks: Check[] }[]): number => {
+  const failed = (...ids: string[]): boolean => all.some((r) => r.checks.some((c) => c.level === 'fail' && ids.includes(c.id)));
+  return failed('fonts') ? EXIT.usage : failed('assets', 'image-missing', 'sound') ? EXIT.input : all.some((r) => r.status === 'fail') ? EXIT.quality : EXIT.ok;
+};
+
 const report = (results: Result[], extra: Record<string, unknown> = {}): number => {
   const crashed = results.some((r) => !r.files && r.technical.checks.some((c) => c.id === 'render'));
-  const missing = results.some((r) => r.technical.checks.some((c) => c.level === 'fail' && ['assets', 'image-missing', 'sound'].includes(c.id)));
-  const failed = results.some((r) => r.status === 'fail');
-  const code = crashed ? EXIT.render : missing ? EXIT.input : failed ? EXIT.quality : EXIT.ok;
+  const code = crashed ? EXIT.render : codeOf(results.map((r) => ({ status: r.status, checks: r.technical.checks })));
   const text = results.map((r) => {
     const where = r.files ? `  ${show(r.files.video)}` : `  not made: ${r.error}`;
     const label = r.files && r.aiLabel?.needed ? `\n   note publish with the AI label on: ${r.aiLabel.why}` : '';
@@ -166,9 +170,8 @@ const commands: Record<string, () => Promise<number>> = {
         out.push({ id: job.story.id, status: 'fail' as const, checks: [...extra, { id: 'plan', level: 'fail' as const, message: (e as Error).message, hint: (e as { hint?: string }).hint }] });
       }
     }
-    const bad = out.filter((r) => r.status === 'fail');
-    const code = bad.length ? (bad.some((r) => r.checks.some((c) => c.level === 'fail' && ['assets', 'image-missing', 'sound'].includes(c.id))) ? EXIT.input : EXIT.quality) : EXIT.ok;
-    print({ ok: !bad.length, code, stories: out }, out.map((r) => `${mark[r.status]} ${r.id}${'template' in r ? `  ${r.template}, ${r.seconds} s, ${r.voice ? `voice ${r.voice}` : 'no voice'}, ${r.music ?? 'no music'}${r.loop ? ', loop' : ''}\n${r.scenes!.map((l) => `   ${l.at.toFixed(1).padStart(5)}  ${l.text || (l.heard ? `(heard) ${l.heard}` : '…')}`).join('\n')}` : ''}${lines(r.checks) ? `\n${lines(r.checks)}` : ''}`).join('\n'));
+    const code = codeOf(out);
+    print({ ok: code === EXIT.ok, code, stories: out }, out.map((r) => `${mark[r.status]} ${r.id}${'template' in r ? `  ${r.template}, ${r.seconds} s, ${r.voice ? `voice ${r.voice}` : 'no voice'}, ${r.music ?? 'no music'}${r.loop ? ', loop' : ''}\n${r.scenes!.map((l) => `   ${l.at.toFixed(1).padStart(5)}  ${l.text || (l.heard ? `(heard) ${l.heard}` : '…')}`).join('\n')}` : ''}${lines(r.checks) ? `\n${lines(r.checks)}` : ''}`).join('\n'));
     return code;
   },
 

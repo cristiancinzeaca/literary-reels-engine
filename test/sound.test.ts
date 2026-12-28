@@ -16,6 +16,7 @@ import { buildTimeline } from '../src/core/timeline.ts';
 import { mp4Layout } from '../src/qa/file.ts';
 import { ffmpeg, loudness } from '../src/render/ffmpeg.ts';
 import { exposeDurations, resample } from '../src/voice/piper.ts';
+import { Speaker } from '../src/voice/speaker.ts';
 
 const dir = mkdtempSync(path.join(os.tmpdir(), 'reels-'));
 after(() => rmSync(dir, { recursive: true, force: true }));
@@ -133,4 +134,16 @@ test('FFmpeg is reachable and measures loudness', async () => {
   await ffmpeg(['-v', 'error', '-f', 'lavfi', '-i', 'sine=f=1000:d=2', f]);
   const l = await loudness(f);
   assert.ok(l.integrated < -15 && l.integrated > -30, String(l.integrated));
+});
+
+test('the voice speaks from its own process, and its failures arrive as words', async () => {
+  const s = new Speaker();
+  try {
+    await assert.rejects(s.say('/nowhere', 'nobody', 'Hola.', { rate: 1, pitch: 0 }), /voice "nobody" is not installed/);
+    const cut = s.say('/nowhere', 'nobody', 'Hola.', { rate: 1, pitch: 0 });
+    (s as unknown as { child: { kill(s: string): void } }).child.kill('SIGKILL');
+    await assert.rejects(cut, /the voice engine stopped|is not installed/);
+  } finally {
+    s.close();
+  }
 });

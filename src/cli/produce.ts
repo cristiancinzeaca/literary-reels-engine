@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { checkFonts } from '../assets/fonts.ts';
 import { AssetError, locate } from '../assets/library.ts';
 import { isOurs } from '../audio/foley.ts';
 import { mixReel, soundList, type Mix } from '../audio/mix.ts';
@@ -47,7 +48,7 @@ export const planReel = async (job: Job, shop: Shop, used: readonly TemplateId[]
   reel.seed = (reel.seed + t.seed * 7919) % 100000;
   reel.boost = t.boost;
   reel.textScale *= t.textScale;
-  const checks = checkText(reel);
+  const checks = [...checkText(reel), checkFonts(shop.root)];
   try {
     await picturesOf(reel, shop.root);
     for (const b of beatsOfReel(reel)) for (const c of b.sounds) if (!isOurs(c.sound) && /[:/.]/.test(c.sound)) locate(c.sound, shop.root, reel.base, ['sound', 'music']);

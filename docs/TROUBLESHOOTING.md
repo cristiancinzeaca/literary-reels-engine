@@ -62,6 +62,7 @@ The films are drawn by a browser without a window, with WebGL2. The graphics car
 | `fastest line: 17 characters per second` | give that scene `"seconds"` or `"pause"`, or cut words |
 | `sounds like "..." in another-film` | you already told that story. Change it, or keep it only if the echo is on purpose |
 | `contrast` fails after the corrections | the picture is too bright or too busy where the words stand: another picture, `"place": "low"`, or a lighter overlay |
+| `the voice engine stopped` | memory: it needs up to 750 MB for a few seconds, and gives them back before filming. Close other programs and repeat, or use films without voice |
 | The voice says a word badly | write in `narration` how it should sound, and keep `text` as it should be read |
 | You want to see a rejected film | `--force`. Only to look at it |
 

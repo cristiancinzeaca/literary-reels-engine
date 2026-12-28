@@ -127,7 +127,7 @@ Record one file per line and put them in `recordings/<id of the story>/1.wav`, `
 
 | When | What |
 |---|---|
-| Before filming | format; pictures and sounds exist and can be decoded; hook of nine words, complete in two seconds; length of each line; reading speed (15 characters per second at most) and minimum time of each line; time for the last line; subtitles in step with the voice; Spanish punctuation; characters without a glyph; clichés, requests for engagement, borrowed quotations; repeated ids, echoes of earlier stories, repeated templates |
+| Before filming | format; fonts, pictures and sounds exist and can be decoded; hook of nine words, complete in two seconds; length of each line; reading speed (15 characters per second at most) and minimum time of each line; time for the last line; subtitles in step with the voice; Spanish punctuation; characters without a glyph; clichés, requests for engagement, borrowed quotations; repeated ids, echoes of earlier stories, repeated templates |
 | Looking at still frames | every line is visible, readable (contrast), inside the safe area of Facebook and Instagram, not cut off and not too small; the signature is there |
 | The finished file | every frame decodes; 1080×1920, 30 constant frames per second, H.264, AAC 48 kHz; length; index at the front; black, blank or frozen stretches; movement; silence; loudness, true peak and clipping; the voice above the music; the seam of a loop |
 
