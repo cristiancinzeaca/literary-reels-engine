@@ -80,6 +80,14 @@ test('the calendar rotates themes and never repeats a template two days running'
   assert.ok(new Set(slots.slice(0, 7).map((s) => s.theme)).size >= 6);
 });
 
+test('two months of films use every set and one voice in three', () => {
+  const slots = planCalendar(ledger([]), { from: '2027-01-01', days: 30, perDay: 2, images: true });
+  assert.ok(new Set(slots.map((s) => s.template)).size >= 20);
+  const voices = slots.flatMap((s, i) => (s.narrated ? [i] : []));
+  assert.ok(voices.length >= 15 && voices.length <= 20, `${voices.length}`);
+  voices.forEach((v, i) => i && assert.ok(v - voices[i - 1]! >= 3));
+});
+
 test('echoes of earlier stories are noticed', () => {
   assert.equal(similarity('Nadie se sienta en la silla del abuelo.', 'nadie se sienta en la silla del abuelo'), 1);
   assert.ok(similarity('Nadie se sienta en la silla del abuelo.', 'Nadie se sentaba en la silla de mi abuelo.') > 0.6);

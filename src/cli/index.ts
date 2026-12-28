@@ -370,7 +370,7 @@ const commands: Record<string, () => Promise<number>> = {
     const days = Number(flag.days ?? 7), perDay = Number(flag['per-day'] ?? 1);
     if (!(days >= 1 && days <= 62 && perDay >= 1 && perDay <= 4)) return fail(EXIT.usage, '--days goes from 1 to 62 and --per-day from 1 to 4');
     const slots = planCalendar(l, { from, days, perDay, images: listAssets(ROOT, 'background').length > 0, advice: recommend(l) });
-    const data = { from, days, slots, next: 'write one story per slot (npx reels new --template x --theme y), keep "date", put them in one file under "stories" and run: npm run batch -- --input that-file.json' };
+    const data = { from, days, slots, next: 'write one story per slot (npx reels new --template x --theme y), keep "date", write "narration" as "narrated" says, put them in one file under "stories" and run: npm run batch -- --input that-file.json' };
     if (flag.out) writeFileSync(here(flag.out), `${JSON.stringify(data, null, 2)}\n`);
     print({ ok: true, ...data }, slots.map((s) => `${s.date}  ${s.theme.padEnd(15)} ${s.emotion.padEnd(15)} ${s.template.padEnd(14)} ${s.narrated ? 'voice ' : 'silent'} up to ${s.limits.hook}/${s.limits.body}/${s.limits.close}  ${s.why}`).join('\n'));
     return EXIT.ok;

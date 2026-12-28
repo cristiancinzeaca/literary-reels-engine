@@ -54,7 +54,7 @@ npm run calendar -- --from 2027-01-04 --days 7
 npm run calendar -- --from 2027-01-01 --days 31 --per-day 2 --out content/enero.json
 ```
 
-For each day: theme, emotion, template, voice or silence, and the length of the lines. It rotates what has been used least, never repeats a template two days running, mixes voice and silence, and leans towards what works only when the evidence is moderate. It proposes; it does not write the stories.
+For each day: theme, emotion, template, voice or silence, and the length of the lines. It rotates what has been used least, never repeats a template two days running, proposes a voice for one film in three, and leans towards what works only when the evidence is moderate. It proposes; it does not write the stories.
 
 ## Originality
 
