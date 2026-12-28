@@ -221,13 +221,20 @@ export const browserFromZip = async (root: string, url: string): Promise<string>
 };
 
 /**
- * Chromium packed as an npm module, for networks where only the npm registry is reachable. It needs very little of
- * the system, and even that comes with it: the second answer runs it with its own libraries.
+ * Chromium packed for computers with almost nothing. It needs very little of the system, and even that comes with it:
+ * the second answer runs it with its own libraries. The one for x64 travels in npm, for networks where only the
+ * registry is reachable; the one for ARM, only in the releases of the same project.
  */
-export const browserFromNpm = async (root: string): Promise<[string, string]> => {
-  await npmInstall(root, ['@sparticuz/chromium@158.0.1']);
-  const bin = path.join(root, '.cache/tools/node_modules/@sparticuz/chromium/bin');
+const CHROMIUM = '158.0.1';
+export const spareBrowser = async (root: string): Promise<[string, string]> => {
   const dir = path.join(root, '.cache/tools/chromium');
+  let bin = path.join(root, '.cache/tools/node_modules/@sparticuz/chromium/bin');
+  if (process.arch === 'arm64') {
+    bin = path.join(dir, 'pack');
+    mkdirSync(bin, { recursive: true });
+    await download(`https://github.com/Sparticuz/chromium/releases/download/v${CHROMIUM}/chromium-v${CHROMIUM}-pack.arm64.tar`, path.join(bin, 'pack.tar'));
+    await run('tar', ['-xf', 'pack.tar'], { cwd: bin });
+  } else await npmInstall(root, [`@sparticuz/chromium@${CHROMIUM}`]);
   mkdirSync(dir, { recursive: true });
   const exe = path.join(dir, 'chrome-headless-shell');
   for (const [from, to] of [['chromium.br', exe], ['swiftshader.tar.br', path.join(dir, 'swiftshader.tar')], ['al2023.tar.br', path.join(dir, 'libraries.tar')]] as const) {
@@ -237,6 +244,7 @@ export const browserFromNpm = async (root: string): Promise<[string, string]> =>
       rmSync(to);
     }
   }
+  if (process.arch === 'arm64') rmSync(bin, { recursive: true, force: true });
   chmodSync(exe, 0o755);
   const wrapper = path.join(dir, 'with-libraries', 'chrome-headless-shell');
   mkdirSync(path.dirname(wrapper), { recursive: true });
@@ -288,14 +296,14 @@ const setupBrowser = async (root: string, log: (m: string) => void): Promise<str
     const ok = await test(b, b);
     if (ok) return ok;
   }
-  if (process.platform === 'linux' && process.arch === 'x64') {
+  if (process.platform === 'linux' && ['x64', 'arm64'].includes(process.arch)) {
     try {
-      log('trying the Chromium that comes as an npm package');
-      const [alone, withLibraries] = await browserFromNpm(root);
-      const ok = (await test(alone, 'Chromium from npm')) ?? (await test(withLibraries, 'Chromium from npm, with its own system libraries'));
+      log('trying a Chromium that brings its own libraries');
+      const [alone, withLibraries] = await spareBrowser(root);
+      const ok = (await test(alone, 'packed Chromium')) ?? (await test(withLibraries, 'packed Chromium, with its own system libraries'));
       if (ok) return ok;
     } catch (e) {
-      tried.push(`npm chromium: ${(e as Error).message.split('\n')[0]}`);
+      tried.push(`packed Chromium: ${(e as Error).message.split('\n')[0]}`);
     }
   }
   throw new Error(`no browser that can draw the films. ${tried.join(' | ')}`);

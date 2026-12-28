@@ -25,7 +25,7 @@ If your computer filters the network, allow these. After installing, filming nee
 | `registry.npmjs.org` | packages, and Node, FFmpeg and Chromium as a reserve | nothing can be installed |
 | `nodejs.org` | Node, only if there is none | it is taken from the npm registry |
 | `remotion.media` | Chrome Headless Shell | the Chrome of the computer is used, or one from the npm registry |
-| `github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com` | FFmpeg, voices | FFmpeg is taken from the npm registry |
+| `github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com` | FFmpeg, voices, and the reserve browser on ARM | FFmpeg is taken from the npm registry |
 | `huggingface.co` | voices | they are taken from GitHub |
 
 ## Cloud computers for agents
