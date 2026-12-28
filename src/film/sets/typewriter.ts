@@ -21,6 +21,7 @@ uniform vec4 uBar;    // ribbon lift, bar angle, bar travel 0..1, second bar tra
 uniform vec4 uView;   // offset x,y, zoom, roll
 uniform vec2 uLamp;
 uniform float uMacro; // how close the lens is: from very near only the line being typed is sharp
+uniform float uWin;   // how much of a long page has already left the texture of the words, in px
 
 vec3 lampAt(vec2 p){
   vec2 d=(p-uLamp)/vec2(690.,760.);float r=dot(d,d);
@@ -41,9 +42,10 @@ vec3 page(vec2 p,inout float mask){
   float f1=abs(yp-590.);sheet*=1.-.10*smoothstep(3.,0.,f1)+.05*smoothstep(26.,3.,f1)*step(yp,590.);
   float bumpx=(vn(tp*.42+vec2(.6,0.))-vn(tp*.42))*.10;
   float far=max(smoothstep(520.,960.,yb-p.y),uMacro*smoothstep(34.,150.,yb-p.y));
-  vec4 t=texture(uText,tp/vec2(1080.,1920.));
+  vec2 wp=(tp-vec2(0.,uWin))/vec2(1080.,1920.);float inside=step(0.,wp.y)*step(wp.y,1.);
+  vec4 t=texture(uText,wp)*inside;
   float cov=t.a,press=t.g;
-  if(far>0.){vec4 tb=textureLod(uText,tp/vec2(1080.,1920.),far*mix(1.6,3.1,uMacro));cov=mix(cov,tb.a,far);press=mix(press,tb.g,far);}
+  if(far>0.){vec4 tb=textureLod(uText,wp,far*mix(1.6,3.1,uMacro))*inside;cov=mix(cov,tb.a,far);press=mix(press,tb.g,far);}
   /* ribbon ink: cloth weave, dry edges, a heavier bite where the key fell harder */
   float weave=.5+.5*sin(tp.y*2.05+sin(tp.x*.9)*.6);
   float dry=vn(tp*.62)*.6+vn(tp*1.7+7.)*.4;
@@ -52,7 +54,7 @@ vec3 page(vec2 p,inout float mask){
   vec3 black=lin(vec3(.105,.095,.11)),red=lin(vec3(.70,.10,.075));
   vec3 a=mix(sheet,mix(black,red,smoothstep(.35,.65,t.b)),ink*(.78+.22*press));
   /* the letter is also a dent */
-  float e=1.5;vec2 gs=vec2(texture(uText,(tp+vec2(e,0.))/vec2(1080.,1920.)).a-cov,texture(uText,(tp+vec2(0.,e))/vec2(1080.,1920.)).a-cov);
+  float e=1.5;vec2 gs=vec2(texture(uText,wp+vec2(e/1080.,0.)).a-cov,texture(uText,wp+vec2(0.,e/1920.)).a-cov)*inside;
   float dent=dot(gs,vec2(.55,.84))*.16*(1.-far);
   vec3 L=lampAt(p)*(1.+bumpx+dent);
   /* roll-off around the platen and the shadow of the machine on the paper */
@@ -159,10 +161,14 @@ export const typewriter: SetModule = {
     const angle = new Map<Stroke, number>(keys.map((k) => [k, r.range(-1.05, 1.05)]));
 
     const pageY = (row: number) => FIRST + row * ROW;
-    const glyph = (ctx: CanvasRenderingContext2D, ch: string, row: number, col: number, key: string, red = false) => {
+    /** The words are painted on a canvas of 1920 px. A longer page passes in front of it, a whole row at a time. */
+    const windowAt = (row: number) => Math.max(0, Math.ceil((pageY(row) - 1750) / ROW)) * ROW;
+    const glyph = (ctx: CanvasRenderingContext2D, ch: string, row: number, col: number, key: string, red: boolean, win: number) => {
+      const y = pageY(row) - win;
+      if (y < -ROW) return;
       const q = quirk(key);
       ctx.save();
-      ctx.translate(LEFT + (col + 0.5) * PITCH + q.dx, pageY(row) + q.dy);
+      ctx.translate(LEFT + (col + 0.5) * PITCH + q.dx, y + q.dy);
       ctx.rotate(q.rot);
       applyFace(ctx, { font: 'elite' }, 70);
       ctx.textAlign = 'center';
@@ -228,12 +234,13 @@ export const typewriter: SetModule = {
         const cx = LEFT + (540 - 76) / zoom;
         // keep the typing line at the same height whatever the zoom
         const cy = 900 + (BASE - 900) * (1 - 1 / zoom);
+        const win = windowAt((last?.row ?? 0) + offset);
         return {
           textKey: `${typed.length}`,
           paintText: (ctx) => {
-            if (isShown(-2)) [...heading].forEach((ch, i) => ch !== ' ' && glyph(ctx, ch, 0, i, `h${i}`));
+            if (isShown(-2)) [...heading].forEach((ch, i) => ch !== ' ' && glyph(ctx, ch, 0, i, `h${i}`, false, win));
             // the regretted word stays legible under its x's: it is the one that tells the truth
-            for (const kind of ['x', 'key'] as const) for (const s of typed) if (s.kind === kind && isShown(s.beat)) glyph(ctx, s.ch, s.row + offset, s.col, `${s.kind}${s.row}:${s.col}`, kind === 'x');
+            for (const kind of ['x', 'key'] as const) for (const s of typed) if (s.kind === kind && isShown(s.beat)) glyph(ctx, s.ch, s.row + offset, s.col, `${s.kind}${s.row}:${s.col}`, kind === 'x', win);
           },
           uniforms: {
             uType: [LEFT + (m.col + 0.5) * PITCH, BASE, pageY(m.row) - BASE, kick],
@@ -246,6 +253,7 @@ export const typewriter: SetModule = {
             ],
             uLamp: [330 + drift(t, D, 4, 8), 700],
             uMacro: macro,
+            uWin: win,
           },
         };
       },

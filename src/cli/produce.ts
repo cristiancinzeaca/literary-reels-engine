@@ -318,7 +318,7 @@ const writeReport = (shop: Shop, job: Job, result: Result, plan: Plan, failed: b
 /** A contact sheet: the first frame, the moment each scene can be read, and the signature. Seconds instead of minutes. */
 export const storyboard = async (plan: Plan, shop: Shop, file: string): Promise<{ file: string; times: number[] }> => {
   const { reel, timeline: tl } = plan;
-  const moments = momentsOf(tl);
+  const moments = momentsOf(tl, reel.template);
   const times = [0, ...tl.beats.map((b, i) => moments[i] ?? (b.start + b.until) / 2), tl.signature ? Math.min(tl.duration - (tl.loop ? 0.8 : 0.3), tl.signature.in + 1.4) : tl.duration - 0.3];
   const shots = await shop.stage.stills(reel, tl, times, { scale: 0.5 });
   const dir = workOf(shop, reel.id);

@@ -60,7 +60,7 @@ export const chat: SetModule = {
     const bubbles: Bubble[] = [];
     plans.forEach((p, i) => {
       if (p.hesitates || !p.message) return;
-      const [block] = setStack([{ beat: i, text: p.message.replace(/[*~|]/g, ''), face: TEXT, scale: 1, align: 'left', leading: 1.24, maxLines: 7 }], { x: 0, y: 0, w: 690, h: 700 }, { min: 44, max: size, valign: 'top' });
+      const [block] = setStack([{ beat: i, text: p.message.replace(/[*~|]/g, ''), face: TEXT, scale: 1, align: 'left', leading: 1.24, maxLines: 7, hang: false }], { x: 0, y: 0, w: 690, h: 700 }, { min: 44, max: size, valign: 'top' });
       const w = Math.max(...block!.words.map((x) => x.x + x.w));
       bubbles.push({ i, plan: p, block: block!, w: Math.max(w, 96) + 76, h: block!.rect.h + 64, at: i === 0 ? -1 : start(i) + p.sentAt });
     });
@@ -232,6 +232,11 @@ export const chat: SetModule = {
 
     const paintText = (ctx: CanvasRenderingContext2D, t: number) => {
       const { placed } = layout(t);
+      ctx.save();
+      // old messages disappear under the header, words included
+      ctx.beginPath();
+      ctx.rect(0, UI.head + 178, 1080, 1920);
+      ctx.clip();
       for (const { b, x, y, a } of placed) {
         if (!isShown(b.i)) continue;
         ctx.fillStyle = `rgb(255,${Math.round(a * 255)},${b.plan.mine ? 128 : 0})`;
@@ -242,6 +247,7 @@ export const chat: SetModule = {
         const s = stamp(b.i);
         ctx.fillText(s, x + b.w - 30 - ctx.measureText(s).width, y + b.h - 15);
       }
+      ctx.restore();
       const draft = draftAt(t);
       if (draft.i >= 0 && isShown(draft.i)) {
         applyFace(ctx, { font: 'inter', weight: 500 }, 46);

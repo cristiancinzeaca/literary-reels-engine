@@ -75,6 +75,19 @@ export const engraving: SetModule = {
     const k = reel.textScale;
     const box = low ? { x: 80, y: 1020, w: 920, h: 215 } : { x: 80, y: 282, w: 920, h: 268 };
     const blocks = pages(tl, box, { face: { font: 'ibarra', weight: 700 }, min: 76 * k, max: 118 * k, align: 'center', valign: 'middle', leading: 1.0, maxLines: 3 });
+    // the label of the author goes where it covers least: sky, water, ground, never a face
+    const spot = (): { x: number; y: number } => {
+      const w = 460, h = 120;
+      const times = [(tl.signature?.in ?? tl.duration - 1.5) + 0.7, tl.duration - 0.2];
+      let best = { x: 540, y: low ? 960 : 1196, score: -9 };
+      for (const [r, y] of (low ? [960, 820, 680, 540, 430, 340] : [1196, 1060, 920, 780]).entries()) for (const x of [540, 340, 740]) {
+        const l = times.flatMap((t) => Array.from({ length: 24 }, (_, i) => plan.lumaBehind({ x: x - w / 2 + ((i % 8) * w) / 8, y: y - h / 2 + (Math.floor(i / 8) * h) / 3, w: w / 8, h: h / 3 }, t)));
+        const score = l.reduce((a, b) => a + b, 0) / l.length - (Math.max(...l) - Math.min(...l)) * 0.9 - r * 0.02 - (x === 540 ? 0 : 0.04);
+        if (score > best.score) best = { x, y, score };
+      }
+      return best;
+    };
+    const sign = spot();
     const accent = /^#[0-9a-f]{6}$/i.test(String(reel.props.accent ?? '')) ? hexLin(String(reel.props.accent)) : null;
     const D = tl.duration;
     const tones = plan.shots.map((_, i) => plan.develop(i));
@@ -82,7 +95,8 @@ export const engraving: SetModule = {
       scene: SCENE,
       ink: 'dark',
       stock: { ...STOCK, exposure: 1.02, bloom: 0.12, threshold: 1.4, halation: 0, vignette: 0.35, grain: 0.06, aberration: 0.4, saturation: 1, weave: 0.3, flicker: 0.004 },
-      signatureY: low ? 960 : 1196,
+      signatureX: sign.x,
+      signatureY: sign.y,
       signatureInk: 'dark',
       signaturePaper: true,
       frame: (t) => {

@@ -118,6 +118,7 @@ export const lighthouse: SetModule = {
     return {
       scene: SCENE,
       stock: { ...STOCK, exposure: 1.75, bloom: 0.75, threshold: 0.6, halation: 0.24, vignette: 0.7, grain: 0.115, aberration: 1.8, saturation: 0.92, lift: [0.001, 0.003, 0.007] },
+      signatureX: 430, // on the open sea, clear of the tower
       signatureY: 1160,
       press: 0.15,
       frame: (time) => {

@@ -40,7 +40,8 @@
     "test": "node --import tsx --import ./test/env.mjs --test test/*.test.ts",
     "docs": "tsx tools/docs.ts",
     "library": "tsx tools/library.ts",
-    "sheet": "tsx tools/sheet.ts"
+    "sheet": "tsx tools/sheet.ts",
+    "limits": "tsx tools/limits.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.551",

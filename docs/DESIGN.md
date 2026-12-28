@@ -49,7 +49,7 @@ Pictures (`sets/photo.ts`) come with a map of distances. With it the camera move
 2. Describe it in `src/core/templates-stories.ts`: device, limits, rhythm, options, sounds. The documents and the command line read it from there.
 3. Write `src/film/sets/<id>.ts`, exporting `{ fonts, build }`. The shader implements `vec3 scene(vec2 px, inout float mask)` in design pixels (1080×1920, y downwards) and writes the visible words to `mask`.
 4. Register it in `src/film/sets/index.ts`, add a sample to `content/gallery.json`, and add it to the themes it suits in `THEME_PLAN`.
-5. `npm run typecheck && npm test`, `npm run preview -- --input content/gallery.json --only g-<id>`, `npm run docs`.
+5. `npm run typecheck && npm test`, `npm run preview -- --input content/gallery.json --only g-<id>`, `npm run limits -- <id>` (the shortest and the longest story it admits), `npm run docs`.
 
 The tests fail until all of this exists.
 

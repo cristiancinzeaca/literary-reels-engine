@@ -103,8 +103,12 @@ export const checkFile = async (file: string, e: FileExpectations): Promise<Chec
   // an empty frame is one flat tone that is not a fade to black
   const empty = low.findIndex((v, i) => high[i]! - v < 3 && v > 24);
   add('blank-frames', empty < 0, empty < 0 ? 'no empty frames' : `frame ${empty} is a single flat colour`, { hint: empty < 0 ? undefined : 'render it again with --fresh' });
-  const still = [...log.matchAll(/freeze_start: ([\d.]+)/g)].map((m) => Number(m[1]));
-  add('frozen-frames', still.length === 0, still.length ? `the picture stops at ${still[0]!.toFixed(1)} s` : 'the picture never freezes', { hint: still.length ? 'render it again with --fresh' : undefined });
+  // a held breath is part of telling a story; a picture that stays dead for long is a slide, or a fault
+  const holds = [...log.matchAll(/freeze_start: ([\d.]+)(?:(?:(?!freeze_start)[\s\S])*?freeze_duration: ([\d.]+))?/g)].map((m) => ({ at: Number(m[1]), long: m[2] ? Number(m[2]) : dur - Number(m[1]) }));
+  const hold = holds.sort((x, y) => y.long - x.long)[0];
+  add('frozen-frames', !hold || hold.long <= 2.5 ? true : hold.long <= 5 ? 'warn' : false, hold ? `the picture holds still for ${hold.long.toFixed(1)} s at ${hold.at.toFixed(1)} s` : 'the picture never freezes', {
+    limit: '2.5 s', hint: !hold || hold.long <= 2.5 ? undefined : hold.long <= 5 ? 'an overlay, a moving camera or a shorter pause would keep it alive' : 'render it again with --fresh; if it happens again, give the scene less time',
+  });
   const quiet = [...log.matchAll(/silence_duration: ([\d.]+)/g)].map((m) => Number(m[1]));
   if (a) add('silence', quiet.length ? 'warn' : true, quiet.length ? `${Math.max(...quiet).toFixed(1)} s of silence` : 'no dead air');
   const first = dif.slice(1, 61);

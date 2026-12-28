@@ -122,6 +122,7 @@ export const foggedWindow: SetModule = {
       pre: { source: NIGHT, scale: 0.5 },
       stock: { ...STOCK, exposure: 1.3, bloom: 0.5, threshold: 0.6, halation: 0.26, vignette: 0.9, grain: 0.09, aberration: 1.6, saturation: 1.18, lift: [0.002, 0.004, 0.009] },
       signatureY: 1190,
+      signatureInk: 'dark',
       ink: 'dark',
       press: 0.9,
       auxSize: [720, 1280],

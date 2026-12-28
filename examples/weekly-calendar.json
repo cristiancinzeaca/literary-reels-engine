@@ -40,7 +40,7 @@
     {
       "id": "el-remero", "title": "El remero", "date": "2027-01-08", "theme": "philosophy", "emotion": ["reflection", "realization"], "template": "engraving",
       "hook": { "text": "Remé toda la vida.", "image": "asset:boat-dawn", "camera": "push-in" },
-      "scenes": ["Hoy he mirado atrás.", "La barca seguía atada."],
+      "scenes": ["Un día miré atrás.", "La barca seguía atada."],
       "close": "La había atado yo.",
       "narration": true, "audio": { "music": "chamber", "ambience": "sea" }, "options": { "accent": "#c8733c" },
       "facebook": { "description": "No todos los nudos los hace otro.", "hashtags": ["microrrelato", "filosofia", "literatura"] }

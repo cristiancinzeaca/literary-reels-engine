@@ -156,12 +156,13 @@ export const intertitle: SetModule = {
         const white = past && since < 0.036 ? 0.9 : past && since < 0.07 ? 0.25 : 0;
         const prog = (w: { beat: number }) => (w.beat === cur.index ? 1 : 0);
         const signing = tl.signature ? smoothstep(tl.signature.in - 0.1, tl.signature.in + 0.5, t) : 0;
+        const ornament = tl.signature ? 1 - smoothstep(tl.signature.in - 0.5, tl.signature.in - 0.05, t) : 1;
         const irisOut = tl.loop ? smoothstep(D - 0.62, D - 0.12, time) : 0;
         const irisIn = smoothstep(-0.12, 0.34, t);
         return {
           textKey: `${past}|${keyOf(blocks, prog)}`,
           paintText: (ctx) => paintWords(ctx, blocks, prog),
-          auxKey: `${crank.toFixed(3)}|${signing > 0.5}`,
+          auxKey: `${crank.toFixed(3)}|${signing > 0.5}|${ornament.toFixed(2)}`,
           paintAux: (ctx) => {
             ctx.strokeStyle = 'rgb(255,0,0)';
             ctx.fillStyle = 'rgb(255,0,0)';
@@ -170,7 +171,8 @@ export const intertitle: SetModule = {
             ruled(ctx, x + 24, y + 24, w - 48, h - 48, 2.6, 7, 118);
             for (const [cx, cy, sx, sy] of [[x + 16, y + 16, 1, 1], [x + w - 16, y + 16, -1, 1], [x + 16, y + h - 16, 1, -1], [x + w - 16, y + h - 16, -1, -1]] as const) flourish(ctx, cx, cy, sx, sy);
             watch(ctx, 540, y + 148, 62, (crank / D) * TAU * 14);
-            // small ornament between text and imprint
+            // small ornament between text and imprint. It leaves before the author signs in its place
+            ctx.globalAlpha = ornament;
             ctx.lineWidth = 3;
             const oy = y + h - 158;
             ctx.beginPath();
@@ -185,6 +187,7 @@ export const intertitle: SetModule = {
             ctx.lineTo(540, oy + 13);
             ctx.lineTo(528, oy);
             ctx.fill();
+            ctx.globalAlpha = 1;
             if (imprint && signing < 0.5) {
               applyFace(ctx, { font: 'fell' }, 36);
               ctx.textAlign = 'center';

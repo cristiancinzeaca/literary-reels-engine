@@ -14,7 +14,7 @@ mkdirSync(dir, { recursive: true });
 const cells: string[] = [];
 for (const j of jobs) {
   const { reel, timeline: tl } = await planReel(j, shop, [], { voice: false });
-  const moments = momentsOf(tl);
+  const moments = momentsOf(tl, reel.template);
   // the last line before the turn: the set is in full action and nothing is given away
   const best = tl.beats.length - 2;
   const at = reel.template === 'match' ? moments[0]! : (moments[best] ?? tl.beats[best]!.end);

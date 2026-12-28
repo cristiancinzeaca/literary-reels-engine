@@ -16,6 +16,8 @@ export type BlockSpec = {
   /** Space above this block, in multiples of its own size. */
   before?: number;
   indent?: number;
+  /** false: opening marks stay inside, for text that has a box around it. */
+  hang?: boolean;
 };
 
 export type PlacedRun = Run & { x: number; w: number };
@@ -105,7 +107,7 @@ const placeBlock = (spec: BlockSpec, size: number, box: Rect, top: number): Plac
     if (spec.align === 'right') x = box.x + box.w - width;
     // hanging punctuation: opening marks sit outside the optical margin
     const first = words[line[0]!]!.w.text;
-    if ((spec.align ?? 'left') === 'left' && HANGING.test(first) && !/^—/.test(first)) {
+    if (spec.hang !== false && (spec.align ?? 'left') === 'left' && HANGING.test(first) && !/^—/.test(first)) {
       // ...but never outside the 6 % side margin of the feed
       x = Math.max(66, x - measure(face, size, first[0]!, words[line[0]!]!.w.runs[0]!.italic) * 0.92);
     }

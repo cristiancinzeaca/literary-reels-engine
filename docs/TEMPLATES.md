@@ -762,7 +762,7 @@ Leave `template` out and the engine picks one that suits the theme and the style
     "camera": "drift"
   },
   "scenes": [
-    "Hoy he mirado atrás.",
+    "Un día miré atrás.",
     "La barca seguía atada."
   ],
   "close": "La había atado yo."

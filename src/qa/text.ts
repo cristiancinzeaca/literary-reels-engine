@@ -88,13 +88,21 @@ export const checkTiming = (reel: ResolvedReel, tl: Timeline): Check[] => {
 
   let worst = { cps: 0, index: -1, text: '', shown: 0 };
   let brief = { shown: 99, index: -1, text: '' };
-  for (const b of tl.beats) {
-    const text = plainText(b.text || (reel.subtitles === 'off' ? '' : b.say));
+  const textOf = (b: (typeof tl.beats)[number]): string => plainText(b.text || (reel.subtitles === 'off' ? '' : b.say));
+  const leaves = (b: (typeof tl.beats)[number]): number => (b.role === 'close' ? tl.duration - (tl.loop ? 0.4 : 0.1) : b.until - 0.2);
+  for (const [i, b] of tl.beats.entries()) {
+    const text = textOf(b);
     if (!text) continue;
     // what is written by hand or typed is read while it appears
     const from = b.write || typed.length ? b.start : (b.reveal[0] ?? b.start);
-    const shown = (b.role === 'close' ? tl.duration - (tl.loop ? 0.4 : 0.1) : b.until - 0.2) - from;
-    const cps = text.length / Math.max(0.1, shown);
+    let shown = leaves(b) - from;
+    let cps = text.length / Math.max(0.1, shown);
+    // a message stays on the screen when the next one arrives: the two are read in the time of the two
+    const next = reel.template === 'chat' ? tl.beats[i + 1] : undefined;
+    if (next) {
+      shown = leaves(next) - from;
+      cps = Math.min(cps, (text.length + textOf(next).length) / Math.max(0.1, shown));
+    }
     if (cps > worst.cps) worst = { cps, index: b.index, text, shown };
     if (shown < brief.shown) brief = { shown, index: b.index, text };
   }
