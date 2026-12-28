@@ -18,7 +18,7 @@ import { checkText, checkTiming } from '../qa/text.ts';
 import { summarise, type Check, type Level, type Report } from '../qa/types.ts';
 import { checkFrames, momentsOf } from '../qa/visual.ts';
 import { deliver, type Delivery } from '../render/deliver.ts';
-import { ffmpeg } from '../render/ffmpeg.ts';
+import { ffmpeg, loudness } from '../render/ffmpeg.ts';
 import { picturesOf, type Stage } from '../render/video.ts';
 import { narrate, voiceStem, type Narration } from '../voice/index.ts';
 
@@ -218,7 +218,8 @@ export const produce = async (job: Job, shop: Shop, used: TemplateId[], o: Produ
   // ---- sound
   const work = workOf(shop, reel.id);
   say('sound: voice, score, ambience, effects, mix');
-  const mixDown = (r: ResolvedReel): Promise<Mix> => mixReel(r, tl, voiceStem(plan.narration, tl), shop.brand, { root: shop.root, work });
+  let ceiling = shop.brand.audio.truePeakDb;
+  const mixDown = (r: ResolvedReel): Promise<Mix> => mixReel(r, tl, voiceStem(plan.narration, tl), shop.brand, { root: shop.root, work }, ceiling);
   let mix = await mixDown(reel);
 
   // ---- picture. It only depends on what is drawn, so a new mix never films again
@@ -253,6 +254,15 @@ export const produce = async (job: Job, shop: Shop, used: TemplateId[], o: Produ
   let final: Check[];
   for (let round = 0; ; round++) {
     files = await deliver(reel, tl, film, mix.file, stagingDir, name);
+    // AAC draws the wave again, a little higher in places: what counts is the peak of the finished file
+    for (let k = 0; k < 2; k++) {
+      const over = (await loudness(files.video)).truePeak - shop.brand.audio.truePeakDb;
+      if (over <= 0.5) break;
+      ceiling -= over - 0.3;
+      say(`peaks ${(shop.brand.audio.truePeakDb - ceiling).toFixed(1)} dB lower, so that they survive AAC`);
+      mix = await mixDown(reel);
+      files = await deliver(reel, tl, film, mix.file, stagingDir, name);
+    }
     say('checking the finished file');
     final = await checkFile(files.video, { width: o.draft ? 540 : 1080, height: o.draft ? 960 : 1920, tl, brand: shop.brand, mix, maxSeconds: reel.maxSeconds });
     const muffled = final.some((c) => c.id === 'voice-clarity' && c.level === 'fail');

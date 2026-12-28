@@ -87,7 +87,7 @@ What is struck out with `~~ ~~` is acted: the typewriter types it and crosses it
 - `ambience`: the bed of the place, `false`, or the one that belongs to the template.
 - `effects`: sounds of the template: `true`, `false` or a level from 0 to 2.
 
-Everything is mixed to −14 LUFS with a true peak under −1.5 dB. Change it in `config/brand.json`.
+Everything is mixed to −14 LUFS, and the finished file stays under a true peak of −1 dB. Change it in `config/brand.json`.
 
 ## Overlays
 

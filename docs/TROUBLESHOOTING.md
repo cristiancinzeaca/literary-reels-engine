@@ -11,6 +11,7 @@
 | `npm could not install the packages` | the network must allow `registry.npmjs.org`. Behind a proxy: `export HTTPS_PROXY=http://host:port` before `./install.sh` |
 | `no complete FFmpeg could be installed` | put your own in `.env`: `FFMPEG_PATH` and `FFPROBE_PATH`. It needs `libx264`, `ebur128` and `sidechaincompress` |
 | `no browser that can draw the films` | see [Browser](#browser) |
+| It worked, and stopped working after moving the folder | run `./install.sh` again: it keeps what is good and corrects the paths |
 | A voice could not be downloaded | films without voice work. The voices come from `huggingface.co` or, if it is closed, from the releases of `k2-fsa/sherpa-onnx` on GitHub. You can also copy the `.onnx` and `.onnx.json` files to `voices/` by hand |
 | `the optional voice packages are not installed` | `npm install --include=optional`. On systems without them (Alpine Linux, for example) use films without voice, or your own recordings |
 
@@ -32,7 +33,7 @@ If your computer filters the network, allow these. After installing, filming nee
 
 The installer, a small film and every test have been run on bare Debian 13 and Ubuntu 24.04 (also on ARM processors), as a user without administrator rights and with no Node, FFmpeg or browser; and on macOS, on Windows and in Docker. They have not been run on a Dot's computer itself. Such machines often have a read-only system, filtered network and no graphics card, and may be restored to an earlier state after a pause. The project was made for them:
 
-- nothing is installed outside this folder, and temporary files stay in `.cache/tmp`. It takes about 1.7 GB; without voices (`./install.sh --no-voice`), 170 MB less;
+- nothing is installed outside this folder, and temporary files stay in `.cache/tmp`. It takes between 1.3 and 1.7 GB; without voices (`./install.sh --no-voice`), 170 MB less;
 - keep the project in a folder that survives, and copy `content/`, `editorial/` and what you want of `out/` to wherever your files are kept;
 - if the machine asks for permission for each installation, ask once for `./install.sh`;
 - if the terminal is closed after some minutes, run long batches in the background: `nohup ./reels batch --input content/week.json --json > out/batch.json 2> out/batch.log &`, and read `out/index.json`. A batch that was cut continues where it was when it is repeated;

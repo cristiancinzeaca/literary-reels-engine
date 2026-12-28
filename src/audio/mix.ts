@@ -71,7 +71,7 @@ const led = (x: Float32Array, lead: number): Float32Array => {
  * Builds the stems, then lets FFmpeg mix them: the narrator keys a side-chain that lowers music
  * and foley, and two measured passes bring the result to the target loudness and true peak.
  */
-export const mixReel = async (reel: ResolvedReel, tl: Timeline, voice: Stereo | null, brand: Brand, dirs: { root: string; work: string }): Promise<Mix> => {
+export const mixReel = async (reel: ResolvedReel, tl: Timeline, voice: Stereo | null, brand: Brand, dirs: { root: string; work: string }, ceiling = brand.audio.truePeakDb): Promise<Mix> => {
   const f = (n: string) => path.join(dirs.work, n);
   const a = brand.audio;
   const silent = stereo(tl.duration);
@@ -125,7 +125,7 @@ export const mixReel = async (reel: ResolvedReel, tl: Timeline, voice: Stereo | 
   let gain = 0;
   let got = await loudness(f('premix.wav'));
   gain = a.lufs - got.integrated;
-  const limit = db(a.truePeakDb - 0.35);
+  const limit = db(ceiling - 0.35);
   for (let pass = 0; pass < 3; pass++) {
     await ffmpeg(['-v', 'error', '-i', f('premix.wav'), '-af', `volume=${gain.toFixed(2)}dB,aresample=192000,alimiter=limit=${limit.toFixed(4)}:attack=3:release=70:level=disabled,aresample=48000,atrim=start_sample=${lead}:end_sample=${lead + n},asetpts=N/SR/TB`, '-c:a', 'pcm_f32le', f('mix.wav')]);
     got = await loudness(f('mix.wav'));

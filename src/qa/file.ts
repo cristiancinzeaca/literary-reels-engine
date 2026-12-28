@@ -36,9 +36,12 @@ export const mp4Layout = (file: string): { order: string[]; editList: boolean } 
   }
 };
 
-const frameGray = async (file: string, at: 'first' | 'last', frames: number, fps: number): Promise<Buffer> => {
-  const seek = at === 'first' ? [] : ['-ss', ((frames - 1) / fps - 0.001).toFixed(4)];
-  return (await ffmpeg(['-v', 'error', ...seek, '-i', file, '-frames:v', '1', '-vf', 'scale=108:192:flags=area,format=gray', '-f', 'rawvideo', '-'])).stdout;
+/** The first two frames, or the last two. Counted from the end: without edit lists the picture may start a little after zero. */
+const framesGray = async (file: string, at: 'start' | 'end'): Promise<Buffer[]> => {
+  const raw = (await ffmpeg(['-v', 'error', ...(at === 'end' ? ['-sseof', '-0.5'] : []), '-i', file, ...(at === 'start' ? ['-frames:v', '2'] : []), '-vf', 'scale=108:192:flags=area,format=gray', '-f', 'rawvideo', '-'])).stdout;
+  const size = 108 * 192;
+  const n = Math.floor(raw.length / size);
+  return Array.from({ length: n }, (_, i) => raw.subarray(i * size, (i + 1) * size)).slice(-2);
 };
 const mad = (a: Buffer, b: Buffer): number => {
   let s = 0;
@@ -116,10 +119,13 @@ export const checkFile = async (file: string, e: FileExpectations): Promise<Chec
   }
 
   if (e.tl?.loop) {
-    const first = await frameGray(file, 'first', frames, 30);
-    const last = await frameGray(file, 'last', frames, 30);
-    const jump = mad(first, last);
-    add('loop-picture', jump < 4 ? true : jump < 9 ? 'warn' : false, `last and first frame differ by ${jump.toFixed(1)} of 255`, { limit: 4 });
+    const [first, second] = await framesGray(file, 'start');
+    const [before, last] = await framesGray(file, 'end');
+    const jump = mad(first!, last!);
+    // what moves fast at the seam may also change fast across it
+    const pace = Math.max(mad(first!, second!), mad(before!, last!));
+    const limit = Math.max(4, 1 + pace * 1.6);
+    add('loop-picture', jump < limit ? true : jump < limit + 5 ? 'warn' : false, `last and first frame differ by ${jump.toFixed(1)} of 255; their neighbours, by ${pace.toFixed(1)}`, { limit: Math.round(limit * 10) / 10 });
   }
   if (e.mix) {
     const mix = readWav(e.mix.file);

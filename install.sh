@@ -41,7 +41,7 @@ fetch() { # url file
   else python3 -I -c 'import sys,urllib.request;urllib.request.urlretrieve(sys.argv[1],sys.argv[2])' "$1" "$2"; fi
 }
 
-node_ok() { command -v node >/dev/null 2>&1 && command -v npm >/dev/null 2>&1 && node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>20||(a===20&&b>=12)?0:1)' 2>/dev/null; }
+node_ok() { command -v node >/dev/null 2>&1 && npm -v >/dev/null 2>&1 && node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>20||(a===20&&b>=12)?0:1)' 2>/dev/null; }
 
 say "Node.js"
 if ! node_ok; then
@@ -64,7 +64,8 @@ if ! node_ok; then
     fetch "https://registry.npmjs.org/npm/-/npm-$NPM_VERSION.tgz" "$TMPDIR/npm.tgz"
     mkdir -p .cache/node/lib/node_modules/npm
     tar -xzf "$TMPDIR/npm.tgz" -C .cache/node/lib/node_modules/npm --strip-components=1
-    for n in npm npx; do printf '#!/bin/sh\nexec "%s/.cache/node/bin/node" "%s/.cache/node/lib/node_modules/npm/bin/%s-cli.js" "$@"\n' "$HERE" "$HERE" "$n" > ".cache/node/bin/$n"; chmod +x ".cache/node/bin/$n"; done
+    # they look for Node beside themselves, so that the whole folder can be moved
+    for n in npm npx; do printf '#!/bin/sh\nD=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\nexec "$D/node" "$D/../lib/node_modules/npm/bin/%s-cli.js" "$@"\n' "$n" > ".cache/node/bin/$n"; chmod +x ".cache/node/bin/$n"; done
   else
     stop "Node could not be downloaded" "allow nodejs.org or registry.npmjs.org in the network settings, or install Node 22 by hand"
   fi

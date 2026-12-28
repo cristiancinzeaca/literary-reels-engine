@@ -77,7 +77,7 @@ Every frame is drawn without a graphics card, so it depends on the computer. Whe
 
 Validating takes a second; a preview, less than a minute. Run long batches in the background and read `out/index.json`, which is updated after each film. `--concurrency n` draws n frames at once if there are cores and memory to spare.
 
-The installation takes about 1.7 GB of disk and each finished film about 35 MB: sixty a month, 2 GB. The engine cleans up after itself (a drawing is kept for 30 days, so that a change in the sound does not film again), but it never deletes a finished film. Move to a safe place what is already published.
+The installation takes between 1.3 and 1.7 GB of disk and each finished film about 35 MB: sixty a month, 2 GB. The engine cleans up after itself (a drawing is kept for 30 days, so that a change in the sound does not film again), but it never deletes a finished film. Move to a safe place what is already published.
 
 ## 4. Writing
 
