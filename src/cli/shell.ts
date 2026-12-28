@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -48,11 +48,27 @@ export const { values: flag, positionals } = parse();
 export const command = positionals[0];
 const json = flag.json!;
 
-export const log = (m: string): void => void process.stderr.write(`${m}\n`);
-export const print = (data: unknown, text: string): void => void process.stdout.write(json ? `${JSON.stringify(data, null, 2)}\n` : `${text}\n`);
+/** A pipe takes 64 KB at a time and the end of the process does not wait for the rest: a long answer would arrive cut. */
+const nap = new Int32Array(new SharedArrayBuffer(4));
+const write = (fd: 1 | 2, text: string): void => {
+  const b = Buffer.from(text);
+  for (let i = 0; i < b.length; ) {
+    try {
+      i += writeSync(fd, b, i);
+    } catch (e) {
+      const why = (e as NodeJS.ErrnoException).code;
+      if (why === 'EPIPE' || why === 'EOF') return; // whoever was reading has left
+      if (why !== 'EAGAIN') throw e;
+      Atomics.wait(nap, 0, 0, 4);
+    }
+  }
+};
+export const say = (text: string): void => write(1, `${text}\n`);
+export const log = (m: string): void => write(2, `${m}\n`);
+export const print = (data: unknown, text: string): void => say(json ? JSON.stringify(data, null, 2) : text);
 export const fail = (code: number, message: string, extra: { issues?: string[]; hint?: string } = {}): never => {
-  if (json) process.stdout.write(`${JSON.stringify({ ok: false, code, error: message, ...extra }, null, 2)}\n`);
-  else process.stderr.write(`error: ${message}\n${(extra.issues ?? []).map((i) => `   ${i}\n`).join('')}${extra.hint ? `   ${extra.hint}\n` : ''}`);
+  if (json) say(JSON.stringify({ ok: false, code, error: message, ...extra }, null, 2));
+  else log([`error: ${message}`, ...(extra.issues ?? []).map((i) => `   ${i}`), ...(extra.hint ? [`   ${extra.hint}`] : [])].join('\n'));
   process.exit(code);
 };
 

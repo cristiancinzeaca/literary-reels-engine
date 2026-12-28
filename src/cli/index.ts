@@ -18,7 +18,7 @@ import { deliveredWith, editorialChecks } from './editorial-checks.ts';
 import { exportPosts, readIndex, storyHash, updateIndex } from './catalog.ts';
 import { doctor, findBrowser, setup } from './machine.ts';
 import { audition, planReel, produce, storyboard, type Job, type Result } from './produce.ts';
-import { command, EXIT, fail, flag, here, inputs, lines, loadBrand, loadJobs, log, mark, openShop, print, ROOT, show } from './shell.ts';
+import { command, EXIT, fail, flag, here, inputs, lines, loadBrand, loadJobs, log, mark, openShop, print, ROOT, say, show } from './shell.ts';
 import { smoke } from './smoke.ts';
 
 const HELP = `Literary Reels: short literary films in Spanish, from JSON to finished, checked MP4.
@@ -253,11 +253,11 @@ const commands: Record<string, () => Promise<number>> = {
       }
     };
     const options = Object.fromEntries(m.props.filter((p) => p.default !== '').map((p) => [p.key, value(p.default)]));
-    process.stdout.write(`${JSON.stringify({
+    say(JSON.stringify({
       id: flag.id ?? `${id}-1`, title: '', theme, emotion: [m.emotions[0]], style: m.styles[0], template: id,
       hook: scene(`(gancho: máx. ${m.limits.hook} caracteres, se lee en 2 segundos)`, image), scenes: [scene(`(máx. ${m.limits.body})`), scene(`(máx. ${m.limits.body})`)], close: scene(`(el giro: máx. ${m.limits.close})`),
       narration: m.narrated, audio: { music: THEME_PLAN[theme].moods[0] }, ...(Object.keys(options).length ? { options } : {}), facebook: { description: '', hashtags: [] },
-    }, null, 2)}\n`);
+    }, null, 2));
     return EXIT.ok;
   },
 
@@ -295,7 +295,7 @@ const commands: Record<string, () => Promise<number>> = {
   },
 
   async schema() {
-    process.stdout.write(`${JSON.stringify(storyJsonSchema(), null, 2)}\n`);
+    say(JSON.stringify(storyJsonSchema(), null, 2));
     return EXIT.ok;
   },
 
@@ -315,7 +315,7 @@ const commands: Record<string, () => Promise<number>> = {
     const format = oneOf(flag.format ?? 'csv', ['csv', 'json', 'md'] as const, 'format');
     const { text, count } = exportPosts(out, readLedger(ROOT), format, flag.only?.split(','));
     if (!flag.out) {
-      process.stdout.write(`${text}\n`);
+      say(text);
       return EXIT.ok;
     }
     mkdirSync(path.dirname(here(flag.out)), { recursive: true });
@@ -408,7 +408,7 @@ process.on('unhandledRejection', (e) => fail(['render', 'batch', 'retry'].includ
 
 if (!command || flag.help || !commands[command]) {
   if (command && !commands[command] && !flag.help) fail(EXIT.usage, `there is no command "${command}"`, { hint: `commands: ${Object.keys(commands).join(', ')}` });
-  process.stdout.write(`${HELP}\n`);
+  say(HELP);
   process.exit(EXIT.ok);
 }
 try {
@@ -418,5 +418,5 @@ try {
   if (e instanceof z.ZodError) fail(EXIT.input, 'the file does not follow the format', { issues: explain(e) });
   fail(EXIT.usage, (e as Error).message);
 }
-// ONNX Runtime and the browser may keep handles open
+// the browser may keep handles open
 process.exit(process.exitCode ?? 0);

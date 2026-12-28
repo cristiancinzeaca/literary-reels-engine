@@ -64,6 +64,12 @@ test('calendar, history, statistics and recommendations work from an empty memor
   assert.deepEqual(JSON.parse(readFileSync(env.REELS_LEDGER, 'utf8')).films, []);
 });
 
+test('a long answer arrives whole at a slow reader', { skip: process.platform === 'win32' }, () => {
+  const r = spawnSync('sh', ['-c', `"$0" bin/reels.mjs validate --input content/gallery.json --no-voice --json | { sleep 2; cat; }`, process.execPath], { encoding: 'utf8', env, maxBuffer: 1e8 });
+  assert.ok(r.stdout.length > 65536, `${r.stdout.length}`);
+  assert.equal((JSON.parse(r.stdout) as { stories: unknown[] }).stories.length, 22);
+});
+
 test('templates, assets, schema and help are readable by a machine', () => {
   assert.ok((reels('templates', '--json').json.templates as unknown[]).length >= 15);
   assert.ok((reels('assets', '--json').json.assets as unknown[]).length > 100);
