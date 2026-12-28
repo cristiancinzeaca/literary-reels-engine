@@ -58,6 +58,15 @@ export const soundList = (reel: ResolvedReel, tl: Timeline): Cue[] => {
   return [...beds.map((c) => ({ ...c, db: (c.db ?? -30) + reel.ambienceDb })), ...noises, ...asked];
 };
 
+/** The last `lead` samples, and then everything. */
+const led = (x: Float32Array, lead: number): Float32Array => {
+  if (!lead) return x;
+  const out = new Float32Array(lead + x.length);
+  out.set(x.subarray(x.length - lead));
+  out.set(x, lead);
+  return out;
+};
+
 /**
  * Builds the stems, then lets FFmpeg mix them: the narrator keys a side-chain that lowers music
  * and foley, and two measured passes bring the result to the target loudness and true peak.
@@ -106,7 +115,10 @@ export const mixReel = async (reel: ResolvedReel, tl: Timeline, voice: Stereo | 
   };
   const bed = sum(await under('music', mg, 1), await under('foley', fg, 0.35));
   writeWav(f('bed.wav'), bed);
-  writeWav(f('sum.wav'), voice ? sum(bed, voice) : bed);
+  // compressors and filters need a moment to settle; a film that loops gives them its own ending, so that the seam is not heard
+  const lead = tl.loop ? Math.min(n, 2 * SR) : 0;
+  const all = voice ? sum(bed, voice) : bed;
+  writeWav(f('sum.wav'), { l: led(all.l, lead), r: led(all.r, lead) });
   await ffmpeg(['-v', 'error', '-i', f('sum.wav'), '-af', 'highpass=f=28,acompressor=threshold=-15dB:ratio=1.6:attack=18:release=240:knee=6', ...wav, f('premix.wav')]);
 
   // measure, correct, measure again: transients (a match, a typewriter) can hide several dB
@@ -115,7 +127,7 @@ export const mixReel = async (reel: ResolvedReel, tl: Timeline, voice: Stereo | 
   gain = a.lufs - got.integrated;
   const limit = db(a.truePeakDb - 0.35);
   for (let pass = 0; pass < 3; pass++) {
-    await ffmpeg(['-v', 'error', '-i', f('premix.wav'), '-af', `volume=${gain.toFixed(2)}dB,aresample=192000,alimiter=limit=${limit.toFixed(4)}:attack=3:release=70:level=disabled,aresample=48000,atrim=duration=${tl.duration}`, '-c:a', 'pcm_f32le', f('mix.wav')]);
+    await ffmpeg(['-v', 'error', '-i', f('premix.wav'), '-af', `volume=${gain.toFixed(2)}dB,aresample=192000,alimiter=limit=${limit.toFixed(4)}:attack=3:release=70:level=disabled,aresample=48000,atrim=start_sample=${lead}:end_sample=${lead + n},asetpts=N/SR/TB`, '-c:a', 'pcm_f32le', f('mix.wav')]);
     got = await loudness(f('mix.wav'));
     const miss = a.lufs - got.integrated;
     if (Math.abs(miss) < 0.35) break;

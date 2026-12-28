@@ -79,6 +79,8 @@ npm ci --no-audit --no-fund --loglevel=error || stop "npm could not install the 
 say "FFmpeg, browser and voices"
 node bin/reels.mjs setup ${SETUP[@]+"${SETUP[@]}"} || stop "something that is needed is missing (see the lines marked FAIL)" "docs/TROUBLESHOOTING.md has the remedy for each one"
 
+node -e 'require("fs").rmSync(process.argv[1], { recursive: true, force: true })' "$npm_config_cache"   # 250 MB that nobody will read again
+
 if [ "$SMOKE" = 1 ]; then
   say "Proof: checks and one small film"
   node bin/reels.mjs smoke || stop "the proof did not pass" "docs/TROUBLESHOOTING.md"

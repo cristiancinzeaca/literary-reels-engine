@@ -32,7 +32,7 @@ If your computer filters the network, allow these. After installing, filming nee
 
 The installer has been tested on bare Debian 13 and Ubuntu 24.04 machines, as a user without administrator rights and with no Node, FFmpeg or browser. It has not been tested on a Dot's computer itself. Such machines often have a read-only system, filtered network and no graphics card, and may be restored to an earlier state after a pause. The project was made for them:
 
-- nothing is installed outside this folder, and temporary files stay in `.cache/tmp`. If the disk is small, `./install.sh --no-voice` saves 170 MB;
+- nothing is installed outside this folder, and temporary files stay in `.cache/tmp`. It takes about 1.7 GB; without voices (`./install.sh --no-voice`), 170 MB less;
 - keep the project in a folder that survives, and copy `content/`, `editorial/` and what you want of `out/` to wherever your files are kept;
 - if the machine asks for permission for each installation, ask once for `./install.sh`;
 - if the terminal is closed after some minutes, run long batches in the background: `nohup ./reels batch --input content/week.json --json > out/batch.json 2> out/batch.log &`, and read `out/index.json`. A batch that was cut continues where it was when it is repeated;
@@ -56,6 +56,7 @@ The films are drawn by a browser without a window, with WebGL2. The graphics car
 | What you see | What to do |
 |---|---|
 | It is slow | it is drawing every frame without a graphics card: 5 to 9 minutes on two good cores, several times as much on slow shared machines. `--concurrency 4` uses more cores if there is memory (about 1 GB each). `--draft` films at half size, a quarter of the work |
+| The disk is filling up | finished films are about 35 MB each and are never deleted: move or delete the folders of `out/ready` you no longer need. `.cache/film` can be emptied at any time |
 | A film stops half way | repeat the command. If the text did not change, what was finished is not drawn again |
 | `"asset:x" was not found` | the message suggests the closest name. `./reels assets` lists them |
 | `the hook is complete at 2.6 s` | shorten the hook; the limit is not negotiable for whoever is scrolling |

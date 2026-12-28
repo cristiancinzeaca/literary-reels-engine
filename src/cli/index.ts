@@ -17,7 +17,7 @@ import { summarise, type Check, type Level } from '../qa/types.ts';
 import { deliveredWith, editorialChecks } from './editorial-checks.ts';
 import { exportPosts, readIndex, storyHash, updateIndex } from './catalog.ts';
 import { doctor, findBrowser, setup } from './machine.ts';
-import { audition, planReel, produce, storyboard, type Job, type Result } from './produce.ts';
+import { audition, planReel, produce, storyboard, tidy, type Job, type Result } from './produce.ts';
 import { command, EXIT, fail, flag, here, inputs, lines, loadBrand, loadJobs, log, mark, openShop, print, ROOT, say, show } from './shell.ts';
 import { smoke } from './smoke.ts';
 
@@ -87,6 +87,7 @@ const portable = (f: string): string => (f.startsWith(ROOT + path.sep) ? path.re
 /** Shared by render, batch and retry. Results are written after every film: a stopped batch can continue. */
 const make = async (jobs: Job[], o: { skipDone: boolean }): Promise<number> => {
   const shop = openShop();
+  tidy(shop.cache);
   const ledger = readLedger(ROOT);
   const ids = jobs.map((j) => j.story.id);
   const used = usedTemplates(ledger, ids);

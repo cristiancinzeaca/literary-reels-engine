@@ -71,11 +71,13 @@ The engine corrects by itself what is technical: words that do not stand out fro
 
 **This project does not publish.** Do it only if the author has asked you to and has given you the means, and never add followers, comments, reactions or messages by any artificial way.
 
-### How long it takes
+### Time and space
 
 Every frame is drawn without a graphics card, so it depends on the computer. Where this was made (two good cores) a film of 12 to 25 seconds takes between 5 and 9 minutes. The proof of `./install.sh`, which draws a quarter of the pixels, tells you what to expect: here it takes between one and a half and three minutes; on free shared machines (GitHub Actions) it took from 4 to 7, so a film there may need from 15 minutes to half an hour. Even then, two films a day are an hour of computer.
 
 Validating takes a second; a preview, less than a minute. Run long batches in the background and read `out/index.json`, which is updated after each film. `--concurrency n` draws n frames at once if there are cores and memory to spare.
+
+The installation takes about 1.7 GB of disk and each finished film about 35 MB: sixty a month, 2 GB. The engine cleans up after itself (a drawing is kept for 30 days, so that a change in the sound does not film again), but it never deletes a finished film. Move to a safe place what is already published.
 
 ## 4. Writing
 

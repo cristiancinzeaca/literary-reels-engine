@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { after, test } from 'node:test';
+import { tidy } from '../src/cli/produce.ts';
 
 const dir = mkdtempSync(path.join(os.tmpdir(), 'cli-'));
 after(() => rmSync(dir, { recursive: true, force: true }));
@@ -62,6 +63,23 @@ test('calendar, history, statistics and recommendations work from an empty memor
   assert.equal(s.code, 0, s.err);
   assert.deepEqual((s.json.followers as { count: number }).count, 1520);
   assert.deepEqual(JSON.parse(readFileSync(env.REELS_LEDGER, 'utf8')).films, []);
+});
+
+test('the cache forgets what can be made again, and nothing else', () => {
+  const cache = path.join(dir, 'cache');
+  const old = (f: string, days: number): string => {
+    mkdirSync(path.join(cache, path.dirname(f)), { recursive: true });
+    writeFileSync(path.join(cache, f), '');
+    const then = new Date(Date.now() - days * 86400e3);
+    utimesSync(path.join(cache, f), then, then);
+    return f;
+  };
+  const go = [old('work/a', 3), old('film/a.mp4', 31), old('voice/a.wav', 181)];
+  const stay = [old('work/b', 1), old('film/b.mp4', 29), old('voice/b.wav', 179), old('node/bin', 400), old('tools/x', 400)];
+  tidy(cache);
+  assert.deepEqual(go.filter((f) => existsSync(path.join(cache, f))), []);
+  assert.deepEqual(stay.filter((f) => !existsSync(path.join(cache, f))), []);
+  tidy(path.join(dir, 'no-cache-yet'));
 });
 
 test('a long answer arrives whole at a slow reader', { skip: process.platform === 'win32' }, () => {

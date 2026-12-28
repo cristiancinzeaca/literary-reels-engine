@@ -5,7 +5,7 @@ import path from 'node:path';
 import { after, test } from 'node:test';
 import { convolve, db, peak, rms, SR, stereo, wrap } from '../src/audio/dsp.ts';
 import { renderFoley, soundClip } from '../src/audio/foley.ts';
-import { soundList } from '../src/audio/mix.ts';
+import { mixReel, soundList } from '../src/audio/mix.ts';
 import { renderScore } from '../src/audio/score.ts';
 import { readWav, writeWav } from '../src/audio/wav.ts';
 import { resolveReel } from '../src/core/resolve.ts';
@@ -66,6 +66,16 @@ test('a loop folds its tail back to the start', () => {
   const w = wrap(s, 1);
   assert.equal(w.l.length, SR);
   assert.equal(w.l[10], 1);
+});
+
+test('the finished sound of a looping film has no seam and keeps its length', async () => {
+  const { reel, tl } = make({ template: 'night-train', theme: 'nostalgia', loop: true });
+  assert.ok(tl.loop);
+  const mix = await mixReel(reel, tl, null, brand, { root: process.cwd(), work: dir });
+  const { l, r } = readWav(mix.file);
+  assert.equal(l.length, Math.round(tl.duration * SR));
+  assert.ok(Math.abs(l[0]! - l.at(-1)!) < 0.02 && Math.abs(r[0]! - r.at(-1)!) < 0.02, `${l.at(-1)} → ${l[0]}, ${r.at(-1)} → ${r[0]}`);
+  assert.ok(Math.abs(mix.loudness.integrated - brand.audio.lufs) < 1, `${mix.loudness.integrated}`);
 });
 
 test('foley of every set renders without silence or overload', () => {

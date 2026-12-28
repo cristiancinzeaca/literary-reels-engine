@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { checkFonts } from '../assets/fonts.ts';
 import { AssetError, locate } from '../assets/library.ts';
@@ -29,6 +29,26 @@ export type Plan = { reel: ResolvedReel; timeline: Timeline; narration: Narratio
 /** What the automatic correction may move: never the words. */
 export type Tuning = { boost: number; textScale: number; seed: number; patience: Record<number, number>; music: number };
 export const NO_TUNING: Tuning = { boost: 0, textScale: 1, seed: 0, patience: {}, music: 0 };
+
+/** Sixty films a month would fill a small disk: what can be made again does not stay for ever. Finished films are never touched. */
+export const tidy = (cache: string, now = Date.now()): void => {
+  for (const [folder, days] of [['work', 2], ['film', 30], ['voice', 180]] as const) {
+    const dir = path.join(cache, folder);
+    for (const f of existsSync(dir) ? readdirSync(dir) : []) {
+      try {
+        if (now - statSync(path.join(dir, f)).mtimeMs > days * 86400e3) rmSync(path.join(dir, f), { recursive: true, force: true });
+      } catch {
+        /* another batch was faster */
+      }
+    }
+  }
+};
+const workOf = (shop: Shop, id: string): string => {
+  const dir = path.join(shop.cache, 'work', `${id}-${process.pid}`);
+  mkdirSync(dir, { recursive: true });
+  return dir;
+};
+const clear = (dir: string): void => rmSync(dir, { recursive: true, force: true });
 
 const tuned = (story: Story, base: string, t: Tuning): Reel => {
   const reel = toReel(story, base);
@@ -196,8 +216,7 @@ export const produce = async (job: Job, shop: Shop, used: TemplateId[], o: Produ
   }
 
   // ---- sound
-  const work = path.join(shop.cache, 'work', reel.id);
-  mkdirSync(work, { recursive: true });
+  const work = workOf(shop, reel.id);
   say('sound: voice, score, ambience, effects, mix');
   const mixDown = (r: ResolvedReel): Promise<Mix> => mixReel(r, tl, voiceStem(plan.narration, tl), shop.brand, { root: shop.root, work });
   let mix = await mixDown(reel);
@@ -220,7 +239,10 @@ export const produce = async (job: Job, shop: Shop, used: TemplateId[], o: Produ
       await shop.stage.film(reel, tl, film, video, o.draft, (p) => say(`filming ${Math.round(p * 100)} %`));
     }
     for (const old of readdirSync(path.dirname(film))) if (old.startsWith(`${reel.id}-`) && old !== path.basename(film) && /^[0-9a-f]{16}\.mp4$/.test(old.slice(reel.id.length + 1))) rmSync(path.join(path.dirname(film), old));
-  } else say('picture unchanged, reusing it');
+  } else {
+    say('picture unchanged, reusing it');
+    utimesSync(film, new Date(), new Date());
+  }
 
   // ---- join, measure, and turn the music down if it covers the voice
   const name = reel.output;
@@ -243,6 +265,7 @@ export const produce = async (job: Job, shop: Shop, used: TemplateId[], o: Produ
   const result = done({ ...base, technical });
   const placed = place(shop, name, stagingDir, files, technical.status === 'fail');
   result.files = { ...placed, ...writeReport(shop, job, result, plan, technical.status === 'fail') };
+  clear(work);
   return result;
 };
 
@@ -288,8 +311,7 @@ export const storyboard = async (plan: Plan, shop: Shop, file: string): Promise<
   const moments = momentsOf(tl);
   const times = [0, ...tl.beats.map((b, i) => moments[i] ?? (b.start + b.until) / 2), tl.signature ? Math.min(tl.duration - (tl.loop ? 0.8 : 0.3), tl.signature.in + 1.4) : tl.duration - 0.3];
   const shots = await shop.stage.stills(reel, tl, times, { scale: 0.5 });
-  const dir = path.join(shop.cache, 'work', reel.id);
-  mkdirSync(dir, { recursive: true });
+  const dir = workOf(shop, reel.id);
   const names = shots.map((b, i) => {
     const f = path.join(dir, `shot-${i}.png`);
     writeFileSync(f, b);
@@ -300,15 +322,16 @@ export const storyboard = async (plan: Plan, shop: Shop, file: string): Promise<
   const cols = Math.min(5, names.length);
   const cells = names.map((_, i) => `${(i % cols) * 552}_${Math.floor(i / cols) * 972}`).join('|');
   await ffmpeg(['-v', 'error', ...names.flatMap((n) => ['-i', n]), '-filter_complex', `${names.map((_, i) => `[${i}:v]pad=552:972:6:6:0x101010[p${i}]`).join(';')};${names.map((_, i) => `[p${i}]`).join('')}xstack=inputs=${names.length}:layout=${cells}:fill=0x101010[o]`, '-map', '[o]', '-frames:v', '1', '-q:v', '3', file]);
+  clear(dir);
   return { file, times: times.map(r2) };
 };
 
 /** Voice only, or the whole mix, for judging a reading before filming anything. */
 export const audition = async (plan: Plan, shop: Shop, file: string, full: boolean): Promise<void> => {
-  const work = path.join(shop.cache, 'work', plan.reel.id);
-  mkdirSync(work, { recursive: true });
+  const work = workOf(shop, plan.reel.id);
   mkdirSync(path.dirname(file), { recursive: true });
   const v = voiceStem(plan.narration, plan.timeline);
   if (full || !v) copyFileSync((await mixReel(plan.reel, plan.timeline, v, shop.brand, { root: shop.root, work })).file, file);
   else writeWav(file, v);
+  clear(work);
 };
